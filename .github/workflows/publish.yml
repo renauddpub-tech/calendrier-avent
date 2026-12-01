@@ -1,0 +1,37 @@
+name: Publier le calendrier
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 23:02 UTC = 00:02 à Paris en décembre (heure d'hiver)
+    - cron: "2 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Déchiffrer les jours arrivés
+        env:
+          AVENT_KEY: ${{ secrets.AVENT_KEY }}
+        run: ./scripts/build.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
