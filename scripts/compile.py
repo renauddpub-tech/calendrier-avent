@@ -29,10 +29,10 @@ def compile_day(src, out):
             blocks.append({"t": "h", "n": m.group(1), "text": typo(m.group(2))}); continue
         m = re.match(r"^\[\[(\w+)\]\]$", l)
         if m:
-            k = m.group(1); f = k + ".jpg"
+            k = m.group(1); f = photos[k].get("src", k + ".jpg")
             shutil.copy(os.path.join(src, f), os.path.join(out, f))
             w, h = Image.open(os.path.join(src, f)).size
-            blocks.append({"t": "fig", "src": f, "w": w, "h": h, "caption": typo(photos[k]["caption"]), "alt": photos[k]["alt"]}); continue
+            blocks.append({"t": "fig", "src": f, "w": w, "h": h, "caption": html.escape(photos[k]["caption"], quote=False), "alt": photos[k]["alt"]}); continue
         blocks.append({"t": "p", "text": typo(l)})
     data = {"num": num, "title": typo(title), "discipline": discipline, "blocks": blocks}
     json.dump(data, open(os.path.join(out, "fiche.json"), "w", encoding="utf-8"), ensure_ascii=False)
