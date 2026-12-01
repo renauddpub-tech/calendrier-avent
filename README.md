@@ -1,4 +1,4 @@
-# Vingt-quatre fiches avant Noël
+# Un Wassmas en apprenant, le calendrier de l'avent version monsieur du CDI
 
 Calendrier de l'Avent : une fiche par jour, du 1er au 24 décembre 2026.
 
