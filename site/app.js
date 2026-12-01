@@ -82,7 +82,7 @@
       doorsEl.appendChild(li);
     }
     const opened = [...memory].filter((n) => published.has(n)).length;
-    $('#progress').innerHTML = `<b>${opened}</b> case${opened > 1 ? 's' : ''} ouverte${opened > 1 ? 's' : ''} sur ${TOTAL} · ${published.size} disponible${published.size > 1 ? 's' : ''}`;
+    $('#progress').innerHTML = `<span><b>${opened}</b> sur ${TOTAL} ouverte${opened > 1 ? 's' : ''}</span><span class="sep" aria-hidden="true"></span><span>${published.size} publiée${published.size > 1 ? 's' : ''}</span>`;
   }
 
   doorsEl.addEventListener('click', (e) => {

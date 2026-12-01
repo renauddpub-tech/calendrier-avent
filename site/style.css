@@ -145,7 +145,7 @@ li.big .leaf .num { font-size: clamp(56px, 9vw, 96px); }
 /* états */
 .door.is-locked .leaf { background: rgba(20,50,42,.55); border-color: rgba(217,180,106,.12); }
 .door.is-locked .leaf .num { color: rgba(217,180,106,.38); }
-.door.is-locked .inside { visibility: hidden; }
+.door.is-locked .inside, .door.is-ready .inside > * { visibility: hidden; }
 
 .door.is-ready .leaf {
   border-color: var(--gold);
@@ -276,3 +276,4 @@ li.big .inside .in-cover, li.tall .inside .in-cover {
   background: #efe7d8 center 30% / cover no-repeat; filter: saturate(.85);
 }
 li.big .inside .in-num, li.tall .inside .in-num { color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.5); z-index: 1; }
+.progress .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); opacity: .7; }
