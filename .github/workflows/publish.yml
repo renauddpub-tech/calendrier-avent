@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
   schedule:
-    # 23:02 UTC = 00:02 à Paris en décembre (heure d'hiver)
-    - cron: "2 23 * * *"
+    # 00:02 à Paris, du 2 au 24 décembre (la case 1 est déjà publiée).
+    - cron: "2 23 1-23 12 *"
+    # Rattrapages à 01:23 et 06:43, si la publication du jour manque.
+    - cron: "23 0 2-24 12 *"
+    - cron: "43 5 2-24 12 *"
   workflow_dispatch:
 
 permissions:
@@ -24,14 +27,35 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Vérifier si une publication est nécessaire
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            day=$(TZ=Europe/Paris date +%d)
+            if [[ "$(TZ=Europe/Paris date +%Y%m)" != 202612 ]] || (( 10#$day > 24 )); then
+              publish=false
+            elif curl -fsSL --max-time 12 --retry 1 "https://renauddpub-tech.github.io/calendrier-avent/days/index.json?check=$GITHUB_RUN_ID" |
+                 jq -e --argjson n "$((10#$day))" '[.days[].num] == [range(1; $n+1)]' >/dev/null; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.check.outputs.publish == 'true'
       - name: Déchiffrer les jours arrivés
+        if: steps.check.outputs.publish == 'true'
         env:
           AVENT_KEY: ${{ secrets.AVENT_KEY }}
         run: ./scripts/build.sh
       - uses: actions/configure-pages@v5
+        if: steps.check.outputs.publish == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.publish == 'true'
         with:
           path: _site
       - id: deployment
+        if: steps.check.outputs.publish == 'true'
         uses: actions/deploy-pages@v4
