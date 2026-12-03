@@ -4,11 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # 00:02 à Paris, du 2 au 24 décembre (la case 1 est déjà publiée).
-    - cron: "2 23 1-23 12 *"
-    # Rattrapages à 01:23 et 06:43, si la publication du jour manque.
-    - cron: "23 0 2-24 12 *"
-    - cron: "43 5 2-24 12 *"
+    # Vérification toutes les heures en décembre : publie seulement si la case du jour manque.
+    - cron: "7 * 1-24 12 *"
+    - cron: "37 23 1-23 12 *"
   workflow_dispatch:
 
 permissions:
