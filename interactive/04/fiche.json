@@ -1,0 +1,12 @@
+{
+  "num": 4,
+  "title": "Le calcaire vote-t-il à gauche ?",
+  "discipline": "Sociologie électorale",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "p",
+      "text": "Des pierres, des plantations et des bulletins : une enquête interactive en huit étapes. <a href=\"days/04/\">Ouvrir l’enquête du 4 décembre</a>."
+    }
+  ]
+}

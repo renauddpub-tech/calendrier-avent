@@ -136,7 +136,20 @@
   }
 
   let lastFocus = null;
+  let activeDay = null;
   async function openDay(n, fromHash) {
+    // The published index is the authority: never load or route a locked day.
+    if (!published.has(n)) return;
+    activeDay = n;
+    if (published.get(n).format === 'interactive') {
+      remember(n);
+      reader.hidden = true;
+      document.body.classList.remove('reading');
+      // Browser Back returns to the door instead of reopening the story in a loop.
+      try { history.replaceState(null, '', `#case-${n}`); } catch (e) {}
+      location.assign(`days/${pad(n)}/`);
+      return;
+    }
     lastFocus = document.activeElement;
     reader.hidden = false; document.body.classList.add('reading');
     sheet.innerHTML = '<p class="msg">Ouverture…</p>';
@@ -155,7 +168,8 @@
     reader.hidden = true; document.body.classList.remove('reading');
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     renderDoors();
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    const focusTarget = lastFocus?.isConnected ? lastFocus : $(`.door[data-n="${activeDay}"]`);
+    focusTarget?.focus({ preventScroll: true });
   }
   $('#btn-back').addEventListener('click', closeReader);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !reader.hidden) closeReader(); });
@@ -178,17 +192,46 @@
   }
 
   // ---------- démarrage ----------
-  async function init() {
-    snow();
+  function followCalendarHash() {
+    const destination = /^#(jour|case)-(\d+)$/.exec(location.hash);
+    if (!destination) return;
+    const n = +destination[2];
+    if (destination[1] === 'jour' && published.has(n)) {
+      openDay(n, true);
+      return;
+    }
+    const door = $(`.door[data-n="${n}"]`);
+    if (door) {
+      door.focus({ preventScroll: true });
+      door.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  }
+  async function refreshPublished() {
     try {
       const r = await fetch('days/index.json', { cache: 'no-cache' });
+      if (!r.ok) return;
       const idx = await r.json();
       published = new Map(idx.days.map((d) => [d.num, d]));
-    } catch (e) { published = new Map(); }
-    renderDoors();
-    const m = /^#jour-(\d+)/.exec(location.hash);
-    if (m && published.has(+m[1])) openDay(+m[1], true);
-    setInterval(() => { if (reader.hidden) renderDoors(); }, 60000);
+    } catch (e) { /* Keep already published doors available if the network fails. */ }
   }
+  async function init() {
+    snow();
+    await refreshPublished();
+    renderDoors();
+    followCalendarHash();
+    setInterval(async () => {
+      if (!reader.hidden) return;
+      const expected = Math.min(TOTAL, Math.max(0, dayIndex(parisNow())));
+      if (published.size < expected) await refreshPublished();
+      renderDoors();
+    }, 60000);
+  }
+  window.addEventListener('pageshow', async (e) => {
+    if (e.persisted) {
+      await refreshPublished();
+      renderDoors();
+      followCalendarHash();
+    }
+  });
   init();
 })();

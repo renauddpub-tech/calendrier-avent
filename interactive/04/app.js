@@ -2,7 +2,7 @@
   'use strict';
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const KEY = 'wassmas-maquette-calcaire-v1';
+  const KEY = 'wassmas-calcaire-v1';
   const number = new Intl.NumberFormat('fr-FR');
   const decimal = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const percent = n => `${decimal.format(n)} %`;
@@ -293,5 +293,34 @@
     const target = document.getElementById(location.hash.slice(1));
     const details = target?.closest('details'); if (details) details.open = true;
   }
+  // This page is only published when day 4 is released by the build.
+  try {
+    const calendarKey = 'avent-2026-ouvertes';
+    const stored = JSON.parse(localStorage.getItem(calendarKey) || '[]');
+    const opened = new Set(Array.isArray(stored) ? stored : []);
+    opened.add(4);
+    localStorage.setItem(calendarKey, JSON.stringify([...opened]));
+  } catch (_) {}
+
+  // The next link appears only when the calendar's published index includes it.
+  async function updateCalendarLinks() {
+    try {
+      const response = await fetch('../index.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const index = await response.json();
+      const next = index.days.filter(day => day.num > 4).sort((a, b) => a.num - b.num)[0];
+      if (!next) return;
+      const link = document.createElement('a');
+      link.className = 'next-day';
+      link.href = `../../#jour-${next.num}`;
+      const label = document.createElement('small'); label.textContent = `Jour ${next.num} →`;
+      const title = document.createElement('span');
+      const plain = document.createElement('div'); plain.innerHTML = next.title;
+      title.textContent = plain.textContent;
+      link.append(label, title);
+      $('#next-calendar-day').replaceWith(link);
+    } catch (_) { /* Static return links remain available offline. */ }
+  }
+  updateCalendarLinks();
   updateNavigation();
 })();

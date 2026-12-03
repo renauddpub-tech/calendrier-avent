@@ -1,0 +1,243 @@
+"""Exercise the real build with public sources and entirely synthetic archives.
+
+Run from the repository root:
+    python3 -m unittest discover -s tests -p 'test_interactive_build.py' -v
+
+No repository archive or deployment key is read. Each build runs in a temporary
+directory with a test-only key and a process-local clock reporting a Paris date.
+Only Python's standard library and the build's bash/openssl/tar tools are needed.
+"""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+TEST_KEY = "synthetic-avent-key-for-isolated-tests-only"
+LEGACY_MARKER = b"LEGACY_DAY_04_MUST_NEVER_BE_SERVED"
+
+
+class InteractiveBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.commands = {name: shutil.which(name) for name in ("bash", "openssl", "tar", "python3")}
+        missing = [name for name, executable in cls.commands.items() if not executable]
+        if missing:
+            raise RuntimeError("Missing build tools: " + ", ".join(missing))
+
+        cls.workspace = tempfile.TemporaryDirectory(prefix="avent-build-tests-")
+        cls.addClassCleanup(cls.workspace.cleanup)
+        cls.base = Path(cls.workspace.name) / "base"
+        cls.base.mkdir()
+
+        # Copy only the public site, replacement edition and script under test.
+        # In particular, never copy content/, _site/ or credential files.
+        shutil.copytree(REPO_ROOT / "site", cls.base / "site")
+        shutil.copytree(REPO_ROOT / "interactive" / "04", cls.base / "interactive" / "04")
+        (cls.base / "scripts").mkdir()
+        shutil.copy2(REPO_ROOT / "scripts" / "build.sh", cls.base / "scripts" / "build.sh")
+        (cls.base / "content").mkdir()
+
+        # Construct an explicit environment instead of inheriting any real key
+        # or FORCE_ALL setting from a developer shell or deployment job.
+        cls.environment = {
+            "PATH": os.environ.get("PATH", os.defpath),
+            "LANG": "C",
+            "LC_ALL": "C",
+            "AVENT_KEY": TEST_KEY,
+            "AVENT_MONTH": "202612",
+            "FORCE_ALL": "0",
+        }
+
+        cls.classic_contents = {}
+        payload_root = Path(cls.workspace.name) / "synthetic-payloads"
+        for day in (3, 5):
+            number = f"{day:02d}"
+            payload = payload_root / number
+            (payload / "assets").mkdir(parents=True)
+            fiche = {
+                "num": day,
+                "title": f"Fiche classique {day} — test isolé",
+                "discipline": "Test",
+                "blocks": [
+                    {"t": "p", "text": f"SYNTHETIC_CLASSIC_DAY_{number}"},
+                    {
+                        "t": "fig",
+                        "src": "assets/figure-test.svg",
+                        "alt": "Figure synthétique",
+                        "caption": "Test",
+                        "w": 24,
+                        "h": 24,
+                    },
+                ],
+            }
+            (payload / "fiche.json").write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+            (payload / "assets" / "figure-test.svg").write_text(
+                f'<svg xmlns="http://www.w3.org/2000/svg"><title>Jour {day}</title></svg>',
+                encoding="utf-8",
+            )
+            cls.classic_contents[day] = {
+                path.relative_to(payload): path.read_bytes()
+                for path in payload.rglob("*") if path.is_file()
+            }
+            archive = Path(cls.workspace.name) / f"synthetic-{number}.tar"
+            cls.run_checked([
+                cls.commands["tar"], "-C", str(payload_root), "-cf", str(archive), number,
+            ], cwd=cls.base, env=cls.environment)
+            cls.run_checked([
+                cls.commands["openssl"], "enc", "-aes-256-cbc", "-salt", "-pbkdf2",
+                "-iter", "200000", "-pass", "env:AVENT_KEY", "-in", str(archive),
+                "-out", str(cls.base / "content" / f"{number}.enc"),
+            ], cwd=cls.base, env=cls.environment)
+
+        # Decrypting this deliberately invalid legacy archive must fail. A
+        # successful release of day 04 therefore exercises its replacement.
+        (cls.base / "content" / "04.enc").write_bytes(LEGACY_MARKER + b"\nNOT_AN_OPENSSL_ARCHIVE\n")
+
+        fake_bin = cls.base / "test-bin"
+        fake_bin.mkdir()
+        fake_date = fake_bin / "date"
+        fake_date.write_text(
+            '#!/bin/sh\n'
+            'if [ "${TZ:-}" != "Europe/Paris" ]; then\n'
+            '  printf "%s\\n" "Build date must use Europe/Paris" >&2\n'
+            '  exit 2\n'
+            'fi\n'
+            'if [ "$#" -ne 1 ] || [ "$1" != "+%Y%m%d" ]; then\n'
+            '  printf "%s\\n" "Unexpected date invocation" >&2\n'
+            '  exit 2\n'
+            'fi\n'
+            'printf "%s\\n" "$TZ:$TEST_BUILD_DATE" >> "$TEST_DATE_LOG"\n'
+            'printf "%s\\n" "$TEST_BUILD_DATE"\n',
+            encoding="utf-8",
+        )
+        fake_date.chmod(0o755)
+
+    @staticmethod
+    def run_checked(command, *, cwd, env):
+        result = subprocess.run(
+            command, cwd=cwd, env=env, text=True, capture_output=True, timeout=30,
+        )
+        if result.returncode:
+            raise AssertionError(
+                f"Command failed ({result.returncode}): {command!r}\n"
+                f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+            )
+        return result
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="avent-build-case-")
+        self.addCleanup(temporary.cleanup)
+        self.fixture = Path(temporary.name)
+        shutil.copytree(self.base, self.fixture, dirs_exist_ok=True)
+        self.output = self.fixture / "_site"
+
+        # A previous build must not leave the old edition or preview assets in
+        # the generated site, including when rebuilding before the release day.
+        stale_day = self.output / "days" / "04"
+        stale_day.mkdir(parents=True)
+        (stale_day / "fiche.json").write_bytes(LEGACY_MARKER)
+        (stale_day / "legacy.txt").write_bytes(LEGACY_MARKER)
+        stale_preview = self.output / "maquettes" / "calcaire" / "data"
+        stale_preview.mkdir(parents=True)
+        (stale_preview / "alabama.js").write_bytes(LEGACY_MARKER)
+
+    def build(self, paris_date, expected_days):
+        environment = dict(self.environment)
+        environment.update({
+            "PATH": str(self.fixture / "test-bin") + os.pathsep + environment["PATH"],
+            "TEST_BUILD_DATE": paris_date,
+            "TEST_DATE_LOG": str(self.fixture / "date-calls.log"),
+        })
+        result = self.run_checked(
+            [self.commands["bash"], "scripts/build.sh"], cwd=self.fixture, env=environment,
+        )
+        self.assertEqual(result.stderr, "", "No decryption error may be swallowed by the build")
+        self.assertEqual(
+            (self.fixture / "date-calls.log").read_text().splitlines(),
+            [f"Europe/Paris:{paris_date}"],
+        )
+        self.assertTrue((self.output / ".nojekyll").is_file())
+        index = json.loads((self.output / "days" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual([entry["num"] for entry in index["days"]], expected_days)
+
+        # The old URL may retain its small redirect page, but no preview code,
+        # data or image can bypass the calendar's release date.
+        preview = self.output / "maquettes" / "calcaire"
+        preview_files = {p.relative_to(preview).as_posix() for p in preview.rglob("*") if p.is_file()}
+        self.assertLessEqual(preview_files, {"index.html"})
+        for path in self.output.rglob("*"):
+            if path.is_file():
+                with self.subTest(no_legacy_content=str(path.relative_to(self.output))):
+                    self.assertNotIn(LEGACY_MARKER, path.read_bytes())
+
+        for name in ("index.html", "app.js", "style.css"):
+            self.assertEqual((self.output / name).read_bytes(), (self.fixture / "site" / name).read_bytes())
+        return {entry["num"]: entry for entry in index["days"]}
+
+    def assert_classic_day(self, day, entry):
+        directory = self.output / "days" / f"{day:02d}"
+        actual_files = {p.relative_to(directory) for p in directory.rglob("*") if p.is_file()}
+        self.assertEqual(actual_files, set(self.classic_contents[day]))
+        for relative, expected in self.classic_contents[day].items():
+            self.assertEqual((directory / relative).read_bytes(), expected)
+        fiche = json.loads(self.classic_contents[day][Path("fiche.json")])
+        self.assertEqual(entry["title"], fiche["title"])
+        self.assertEqual(entry["discipline"], fiche["discipline"])
+        self.assertEqual(entry["cover"], "assets/figure-test.svg")
+        self.assertNotEqual(entry.get("format"), "interactive")
+
+    def assert_interactive_day(self, entry):
+        source = self.fixture / "interactive" / "04"
+        published = self.output / "days" / "04"
+        source_files = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
+        published_files = {p.relative_to(published) for p in published.rglob("*") if p.is_file()}
+        self.assertEqual(published_files, source_files)
+        for relative in source_files:
+            with self.subTest(interactive_asset=str(relative)):
+                self.assertEqual((published / relative).read_bytes(), (source / relative).read_bytes())
+
+        self.assertTrue((published / "index.html").is_file())
+        fiche = json.loads((published / "fiche.json").read_text(encoding="utf-8"))
+        self.assertEqual(fiche["num"], 4)
+        self.assertEqual(fiche["format"], "interactive")
+        self.assertIn("calcaire", fiche["title"].casefold())
+        self.assertEqual(entry["format"], "interactive")
+        self.assertEqual(entry["title"], fiche["title"])
+        self.assertEqual(entry["discipline"], fiche["discipline"])
+
+        data_script = (published / "data" / "alabama.js").read_text(encoding="utf-8")
+        prefix = "window.WASSMAS_DATA ="
+        self.assertTrue(data_script.startswith(prefix))
+        data, _ = json.JSONDecoder().raw_decode(data_script[len(prefix):].lstrip())
+        self.assertEqual(len(data["counties"]), 67)
+        self.assertEqual(len({county["fips"] for county in data["counties"]}), 67)
+
+    def test_december_03_keeps_interactive_day_locked(self):
+        index = self.build("20261203", [3])
+        self.assert_classic_day(3, index[3])
+        self.assertFalse((self.output / "days" / "04").exists())
+        self.assertFalse((self.output / "days" / "05").exists())
+        self.assertEqual(list(self.output.rglob("alabama.js")), [])
+        self.assertEqual(list(self.output.rglob("blackbelt-nasa.jpg")), [])
+
+    def test_december_04_publishes_interactive_replacement(self):
+        index = self.build("20261204", [3, 4])
+        self.assert_classic_day(3, index[3])
+        self.assert_interactive_day(index[4])
+        self.assertFalse((self.output / "days" / "05").exists())
+
+    def test_december_05_preserves_both_classic_days(self):
+        index = self.build("20261205", [3, 4, 5])
+        self.assert_classic_day(3, index[3])
+        self.assert_interactive_day(index[4])
+        self.assert_classic_day(5, index[5])
+
+
+if __name__ == "__main__":
+    unittest.main()

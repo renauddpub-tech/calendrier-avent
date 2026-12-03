@@ -1,12 +1,14 @@
 # Le calcaire vote-t-il à gauche ?
 
-## Objet de la maquette
+## Fiche du 4 décembre
 
-Cette enquête interactive adapte la fiche de Renaud en un parcours de datajournalisme conçu d’abord pour le téléphone. Elle sert à valider la lecture, les interactions et la compréhension avant une éventuelle intégration au lecteur du Wassmas.
+Cette enquête interactive adapte la fiche de Renaud en un parcours de datajournalisme conçu d’abord pour le téléphone. Elle remplace la fiche 4 du calendrier Wassmas 2026.
 
-**Adresse GitHub Pages prévue :** [ouvrir la maquette](https://renauddpub-tech.github.io/calendrier-avent/maquettes/calcaire/).
+**Point d’entrée :** [case 4 du calendrier](https://renauddpub-tech.github.io/calendrier-avent/#jour-4).
 
-Le dossier possède son propre HTML, ses styles, son JavaScript et ses données. Il ne modifie ni l’ouverture des cases, ni le lecteur du calendrier, ni les archives chiffrées. La prévisualisation est accessible directement par son adresse ; aucune case du calendrier ne pointe vers elle. Son contenu est public une fois le dossier publié. La balise `noindex, nofollow` demande aux moteurs de ne pas l’indexer ; elle ne constitue pas un contrôle d’accès.
+Le contenu et les actifs sont rangés hors de `site/`. Le build les copie dans `days/04/` seulement à partir du **4 décembre 2026, heure de Paris**, à la place du contenu de l’ancienne archive `content/04.enc`. Avant cette date, la case reste verrouillée et la page interactive est absente du site publié. L’ancienne adresse `/maquettes/calcaire/` renvoie vers la case 4.
+
+Le lecteur ouvre cette fiche en pleine page dans le même onglet. Le lien « Calendrier » revient à la case 4, sans rouvrir automatiquement l’enquête. Le jour suivant n’est proposé que s’il apparaît dans l’index des journées publiées. Les sources de cette édition interactive restent consultables dans le dépôt GitHub public.
 
 ## Le parcours
 
@@ -45,6 +47,7 @@ Les références, crédits et opérations de préparation sont détaillés dans 
 
 | Chemin | Rôle |
 | --- | --- |
+| `fiche.json` | Numéro 4, titre, discipline et format interactif pour l’index du calendrier. |
 | `index.html` | Texte adapté, structure sémantique, schémas et références. |
 | `styles.css` | Mise en page mobile et ordinateur, contrastes, animations et impression. |
 | `app.js` | Navigation, mémoire locale, comparateurs, cartes et simulateur. |
@@ -55,11 +58,13 @@ Les références, crédits et opérations de préparation sont détaillés dans 
 | `assets/blackbelt-nasa.jpg` | Mosaïque satellite NASA avec crédit dans la page. |
 | `SOURCES.md` | Provenance, méthode et limites des données. |
 
-## Publication et intégration future
+## Publication
 
-Le workflow existant « Publier le calendrier » se déclenche sur un push dans `main`. Son script `scripts/build.sh` copie déjà tout `site/` vers `_site/` : il publie donc ce sous-dossier à l’adresse indiquée sans changement de configuration. Une branche de travail seule ne produit pas une prévisualisation GitHub Pages. Aucun déclenchement anticipé des journées ni utilisation de `FORCE_ALL` n’est nécessaire.
+Le workflow « Publier le calendrier » se déclenche sur les mises à jour de `main` et vérifie régulièrement les journées à publier. `scripts/build.sh` conserve la date de Paris comme règle de publication. Quand le jour 4 est arrivé, `interactive/04/` prend la priorité sur `content/04.enc` ; les autres jours suivent leur traitement existant.
 
-Pour une intégration ultérieure, extraire les composants réutilisables et définir un format de fiche distinct dans le lecteur. Conserver les liens du calendrier, la gestion du focus et la navigation entre journées. Préparer séparément le contenu propre à la fiche et ses actifs, puis les inclure dans son archive selon la procédure existante. Ne pas remplacer les archives actuelles, copier leurs clés ou modifier le calendrier de publication pour valider cette maquette. La décision d’intégrer ce format aux cases reste une étape distincte.
+`days/index.json` indique `format: "interactive"` pour cette fiche. Le calendrier n’ouvre une fiche que lorsqu’elle est présente dans cet index. La publication anticipée n’est pas utilisée pour l’intégration.
+
+Les tests isolés `tests/test_interactive_build.py` simulent les 3, 4 et 5 décembre avec une clé factice et des archives synthétiques. Ils ne nécessitent aucune clé du projet.
 
 ## Vérifications
 
@@ -68,3 +73,5 @@ Contrôles statiques effectués : syntaxe JavaScript valide ; huit sections ; ab
 Contrôles dans Chromium : rendu ordinateur et cadres responsive de 320, 375, 390 et 430 px ; absence de débordement horizontal ; cibles des boutons visibles d’au moins 44 px ; choix d’un comté et d’une hypothèse ; menu ; ouverture de la bibliographie ; cartes de vote, population et géologie ; superposition et réglage d’opacité ; trois scénarios et réglage clavier du simulateur. La légende démographique utilise la même interpolation de couleurs que les comtés.
 
 Les essais responsive utilisent des cadres de navigateur ; ils ne constituent pas une certification sur appareil. La compatibilité sur Safari iOS et Chrome Android réels, la restitution par lecteur d’écran et la préférence système de réduction des animations restent à confirmer par un essai dédié.
+
+Contrôle d’intégration : les trois builds simulés (3, 4 et 5 décembre) passent. Dans Chromium, l’ouverture depuis la case 4, la transition depuis une fiche classique, le retour par le lien et par le bouton précédent du navigateur, la redirection de l’ancien lien avant publication et l’apparition du lien vers le jour 5 ont été vérifiés. Le bandeau d’intégration reste sans débordement à 320 et 390 px.
