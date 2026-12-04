@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142126">
+  <meta name="description" content="Une radio à remonter le temps : de l’Eurovision aux deux signaux de la Révolution des œillets. Une expérience interactive en six étapes.">
+  <title>22 h 55 — Restez à l’écoute</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-chapter="0">
+  <a class="skip-link" href="#story">Passer au récit</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Les maquettes du calendrier"><span class="brand-mark" aria-hidden="true">W.</span><span>Les petites<br>découvertes</span></a>
+    <nav aria-label="Navigation principale"><a href="../../">Calendrier</a><a href="#sources">Sources</a></nav>
+  </header>
+
+  <main>
+    <div class="masthead">
+      <p class="eyebrow">Une nuit dans l’histoire <span>Maquette interactive</span></p>
+      <h1>22 h 55<span>Restez à l’écoute.</span></h1>
+      <div class="intro-meta"><span>Portugal · avril 1974</span><span>6 étapes · environ 5 min</span></div>
+    </div>
+
+    <div class="experience">
+      <aside class="radio-wrap" aria-label="Le poste, fil conducteur du récit">
+        <div class="radio-shell" id="radio">
+          <div class="radio-top"><span>RÁDIO · MEMÓRIA</span><span class="pilot" id="pilot">EN VEILLE</span></div>
+          <div class="tuning-window">
+            <p class="readout-date" id="readoutDate">24 AVRIL 1974 · LISBONNE</p>
+            <div class="readout-time" id="readoutTime">22<span class="colon">:</span>55</div>
+            <p class="station" id="station">Une chanson. Un rendez-vous.</p>
+            <div class="dial-scale" aria-hidden="true"><i id="needle"></i><span>6 AVR.</span><span>24 AVR.</span><span>25 AVR.</span></div>
+          </div>
+          <div class="radio-bottom">
+            <div class="speaker" aria-hidden="true"></div>
+            <div class="radio-caption"><span>À L’AFFICHE</span><strong id="track">E Depois do Adeus</strong><small id="artist">Paulo de Carvalho</small></div>
+            <button type="button" class="power" id="power" aria-label="Allumer le poste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v9M7 5.7a8 8 0 1 0 10 0"/></svg></button>
+          </div>
+          <div class="radio-presets" aria-label="Les trois rendez-vous"><button type="button" data-go="1">Brighton</button><button type="button" data-go="2">22 h 55</button><button type="button" data-go="3">00 h 20</button></div>
+        </div>
+        <p class="radio-note">Une histoire à lire. Des archives à écouter.</p>
+        <div class="chapter-track" aria-label="Parcours du récit">
+          <button type="button" data-go="0" aria-label="Ouverture" aria-current="step"></button>
+          <button type="button" data-go="1" aria-label="Le concours à Brighton"></button>
+          <button type="button" data-go="2" aria-label="Le premier signal"></button>
+          <button type="button" data-go="3" aria-label="Le second signal"></button>
+          <button type="button" data-go="4" aria-label="Dans les coulisses"></button>
+          <button type="button" data-go="5" aria-label="Reconstituer la nuit"></button>
+        </div>
+        <p class="chapter-caption" id="chapterCaption">Ouverture</p>
+      </aside>
+
+      <div class="story" id="story">
+        <section class="scene" data-scene="0" aria-labelledby="title-0">
+          <p class="scene-label">Une chanson peut cacher un rendez-vous.</p>
+          <h2 id="title-0" tabindex="-1">À la radio, tout semble ordinaire.</h2>
+          <p class="lead">Une ballade. Une voix familière. Mais ce soir, certaines personnes attendent précisément ce morceau.</p>
+          <p>Pour comprendre ce qu’elles entendent, il faut remonter le temps. Dix-huit jours plus tôt, cette chanson était sur une tout autre scène.</p>
+          <button class="primary" type="button" id="start">Allumer le poste</button>
+          <p class="small-note">Le parcours se découvre aussi entièrement sans son.</p>
+        </section>
+
+        <section class="scene" data-scene="1" aria-labelledby="title-1">
+          <p class="scene-label">6 avril 1974 · Brighton</p>
+          <h2 id="title-1" tabindex="-1">Trois points.<br>Et après ?</h2>
+          <div class="scorecard"><span class="score">3</span><div><strong>POINTS</strong><span>Portugal · Eurovision 1974</span><small>Dernière place ex æquo</small></div><span class="score-line" aria-hidden="true"></span></div>
+          <p>Paulo de Carvalho représente le Portugal avec <em>E Depois do Adeus</em>. À Brighton, ABBA gagne avec <em>Waterloo</em>. La chanson portugaise, elle, ne recueille que trois points.<sup><a href="#source-eurovision" aria-label="Source Eurovision">1</a></sup></p>
+          <p class="pull-quote">Le concours est terminé.<br>L’histoire de la chanson continue.</p>
+          <p>Dix-huit jours plus tard, sa diffusion va servir de signal. Pour le comprendre, écoutons ce que le contexte ajoute à la musique.</p>
+        </section>
+
+        <section class="scene" data-scene="2" aria-labelledby="title-2">
+          <p class="scene-label">24 avril · 22 h 55 · Emissores Associados de Lisboa</p>
+          <h2 id="title-2" tabindex="-1">La même chanson.<br>Un autre message.</h2>
+          <p><em>E Depois do Adeus</em> passe à l’antenne. Pour les militaires informés du code, c’est le premier signal : les unités concernées doivent se préparer.<sup><a href="#source-radio" aria-label="Source Musée RTP">3</a></sup></p>
+          <div class="perspective" role="group" aria-label="Changer de point de vue"><button type="button" data-listener="public" aria-pressed="true">J’écoute la radio</button><button type="button" data-listener="code" aria-pressed="false">Je connais le code</button></div>
+          <div class="interpretation" id="interpretation" aria-live="polite"><span class="interpretation-label" id="listenerLabel">CE QUI EST DIFFUSÉ</span><p id="listenerText">Une ballade romantique déjà connue. Rien, dans son apparence, n’annonce une opération militaire.</p><strong id="listenerSignal">Une chanson à l’antenne.</strong></div>
+          <p>Le choix est délibéré : ce morceau sans contenu politique apparent doit éviter d’éveiller les soupçons. Le message vient de l’accord préalable entre les participants.<sup><a href="#source-chronologie" aria-label="Source chronologie officielle">2</a></sup></p>
+          <a class="archive-link" href="https://arquivos.rtp.pt/conteudos/senha-do-mfa/" target="_blank" rel="noopener noreferrer"><span class="play-icon" aria-hidden="true">▶</span>Écouter l’archive sur RTP<span class="external-note">Nouvel onglet</span></a>
+        </section>
+
+        <section class="scene" data-scene="3" aria-labelledby="title-3">
+          <p class="scene-label">25 avril · 00 h 20 · Rádio Renascença</p>
+          <h2 id="title-3" tabindex="-1">Un second<br>rendez-vous.</h2>
+          <p>Une heure et vingt-cinq minutes ont passé. Dans l’émission <em>Limite</em>, une lecture enregistrée par Leite de Vasconcelos précède une autre chanson : <em>Grândola, Vila Morena</em>, de José Afonso.<sup><a href="#source-chronologie" aria-label="Source chronologie officielle">2</a></sup></p>
+          <div class="signal-envelope"><p>DEUXIÈME SIGNAL</p><button class="reveal-button" id="revealSecond" type="button" aria-expanded="false" aria-controls="secondMessage">Révéler la consigne</button><div id="secondMessage"><strong>Opération confirmée.</strong><p>Le début de l’opération militaire est confirmé. Les deux diffusions remplissent des rôles successifs.</p></div></div>
+          <div class="signal-pair"><div><time>22 h 55</time><strong>Préparer</strong><span>E Depois do Adeus</span></div><div><time>00 h 20</time><strong>Confirmer</strong><span>Grândola, Vila Morena</span></div></div>
+          <p>Ces deux chansons restent associées à la révolution. Leur place dans cette nuit n’est pourtant pas interchangeable.</p>
+          <a class="text-link" href="https://50anos25abril.pt/historia/operacao-viragem-historica/" target="_blank" rel="noopener noreferrer">Consulter les deux archives sur le site du cinquantenaire</a>
+        </section>
+
+        <section class="scene" data-scene="4" aria-labelledby="title-4">
+          <p class="scene-label">Dans les coulisses</p>
+          <h2 id="title-4" tabindex="-1">Derrière les ondes,<br>un plan.</h2>
+          <p>La musique prend son sens dans une action organisée. Ouvrez les trois dossiers pour voir ce qui existe derrière le signal.</p>
+          <div class="dossiers">
+            <details><summary>Qui prépare l’opération ?<span aria-hidden="true">+</span></summary><p>Le Mouvement des forces armées, le MFA, organise l’opération. Le soir du 24 avril, son poste de commandement est installé à la Pontinha, près de Lisbonne. Des militaires coordonnent des unités et des objectifs définis à l’avance.</p></details>
+            <details><summary>Comment fonctionne le code ?<span aria-hidden="true">+</span></summary><p>Une diffusion publique peut porter un sens réservé aux personnes prévenues. La première chanson est le rendez-vous convenu pour se préparer ; la seconde confirme l’opération. Ce dispositif complète des réseaux de transmissions militaires déjà mis en place.</p></details>
+            <details><summary>Et le 25 avril ?<span aria-hidden="true">+</span></summary><p>Les opérations se poursuivent dans Lisbonne. Des lieux stratégiques sont occupés, le MFA prend la parole à la radio et Marcelo Caetano, président du Conseil, se rend au Carmo. Les chansons accompagnent un mouvement porté par des acteurs et des actions concrètes.</p></details>
+          </div>
+          <p class="source-note">D’après la Commission du cinquantenaire du 25 avril et l’exposition du Musée RTP.<sup><a href="#source-chronologie" aria-label="Source chronologie officielle">2</a></sup></p>
+          <div class="takeaway"><span>À RETENIR</span><p>La chanson transmet un signal.<br>L’organisation lui donne sa portée.</p></div>
+        </section>
+
+        <section class="scene" data-scene="5" aria-labelledby="title-5">
+          <p class="scene-label">Le message est-il passé ?</p>
+          <h2 id="title-5" tabindex="-1">Reconstituez<br>la nuit.</h2>
+          <p>Deux morceaux, deux rôles. Touchez la chanson qui correspond à chaque rendez-vous.</p>
+          <div class="memory-question" data-question="first"><p><time>22 h 55</time> <strong>Se préparer</strong></p><div class="answer-options"><button type="button" data-answer="first" data-song="adeus">E Depois do Adeus</button><button type="button" data-answer="first" data-song="grandola">Grândola, Vila Morena</button></div><p class="answer-feedback" id="feedback-first" aria-live="polite"></p></div>
+          <div class="memory-question" data-question="second"><p><time>00 h 20</time> <strong>Confirmer l’opération</strong></p><div class="answer-options"><button type="button" data-answer="second" data-song="adeus">E Depois do Adeus</button><button type="button" data-answer="second" data-song="grandola">Grândola, Vila Morena</button></div><p class="answer-feedback" id="feedback-second" aria-live="polite"></p></div>
+          <div class="epilogue" id="epilogue">
+            <div class="carnation" aria-hidden="true"><i class="stem"></i><i class="leaf leaf-a"></i><i class="leaf leaf-b"></i><div class="flower"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+            <p class="scene-label">Vous avez retrouvé les deux signaux.</p><p class="ending">Une chanson devient un signal lorsque des personnes se sont accordées sur ce qu’elle signifie.</p>
+            <a class="primary" href="../persan/">Découvrir l’atelier de traduction</a>
+          </div>
+          <button type="button" class="text-button" id="showEnding">Lire la conclusion</button>
+        </section>
+
+        <nav class="story-controls" id="storyControls" aria-label="Avancer dans le récit" hidden><button type="button" class="previous" id="previous">Précédent</button><span id="stepCount">2 / 6</span><button type="button" class="primary" id="next">Dix-huit jours plus tard</button></nav>
+      </div>
+    </div>
+
+    <section class="sources" id="sources" aria-labelledby="sourcesTitle">
+      <p class="eyebrow">Les documents derrière le récit</p>
+      <h2 id="sourcesTitle">Aux sources.</h2>
+      <div class="source-grid">
+        <article id="source-eurovision"><span>LE CONCOURS</span><h3>Brighton, 1974</h3><p>Résultats et contexte du concours, sur le site officiel de l’Eurovision.</p><a href="https://www.eurovision.com/eurovision-song-contest/brighton-1974/" target="_blank" rel="noopener noreferrer">Consulter Eurovision</a></article>
+        <article id="source-chronologie"><span>LA CHRONOLOGIE</span><h3>Les deux signaux</h3><p>Heures, stations, préparation et déroulement de l’opération. Commission du cinquantenaire du 25 avril.</p><a href="https://50anos25abril.pt/historia/operacao-viragem-historica/" target="_blank" rel="noopener noreferrer">Consulter la chronologie</a></article>
+        <article id="source-radio"><span>LA RADIO</span><h3>À l’antenne, à 22 h 55</h3><p>« Senha do MFA », extrait de Quatro Tempos, 24 avril 1974. Archives RTP, présentation de João Paulo Diniz.</p><a href="https://arquivos.rtp.pt/conteudos/senha-do-mfa/" target="_blank" rel="noopener noreferrer">Écouter chez RTP</a><br><a href="https://museu.rtp.pt/pt/exposicoes-temporarias/12/25-de-abril/377/a-queima-roupa" target="_blank" rel="noopener noreferrer">Explorer l’exposition du Musée RTP</a></article>
+      </div>
+      <p class="archive-credit">Le poste est une évocation graphique. Les documents sonores se consultent sur leurs sites d’archives ; aucun enregistrement historique n’est reproduit dans la maquette. Les changements de point de vue sont des explications pédagogiques.</p>
+    </section>
+    <noscript><p class="noscript">Le récit complet est disponible ci-dessus. Activez JavaScript pour manipuler la radio et les deux points de vue.</p></noscript>
+  </main>
+  <footer><span>Une petite découverte, chaque jour.</span><div><a href="../">Les deux maquettes</a><a href="../../">Le calendrier</a></div></footer>
+</body>
+</html>
