@@ -2,6 +2,20 @@
 
 Cette animation présente le passage d’une chanson de concours à un signal convenu dans une opération militaire préparée. Les heures indiquées sont celles de Lisbonne, les 24 et 25 avril 1974. Le poste de radio est un dispositif narratif ; aucune fréquence historique n’est reconstituée.
 
+## Direction artistique et photographies d’archives
+
+La présentation évoque le Portugal des années 1970 : poste en bois, cadran de radio, papier imprimé et accents vermillon. Les titres utilisent **Archivo Black**, auto-hébergée sous licence **SIL Open Font License 1.1** ; le fichier et sa licence proviennent du [dépôt officiel Google Fonts](https://github.com/google/fonts/tree/main/ofl/archivoblack). La licence est conservée dans `assets/OFL-ArchivoBlack.txt`. Le graphisme du poste et des affiches constitue la scénographie pédagogique de l’expérience.
+
+Trois photographies réelles accompagnent le récit. Leurs dates, crédits et licences restent accessibles dans l’interface ; les notices complètes, les liens vers les fonds et le détail des traitements sont réunis dans [ARCHIVES.md](ARCHIVES.md).
+
+| Document | Datation présentée | Crédit et licence |
+| --- | --- | --- |
+| Militaires et population devant un bâtiment du MFA, document 927-7470 | 11 février 1975 | Rob Mieremet / Anefo, Nationaal Archief — CC0 1.0 |
+| Façade d’un bureau du Parti communiste portugais à Lisbonne, document 254-9565 | Début 1975 ; l’archive indique 1975 sans jour précis | Rob Mieremet / Anefo, Nationaal Archief — CC0 1.0 |
+| Mural « MFA — Rumo à liberdade » | 1974 selon la notice de l’auteur ; numérisation en 2008 | Henrique Matos — CC BY 2.5, fichier inchangé |
+
+Les deux images du Nationaal Archief documentent les mois qui suivent la révolution. Le mural est daté d’après la déclaration de son photographe. Ces légendes situent chaque document dans le temps ; la chronologie des deux signaux radiophoniques repose sur les sources historiques ci-dessous.
+
 ## Faits retenus
 
 | Repère | Fait vérifié | Référence |

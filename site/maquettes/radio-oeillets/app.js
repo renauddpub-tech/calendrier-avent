@@ -94,6 +94,23 @@
     else if (!byId('epilogue').hidden) byId('epilogue').querySelector('.scene-label').textContent = 'Deux chansons, deux rendez-vous.';
   }));
   byId('showEnding').addEventListener('click', revealEnding);
+  const viewer = byId('archiveViewer');
+  let archiveTrigger = null;
+  document.querySelectorAll('[data-archive]').forEach(link => link.addEventListener('click', event => {
+    if (!viewer || typeof viewer.showModal !== 'function') return;
+    event.preventDefault();
+    const figure = link.closest('figure');
+    const image = link.querySelector('img');
+    archiveTrigger = link;
+    byId('viewerImage').src = link.href;
+    byId('viewerImage').alt = image.alt;
+    const caption = figure.querySelector('figcaption');
+    byId('viewerCaption').replaceChildren(...Array.from(caption.childNodes).map(node => node.cloneNode(true)));
+    viewer.showModal();
+  }));
+  byId('closeArchive').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => { if (archiveTrigger) archiveTrigger.focus({preventScroll:true}); });
   byId('secondMessage').hidden = true;
   byId('epilogue').hidden = true;
   showScene(0, false);

@@ -26,9 +26,11 @@ Voir [la documentation de la fiche 4](interactive/04/README.md) et [ses sources]
 
 La page `site/maquettes/index.html` rassemble deux expériences autonomes, publiées pour prévisualisation :
 
-- `site/maquettes/radio-oeillets/` : **22 h 55 — Restez à l’écoute**, une radio d’archives et un récit en six étapes sur les deux signaux de la Révolution des œillets.
-- `site/maquettes/persan/` : **Il ou elle ? Le bureau des traductions**, cinq étapes pour explorer le pronom persan `او` et le rôle du contexte dans la traduction.
+- `site/maquettes/radio-oeillets/` : **22 h 55 — Restez à l’écoute**, une radio d’archives et un récit en six étapes sur les deux signaux de la Révolution des œillets. La direction artistique évoque le Portugal des années 1970 : poste en bois, papier imprimé, vermillon et typographie d’affiche Archivo Black. Trois photographies d’archives sont intégrées avec leurs dates et crédits : un mural daté de 1974 selon son auteur, puis deux vues du Portugal en 1975 conservées au Nationaal Archief.
+- `site/maquettes/persan/` : **La bibliothèque des mots**, cinq étapes pour explorer le pronom persan `او` et le rôle du contexte dans la traduction. L’ambiance de bibliothèque s’appuie sur un véritable frontispice du *Mantiq al-Tayr*, conservé au Metropolitan Museum of Art et diffusé sous CC0, avec une palette de papier, bleu profond et or. La police persane Vazirmatn est auto-hébergée sous licence SIL OFL 1.1.
 
 Les parcours utilisent HTML, CSS et JavaScript sans dépendance, avec navigation au clavier, retours explicites, affichage mobile et respect de la préférence de réduction des animations. Les références sont présentées dans les pages et dans leurs fichiers `SOURCES.md`. Les archives sonores sont consultables sur les sites officiels, par liens externes.
+
+Les photographies de 1975 documentent les lendemains de la révolution ; leurs légendes conservent cette datation. Le frontispice persan sert de référence aux arts du livre ; les phrases pédagogiques ne sont pas des citations du manuscrit. Les notices et licences complètes figurent dans [les crédits photographiques de la radio](site/maquettes/radio-oeillets/ARCHIVES.md) et [les crédits visuels et typographiques de la bibliothèque persane](site/maquettes/persan/ASSETS.md).
 
 Ces maquettes n’ont pas encore de numéro de case. Pour une intégration ultérieure, leurs fichiers pourront être placés dans `interactive/NN/` avec une fiche de métadonnées et les liens adaptés. Le mécanisme de publication à la date prévue existe déjà pour la fiche 4.

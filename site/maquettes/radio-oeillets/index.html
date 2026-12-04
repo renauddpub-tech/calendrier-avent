@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142126">
+  <meta name="theme-color" content="#eee5cf">
   <meta name="description" content="Une radio à remonter le temps : de l’Eurovision aux deux signaux de la Révolution des œillets. Une expérience interactive en six étapes.">
   <title>22 h 55 — Restez à l’écoute</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portugal.css">
   <script src="app.js" defer></script>
 </head>
 <body data-chapter="0">
@@ -18,9 +19,21 @@
 
   <main>
     <div class="masthead">
-      <p class="eyebrow">Une nuit dans l’histoire <span>Maquette interactive</span></p>
-      <h1>22 h 55<span>Restez à l’écoute.</span></h1>
-      <div class="intro-meta"><span>Portugal · avril 1974</span><span>6 étapes · environ 5 min</span></div>
+      <div class="masthead-copy">
+        <p class="eyebrow"><span lang="pt">Uma canção, dois sinais</span>Une chanson, deux signaux</p>
+        <h1>22 h 55<span>Restez à l’écoute.</span></h1>
+        <div class="poster-rule"><strong>1974</strong><span>Lisbonne · Portugal<br>La nuit des deux chansons</span></div>
+        <p class="poster-intro">De la scène de l’Eurovision aux ondes de la révolution. Une chanson peut devenir un rendez-vous.</p>
+        <button class="primary masthead-start" type="button" data-go="1">Entrer dans l’histoire</button>
+        <div class="intro-meta"><span>6 étapes · environ 5 min</span><span>Archives photographiques et sonores</span></div>
+      </div>
+      <figure class="hero-archive">
+        <div class="archive-kicker">Les lendemains d’Avril<span>1975</span></div>
+        <a class="archive-open" href="assets/lisbonne-mfa-1975-02-11-mieremet.jpg" data-archive aria-label="Agrandir : militaires et habitants devant un bâtiment du MFA, 1975">
+          <img src="assets/lisbonne-mfa-1975-02-11-mieremet.jpg" width="1600" height="1061" alt="À l’entrée d’un bâtiment, une femme portant un enfant passe près de militaires en uniforme ; plusieurs véhicules se trouvent derrière le portail." fetchpriority="high">
+        </a>
+        <figcaption><strong>Portugal, 11 février 1975.</strong>Militaires et habitants à l’entrée d’un bâtiment du MFA, dans les mois qui suivent la révolution.<br>Photo : Rob Mieremet / Anefo · <a href="https://www.nationaalarchief.nl/onderzoeken/fotocollectie/ac6145a4-d0b4-102d-bcf8-003048976d84" target="_blank" rel="noopener noreferrer">Nationaal Archief, 927-7470</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</figcaption>
+      </figure>
     </div>
 
     <div class="experience">
@@ -122,6 +135,26 @@
       </div>
     </div>
 
+    <section class="archive-gallery" aria-labelledby="galleryTitle">
+      <div class="gallery-intro"><p class="eyebrow">1974–1975 · Sur les murs</p><h2 id="galleryTitle">Les lendemains d’Avril.</h2><p>Le récit raconte la nuit des deux signaux. Ces photographies ouvrent une fenêtre sur la révolution et ses lendemains : un mural du MFA, puis une façade politique dans Lisbonne.</p></div>
+      <div class="archive-grid">
+        <figure class="scene-photo">
+          <div class="archive-kicker">Mural du MFA<span>1974</span></div>
+          <a class="archive-open" href="assets/mural-mfa-1974-henrique-matos.jpg" data-archive aria-label="Agrandir : mural du MFA photographié par Henrique Matos">
+            <img src="assets/mural-mfa-1974-henrique-matos.jpg" width="874" height="382" alt="Mural représentant une locomotive rouge marquée MFA, avec les inscriptions Rumo à liberdade et Viva o 25 de Abril." loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>« Rumo à liberdade » — vers la liberté.</strong>Mural du MFA. 1974 selon la notice de l’auteur ; numérisation en 2008. Lieu non précisé.<br>Photo : <a href="https://commons.wikimedia.org/wiki/File:Rumo_a_liberdade_Henrique_Matos.jpg" target="_blank" rel="noopener noreferrer">Henrique Matos</a> · <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer">CC BY 2.5</a> · fichier inchangé.</figcaption>
+        </figure>
+        <figure class="scene-photo">
+          <div class="archive-kicker">Lisbonne<span>Début 1975</span></div>
+          <a class="archive-open" href="assets/lisbonne-pcp-debut-1975-mieremet.jpg" data-archive aria-label="Agrandir : façade d’un bureau du Parti communiste portugais, début 1975">
+            <img src="assets/lisbonne-pcp-debut-1975-mieremet.jpg" width="1600" height="1096" alt="Dans une rue de Lisbonne, façade d’un bureau du Parti communiste portugais avec des affiches et une grande banderole rouge." loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Lisbonne, début 1975.</strong>Façade d’un bureau du Parti communiste portugais, photographiée pendant une série consacrée à la campagne électorale et aux rues de la ville.<br>Photo : Rob Mieremet / Anefo · <a href="https://www.nationaalarchief.nl/onderzoeken/fotocollectie/ad933f9a-d0b4-102d-bcf8-003048976d84" target="_blank" rel="noopener noreferrer">Nationaal Archief, 254-9565</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="sources" id="sources" aria-labelledby="sourcesTitle">
       <p class="eyebrow">Les documents derrière le récit</p>
       <h2 id="sourcesTitle">Aux sources.</h2>
@@ -130,10 +163,15 @@
         <article id="source-chronologie"><span>LA CHRONOLOGIE</span><h3>Les deux signaux</h3><p>Heures, stations, préparation et déroulement de l’opération. Commission du cinquantenaire du 25 avril.</p><a href="https://50anos25abril.pt/historia/operacao-viragem-historica/" target="_blank" rel="noopener noreferrer">Consulter la chronologie</a></article>
         <article id="source-radio"><span>LA RADIO</span><h3>À l’antenne, à 22 h 55</h3><p>« Senha do MFA », extrait de Quatro Tempos, 24 avril 1974. Archives RTP, présentation de João Paulo Diniz.</p><a href="https://arquivos.rtp.pt/conteudos/senha-do-mfa/" target="_blank" rel="noopener noreferrer">Écouter chez RTP</a><br><a href="https://museu.rtp.pt/pt/exposicoes-temporarias/12/25-de-abril/377/a-queima-roupa" target="_blank" rel="noopener noreferrer">Explorer l’exposition du Musée RTP</a></article>
       </div>
-      <p class="archive-credit">Le poste est une évocation graphique. Les documents sonores se consultent sur leurs sites d’archives ; aucun enregistrement historique n’est reproduit dans la maquette. Les changements de point de vue sont des explications pédagogiques.</p>
+      <details class="photographic-sources"><summary>Les photographies, leurs dates et leurs crédits</summary><p>Les trois photographies sont présentées dans leur cadre intégral. Les deux clichés de Rob Mieremet datent de 1975 ; le mural est daté de 1974 par son photographe. Aucun de ces documents n’est présenté comme une prise de vue de la nuit des deux signaux.</p><p>Les fichiers du Nationaal Archief ont été réduits pour le Web. Les images n’ont été ni colorisées ni retouchées. Chaque légende donne l’auteur, la date, la notice et la licence.</p><a href="ARCHIVES.md">Consulter les notices photographiques complètes</a></details>
+      <p class="archive-credit">La composition s’inspire des imprimés et des postes de radio du Portugal des années 1970. Le poste est une évocation graphique. Les documents sonores se consultent sur leurs sites d’archives ; aucun enregistrement historique n’est reproduit dans la maquette. Les changements de point de vue sont des explications pédagogiques.</p>
     </section>
     <noscript><p class="noscript">Le récit complet est disponible ci-dessus. Activez JavaScript pour manipuler la radio et les deux points de vue.</p></noscript>
   </main>
+  <dialog id="archiveViewer" class="archive-viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-header"><strong id="viewerTitle">Photographie d’archives</strong><button type="button" id="closeArchive">Fermer</button></div>
+    <figure class="viewer-figure"><img id="viewerImage" alt=""><figcaption id="viewerCaption"></figcaption></figure>
+  </dialog>
   <footer><span>Une petite découverte, chaque jour.</span><div><a href="../">Les deux maquettes</a><a href="../../">Le calendrier</a></div></footer>
 </body>
 </html>

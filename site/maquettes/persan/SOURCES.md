@@ -2,6 +2,16 @@
 
 Prototype autonome du « Bureau des traductions », en cinq étapes. Les scènes sont des fictions pédagogiques ; aucun portrait ni prénom n’est utilisé pour faire inférer l’identité d’une personne. Les données de l’atelier sont entièrement intégrées aux fichiers locaux. Aucun appel réseau n’est nécessaire au fonctionnement ; les liens documentaires s’ouvrent à la demande.
 
+## Identité visuelle : La bibliothèque des mots
+
+La composition fait référence aux arts du livre persans : frontispice documenté, espace de lecture en feuillets, papier chaud, bleu lapis, vert profond et or vieilli. Aucun faux texte persan n’a été ajouté comme décor. Le document historique de l’en-tête ne constitue pas un exemple grammatical de l’atelier.
+
+- **Image de l’en-tête :** détail du frontispice du *Mantiq al-Tayr* (*Le Langage des oiseaux*), texte copié à Hérat en 1487, enluminure à Ispahan vers 1600. The Metropolitan Museum of Art, 63.210.1. Domaine public, programme Open Access / CC0. [Notice institutionnelle](https://www.metmuseum.org/art/collection/search/455250).
+- **Police persane :** Vazirmatn Regular, graisse 400, incluse localement sous licence SIL Open Font License 1.1. [Projet officiel](https://github.com/rastikerdar/vazirmatn). La licence intégrale accompagne le fichier de police dans les actifs.
+- **Traçabilité complète :** voir [ASSETS.md](ASSETS.md), qui précise les auteurs, les techniques, les téléchargements, les fichiers et leurs licences.
+
+Le recadrage de l’image est signalé par le mot « détail » dans sa légende. La police et l’image sont servies localement ; les pages de référence ne sont ouvertes qu’à la demande.
+
 ## Point linguistique central
 
 Le persan contemporain n’a pas de genre grammatical masculin/féminin. Le pronom de troisième personne du singulier او, transcrit *u*, ne distingue pas ces deux genres. Cela ne signifie ni absence de pronoms de troisième personne, ni absence de mots désignant des femmes ou des hommes, ni égalité sociale déductible de la grammaire.
