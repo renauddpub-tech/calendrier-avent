@@ -1,0 +1,16 @@
+{
+  "num": 5,
+  "title": "Une chanson de l’Eurovision et la Révolution des œillets",
+  "discipline": "Histoire · musique et politique",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/lisbonne-mfa-1975-02-11-mieremet.jpg",
+      "w": 1600,
+      "h": 1061,
+      "alt": "Militaires et habitants au Portugal en 1975 après la révolution",
+      "caption": "Portugal, février 1975. Rob Mieremet / Anefo, Nationaal Archief — CC0"
+    }
+  ]
+}

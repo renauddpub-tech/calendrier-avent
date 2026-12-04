@@ -1,0 +1,16 @@
+{
+  "num": 6,
+  "title": "Le persan sans « il » ni « elle »",
+  "discipline": "Linguistique · persan",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/mantiq-al-tayr-frontispice.jpg",
+      "w": 445,
+      "h": 624,
+      "alt": "Frontispice enluminé du Langage des oiseaux",
+      "caption": "The Metropolitan Museum of Art — domaine public"
+    }
+  ]
+}

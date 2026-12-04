@@ -34,3 +34,11 @@ Les parcours utilisent HTML, CSS et JavaScript sans dépendance, avec navigation
 Les photographies de 1975 documentent les lendemains de la révolution ; leurs légendes conservent cette datation. Le frontispice persan sert de référence aux arts du livre ; les phrases pédagogiques ne sont pas des citations du manuscrit. Les notices et licences complètes figurent dans [les crédits photographiques de la radio](site/maquettes/radio-oeillets/ARCHIVES.md) et [les crédits visuels et typographiques de la bibliothèque persane](site/maquettes/persan/ASSETS.md).
 
 Ces maquettes n’ont pas encore de numéro de case. Pour une intégration ultérieure, leurs fichiers pourront être placés dans `interactive/NN/` avec une fiche de métadonnées et les liens adaptés. Le mécanisme de publication à la date prévue existe déjà pour la fiche 4.
+
+## Publications des 5 et 6 décembre 2026
+
+La fiche du **5 décembre** (« Une chanson de l’Eurovision et la Révolution des œillets ») se trouve dans `interactive/05/` ; celle du **6 décembre** (« Le persan sans « il » ni « elle » ») dans `interactive/06/`.
+
+Les deux versions remplacent les archives des jours correspondants à la date de Paris, en appliquant le mécanisme de `scripts/build.sh` déjà utilisé pour le jour 4. Les anciennes URL de prévisualisation sont des redirections vers les cases 5 et 6, sans assets publics avant ouverture. Leurs sources et licences figurent dans les dossiers `interactive/05/` et `interactive/06/`. Ces sources restent consultables dans le dépôt GitHub public, même avant ouverture sur GitHub Pages.
+
+La suite de tests vérifie le verrouillage les 3–4 décembre, la publication de la fiche 5 le 5 décembre et celle de la fiche 6 le 6 décembre. Elle est exécutée par GitHub Actions avant chaque déploiement nécessaire.

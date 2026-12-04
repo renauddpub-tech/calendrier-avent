@@ -38,7 +38,9 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        shutil.copytree(REPO_ROOT / "interactive" / "04", cls.base / "interactive" / "04")
+        for day in (4, 5, 6):
+            number = f"{day:02d}"
+            shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
         shutil.copy2(REPO_ROOT / "scripts" / "build.sh", cls.base / "scripts" / "build.sh")
         (cls.base / "content").mkdir()
@@ -56,7 +58,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         cls.classic_contents = {}
         payload_root = Path(cls.workspace.name) / "synthetic-payloads"
-        for day in (3, 5):
+        for day in (3,):
             number = f"{day:02d}"
             payload = payload_root / number
             (payload / "assets").mkdir(parents=True)
@@ -97,7 +99,10 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        (cls.base / "content" / "04.enc").write_bytes(LEGACY_MARKER + b"\nNOT_AN_OPENSSL_ARCHIVE\n")
+        for day in (4, 5, 6):
+            (cls.base / "content" / f"{day:02d}.enc").write_bytes(
+                LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
+            )
 
         fake_bin = cls.base / "test-bin"
         fake_bin.mkdir()
@@ -176,6 +181,13 @@ class InteractiveBuildTests(unittest.TestCase):
                 with self.subTest(no_legacy_content=str(path.relative_to(self.output))):
                     self.assertNotIn(LEGACY_MARKER, path.read_bytes())
 
+        for name in ("radio-oeillets", "persan"):
+            preview_dir = self.output / "maquettes" / name
+            visible_files = {p.relative_to(preview_dir).as_posix() for p in preview_dir.rglob("*") if p.is_file()}
+            self.assertEqual(visible_files, {"index.html"})
+            redirect = (preview_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f"#case-{5 if name == 'radio-oeillets' else 6}", redirect)
+
         for name in ("index.html", "app.js", "style.css"):
             self.assertEqual((self.output / name).read_bytes(), (self.fixture / "site" / name).read_bytes())
         return {entry["num"]: entry for entry in index["days"]}
@@ -218,11 +230,34 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertEqual(len(data["counties"]), 67)
         self.assertEqual(len({county["fips"] for county in data["counties"]}), 67)
 
+    def assert_new_interactive_day(self, day, entry):
+        number = f"{day:02d}"
+        source = self.fixture / "interactive" / number
+        published = self.output / "days" / number
+        source_files = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
+        published_files = {p.relative_to(published) for p in published.rglob("*") if p.is_file()}
+        self.assertEqual(source_files, published_files)
+        for path in source_files:
+            self.assertEqual((source / path).read_bytes(), (published / path).read_bytes())
+        fiche = json.loads((published / "fiche.json").read_text(encoding="utf-8"))
+        self.assertEqual(fiche["num"], day)
+        self.assertEqual(fiche["format"], "interactive")
+        self.assertEqual(entry["format"], "interactive")
+        self.assertEqual(entry["title"], fiche["title"])
+        self.assertEqual(entry["discipline"], fiche["discipline"])
+        cover = next(b["src"] for b in fiche["blocks"] if b["t"] == "fig")
+        self.assertEqual(entry["cover"], cover)
+        self.assertTrue((published / cover).is_file())
+        page = (published / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'../../#case-{day}', page)
+        self.assertFalse("../maquettes/" in page)
+
     def test_december_03_keeps_interactive_day_locked(self):
         index = self.build("20261203", [3])
         self.assert_classic_day(3, index[3])
         self.assertFalse((self.output / "days" / "04").exists())
         self.assertFalse((self.output / "days" / "05").exists())
+        self.assertFalse((self.output / "days" / "06").exists())
         self.assertEqual(list(self.output.rglob("alabama.js")), [])
         self.assertEqual(list(self.output.rglob("blackbelt-nasa.jpg")), [])
 
@@ -231,12 +266,21 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assert_classic_day(3, index[3])
         self.assert_interactive_day(index[4])
         self.assertFalse((self.output / "days" / "05").exists())
+        self.assertFalse((self.output / "days" / "06").exists())
 
-    def test_december_05_preserves_both_classic_days(self):
+    def test_december_05_replaces_eurovision(self):
         index = self.build("20261205", [3, 4, 5])
         self.assert_classic_day(3, index[3])
         self.assert_interactive_day(index[4])
-        self.assert_classic_day(5, index[5])
+        self.assert_new_interactive_day(5, index[5])
+        self.assertFalse((self.output / "days" / "06").exists())
+
+    def test_december_06_replaces_persian(self):
+        index = self.build("20261206", [3, 4, 5, 6])
+        self.assert_classic_day(3, index[3])
+        self.assert_interactive_day(index[4])
+        self.assert_new_interactive_day(5, index[5])
+        self.assert_new_interactive_day(6, index[6])
 
 
 if __name__ == "__main__":

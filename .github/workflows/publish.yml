@@ -43,6 +43,9 @@ jobs:
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         if: steps.check.outputs.publish == 'true'
+      - name: Tester les dates de publication (archives fictives)
+        if: steps.check.outputs.publish == 'true'
+        run: python3 -B -m unittest discover -s tests -p 'test_interactive_build.py' -v
       - name: Déchiffrer les jours arrivés
         if: steps.check.outputs.publish == 'true'
         env:
