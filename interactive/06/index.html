@@ -8,9 +8,10 @@
   <meta name="description" content="Le mensonge parfait : une enquête interactive sur la morale de T. M. Scanlon, avec des extraits officiels de The Good Place.">
   <title>Jour 6 — Everything is fine. Vraiment ? · Contractualisme · Wassmas</title>
   <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="bon-endroit.css">
+  <script defer src="app.js?v=20261206-goodplace-v2"></script>
 </head>
-<body>
+<body class="good-place-edition">
   <a class="skip" href="#parcours">Aller à l'enquête</a>
   <header class="topbar">
     <a class="identity" href="../../#case-6" aria-label="Retour au calendrier, case 6"><span class="mark">w.</span><span>LE CALENDRIER<br>DES PETITES DÉCOUVERTES</span></a>
@@ -20,25 +21,41 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> JOUR 06 · PHILOSOPHIE MORALE</p>
+        <p class="eyebrow"><span class="dot"></span> JOUR 06 · UNE ENQUÊTE DANS L’ESPRIT DE <cite>THE GOOD PLACE</cite></p>
         <h1>Everything<br>is <em>fine.</em><span class="question">Vraiment&nbsp;?</span></h1>
-        <p class="hero-lede">Bienvenue dans un paradis où tout le monde est censé être heureux. Aujourd'hui, un dossier fait exception.</p>
+        <p class="hero-lede">Un accueil merveilleusement parfait. Des points de bonheur à foison. Et un minuscule problème moral qu’aucune machine ne sait résoudre.</p>
+        <div class="good-place-reference"><span aria-hidden="true">✦</span><p><strong>Le Bon Endroit, version philosophie.</strong><br>Une expérience originale inspirée de la série <cite>The Good Place</cite>, créée par Michael Schur. Pas un épisode officiel.</p></div>
         <div class="hero-meta"><span>6 séquences</span><span>6–8 minutes</span><span>Choix interactifs</span></div>
         <button id="heroStart" class="button button-dark hero-button" type="button">Ouvrir le dossier <span aria-hidden="true">↗</span></button>
         <p class="hero-fine">Un récit pédagogique original, en dialogue avec <cite>The Good Place</cite> et la philosophie de T. M. Scanlon.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="suncircle"><span class="spark s1">✳</span><span class="spark s2">✳</span><span class="spark s3">✳</span></div>
-        <div class="heaven-panel">
-          <div class="heaven-top"><span>THE HAPPINESS DEPARTMENT</span><span class="statuslight"></span></div>
-          <div class="heaven-face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
-          <strong>WELCOME!</strong><span>Votre satisfaction est notre plus haute priorité.</span>
-          <div class="panel-bottom"><span>QUARTIER 011</span><span class="panel-error">ANOMALIE : 01</span></div>
-        </div>
-        <div class="hero-flower flower-one"><span></span></div><div class="hero-flower flower-two"><span></span></div>
-        <div class="caption-stamp">BIENVENUE DANS L'INCONFORT MORAL</div>
+      <div class="hero-art">
+        <div class="sky-halo" aria-hidden="true"></div>
+        <div class="sky-spark sky-spark-a" aria-hidden="true">✳</div>
+        <div class="sky-spark sky-spark-b" aria-hidden="true">✦</div>
+        <div class="sky-spark sky-spark-c" aria-hidden="true">✳</div>
+        <svg class="neighborhood" viewBox="0 0 620 275" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lawn" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b5dab2"/><stop offset="1" stop-color="#89bc9a"/></linearGradient></defs>
+          <path d="M0 204q155-36 311-12t309-4v87H0z" fill="url(#lawn)"/>
+          <path d="M30 107h144v118H30z" fill="#ffeac4"/><path d="M17 111l87-81 85 81z" fill="#d99391"/><rect x="83" y="146" width="38" height="79" rx="18" fill="#a2c2d0"/><rect x="46" y="137" width="29" height="30" fill="#a2c2d0"/><rect x="133" y="137" width="29" height="30" fill="#a2c2d0"/>
+          <path d="M218 80h160v145H218z" fill="#e1eff0"/><path d="M204 90l94-71 94 71z" fill="#b9ada9"/><rect x="245" y="120" width="28" height="46" rx="14" fill="#9cc8bf"/><rect x="324" y="120" width="28" height="46" rx="14" fill="#9cc8bf"/><rect x="284" y="174" width="27" height="51" fill="#d4b99e"/>
+          <path d="M424 113h160v114H424z" fill="#ffc7b7"/><path d="M412 115l90-64 92 64z" fill="#c6a9c5"/><rect x="447" y="139" width="40" height="42" rx="20" fill="#f3edc8"/><rect x="515" y="138" width="40" height="43" rx="20" fill="#f3edc8"/>
+          <g fill="#4a966c"><circle cx="7" cy="173" r="44"/><circle cx="606" cy="176" r="49"/><circle cx="193" cy="220" r="33"/></g>
+          <path d="M0 234q156-28 307 0t313-3" stroke="#fef9dd" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="floating-greeting" aria-hidden="true"><span class="greeting-star">✻</span><strong>WELCOME!</strong><span>Tout est absolument parfait.</span><small>SAUF CE PETIT DÉTAIL…</small></div>
+        <figure class="series-snapshot">
+          <a class="snapshot-link" href="https://www.youtube.com/watch?v=QUryHj6L1Bg" target="_blank" rel="noopener noreferrer" aria-label="Voir l'extrait officiel Welcome To The Good Place avec Michael et Eleanor sur YouTube">
+            <img src="https://i.ytimg.com/vi/QUryHj6L1Bg/hqdefault.jpg" width="480" height="360" alt="Vignette de la vidéo officielle The Good Place, Michael accueillant Eleanor au Bon Endroit." fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+            <span class="snapshot-play" aria-hidden="true">▶</span>
+            <span class="snapshot-label">EXTRAIT OFFICIEL · VOIR LA SCÈNE ↗</span>
+          </a>
+          <figcaption><cite>The Good Place</cite> — Michael et Eleanor, extrait « Welcome To The Good Place » publié par la <a href="https://www.youtube.com/watch?v=QUryHj6L1Bg" target="_blank" rel="noopener noreferrer">chaîne officielle sur YouTube</a>. © NBCUniversal. Vignette chargée depuis YouTube.</figcaption>
+        </figure>
       </div>
     </section>
+
+    <div class="heaven-ribbon" role="note"><span>✦ UN QUARTIER IDYLLIQUE</span><span>✳ DES DILEMMES ABSURDES</span><span>♡ UNE VRAIE QUESTION PHILOSOPHIQUE</span><span class="ribbon-right">INSPIRÉ DE THE GOOD PLACE · © NBCUNIVERSAL POUR LES EXTRAITS</span></div>
 
     <section class="experience" id="parcours" aria-label="Enquête interactive">
       <aside class="journey-menu" aria-label="Progression de l'enquête">
@@ -94,6 +111,11 @@
             <button type="button" class="decision-card" data-decision="ask" aria-pressed="false"><span class="choice-symbol">✉</span><span><strong>Demander son avis</strong><small>Expliquer les conséquences et laisser Camille décider.</small></span><span class="choice-tick">↗</span></button>
           </fieldset>
           <p id="decisionFeedback" class="decision-feedback" role="status" aria-live="polite">Choisissez une option pour poursuivre l'enquête.</p>
+          <div class="media-module media-cameo">
+            <div class="media-meta"><span class="media-pill">MICHAEL VOUS ACCUEILLE</span><span>Un clin d’œil officiel, pas une réaction à votre décision</span></div>
+            <div class="media-slot" data-media-slot="michael"><div class="media-placeholder"><span class="play-disc" aria-hidden="true">▶</span><p>Michael : bienvenue au Bon Endroit !</p><button class="button button-outline" data-load-media="michael" type="button">Voir le GIF de Michael</button></div></div>
+            <p class="credit">Personnage : Michael (<cite>The Good Place</cite>). GIF publié par <a href="https://giphy.com/gifs/thegoodplace-nbc-the-good-place-iGvJo60YmnMnQZNkOp" target="_blank" rel="noopener noreferrer">le compte officiel @thegoodplace sur GIPHY</a>. © NBCUniversal.</p>
+          </div>
         </section>
 
         <section class="chapter" id="sequence-3" data-chapter="2" aria-labelledby="titre-3">
@@ -110,6 +132,11 @@
           </div>
           <div class="insight"><span class="insight-star">✳</span><div><strong>Tout ce qui compte tient-il dans un total ?</strong><p>Le résultat peut être favorable. Mais une décision qui apporte du bonheur peut-elle malgré tout être injustifiable envers la personne concernée ?</p></div></div>
           <p class="note">La satire vise un calcul simpliste, pas une présentation fidèle de toutes les formes de conséquentialisme.</p>
+          <div class="media-module media-cameo">
+            <div class="media-meta"><span class="media-pill">LE PETIT MOMENT « HOLY FORKING… »</span><span>Une réaction d’Eleanor, dans la série</span></div>
+            <div class="media-slot" data-media-slot="eleanorwow"><div class="media-placeholder"><span class="play-disc" aria-hidden="true">▶</span><p>Eleanor découvre l’imprévu.</p><button class="button button-outline" data-load-media="eleanorwow" type="button">Voir le GIF d’Eleanor</button></div></div>
+            <p class="credit">Personnage : Eleanor Shellstrop (<cite>The Good Place</cite>). GIF publié par <a href="https://giphy.com/gifs/thegoodplace-nbc-the-good-place-ZB95y3XSFbljaNu7mT" target="_blank" rel="noopener noreferrer">le compte officiel @thegoodplace sur GIPHY</a>. © NBCUniversal.</p>
+          </div>
         </section>
 
         <section class="chapter" id="sequence-4" data-chapter="3" aria-labelledby="titre-4">
@@ -142,8 +169,8 @@
               <span>— Reformulation pédagogique de l'idée de T. M. Scanlon</span>
             </div>
             <div class="video-module">
-              <div class="video-frame" data-media-slot="chidi"><div class="video-placeholder"><span class="video-stamp">THE GOOD PLACE · S1 E6</span><span class="play-circle">▶</span><strong>Eleanor & Chidi : le contractualisme</strong><button class="button button-light" data-load-media="chidi" type="button">Lire l'extrait officiel</button></div></div>
-              <p class="credit"><cite>The Good Place</cite>, saison 1, épisode 6, « What We Owe to Each Other » (2016). Création : Michael Schur. © NBCUniversal. Extrait publié le 31 mai 2026 par <a href="https://www.youtube.com/watch?v=5EnPCumxQqA" target="_blank" rel="noopener noreferrer">la chaîne officielle YouTube The Good Place</a> ; lecteur intégré à la demande.</p>
+              <div class="video-frame" data-media-slot="chidi"><div class="video-placeholder video-poster"><img src="https://i.ytimg.com/vi/5EnPCumxQqA/hqdefault.jpg" width="480" height="360" alt="Vignette officielle de la scène où Chidi explique le contractualisme à Eleanor." loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="video-stamp">THE GOOD PLACE · SAISON 1, ÉPISODE 6</span><span class="play-circle" aria-hidden="true">▶</span><strong>Eleanor & Chidi : le contractualisme</strong><button class="button button-light" data-load-media="chidi" type="button">Regarder la scène officielle</button></div></div>
+              <p class="credit"><cite>The Good Place</cite>, saison 1, épisode 6, « What We Owe to Each Other » (2016). Création : Michael Schur. © NBCUniversal. Extrait publié le 31 mai 2026 par <a href="https://www.youtube.com/watch?v=5EnPCumxQqA" target="_blank" rel="noopener noreferrer">la chaîne officielle YouTube The Good Place</a>. Vignette et lecteur fournis par YouTube ; vidéo chargée après clic.</p>
             </div>
           </div>
           <div class="principle-lab">
@@ -181,16 +208,16 @@
     </section>
 
     <section class="bibliography" id="sources">
-      <div class="sources-head"><p class="eyebrow">LE CARNET DE SOURCES</p><h2>Fiction, philosophie et télévision.</h2><p>Cette maquette est une création pédagogique indépendante. Elle ne reprend aucun dialogue ni extrait sous forme de fichier vidéo ou GIF réhébergé.</p></div>
+      <div class="sources-head"><p class="eyebrow">LE CARNET DE SOURCES</p><h2>Fiction, philosophie et télévision.</h2><p>Cette enquête est une création pédagogique indépendante. Les images de la série visibles sont des vignettes officielles chargées depuis YouTube ; les GIF et extraits ne sont pas réhébergés.</p></div>
       <div class="sources-grid">
         <article><span>01 / PHILOSOPHIE</span><h3>T. M. Scanlon</h3><p><cite>What We Owe to Each Other</cite>, Harvard University Press, 1998. La notion de rejet raisonnable est présentée ici de manière simplifiée.</p></article>
         <article><span>02 / SÉRIE</span><h3><cite>The Good Place</cite></h3><p>Série créée par Michael Schur. Saison 1, épisode 6, « What We Owe to Each Other » (NBC, 13 octobre 2016). © NBCUniversal.</p><a href="https://www.peacocktv.com/watch-online/tv/the-good-place/8072313607672974112/seasons/1" target="_blank" rel="noopener noreferrer">Fiche officielle de la saison ↗</a></article>
         <article><span>03 / EXTRAITS</span><h3>Lecteurs officiels</h3><p>GIF issus du compte GIPHY officiel @thegoodplace. Vidéo diffusée par la chaîne YouTube officielle The Good Place. Leur affichage dépend des règles des plateformes.</p><a href="https://www.youtube.com/watch?v=5EnPCumxQqA" target="_blank" rel="noopener noreferrer">Voir l'extrait sur YouTube ↗</a></article>
       </div>
-      <p class="copyright-note">La citation de la série n'autorise pas à copier librement ses images. Les médias externes s'affichent uniquement après votre action, via les lecteurs des ayants droit et plateformes. Si l'intégration est indisponible, les liens sources restent utilisables. Aucune scène de l'effacement de mémoire n'est présentée comme une scène de la série.</p>
+      <p class="copyright-note">La citation de la série n'autorise pas à copier librement ses images. Les vignettes officielles YouTube se chargent à l’affichage ; les lecteurs GIF et vidéo se lancent uniquement après votre action, via les plateformes qui les diffusent. Si l'intégration est indisponible, les liens sources restent utilisables. Aucune scène de l'effacement de mémoire n'est présentée comme une scène de la série.</p>
     </section>
   </main>
-  <footer class="footer"><span>WASSMAS — LE LABORATOIRE</span><a href="../../#case-6">Case 6 du calendrier</a><a href="../../#case-6">Calendrier</a><a href="#sources">Sources et crédits</a></footer>
+  <footer class="footer"><span>WASSMAS — LE BON ENDROIT ? · JOUR 06</span><a href="../../#case-6">Case 6 du calendrier</a><a href="../../#case-6">Calendrier</a><a href="#sources">Sources et crédits</a></footer>
   <noscript><div class="nojs"><strong>JavaScript est désactivé.</strong> Vous pouvez lire toutes les séquences ci-dessus, mais les choix et les médias intégrés nécessitent JavaScript. Les sources restent accessibles via leurs liens.</div></noscript>
 </body>
 </html>

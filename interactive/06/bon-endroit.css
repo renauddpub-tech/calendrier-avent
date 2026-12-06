@@ -1,0 +1,311 @@
+/* Édition Bon Endroit : une interprétation graphique originale, sans logos ni images de la série réhébergés.
+   Les deux vignettes officielles sont chargées depuis YouTube et créditées dans la page. */
+
+:root{
+ --green:#245e56;
+ --green2:#418c80;
+ --mint:#e7f6ec;
+ --cream:#fffcf3;
+ --ink:#173b36;
+ --muted:#537b73;
+ --outline:#c6ddd1;
+ --salmon:#ef8588;
+ --accent:#fff1b1;
+}
+body.good-place-edition{background:#fffefa;color:#214e49}
+.good-place-edition .topbar{
+ background:#f6faf1;border-bottom:3px solid #fff9d8;box-shadow:0 2px 0 #b5dcca;
+ position:relative;z-index:6
+}
+.good-place-edition .topbar:after{
+ content:"";position:absolute;bottom:-6px;left:0;right:0;height:3px;
+ background:repeating-linear-gradient(90deg,#f3bdc5 0 42px,#b8e4de 42px 84px,#f9dfa1 84px 126px,#c3d6b7 126px 168px)
+}
+.good-place-edition .identity{color:#2c796d}
+.good-place-edition .mark{color:#ed9ca0}
+.good-place-edition .test-tag{
+ background:#e4f6e8;border:1px solid #a7d5be;color:#347e69;
+ border-radius:50px;padding:8px 13px;white-space:nowrap
+}
+.good-place-edition .hero{
+ background:linear-gradient(137deg,#f5fcf1 0%,#e4f5ef 55%,#fff5d5 100%);
+ grid-template-columns:minmax(0,1.01fr) minmax(0,.99fr);
+ min-height:700px;border-bottom:4px solid #acd9d0
+}
+.good-place-edition .hero-copy{
+ position:relative;isolation:isolate;
+ padding:clamp(35px,5vw,85px) clamp(22px,6.1vw,90px) 57px
+}
+.good-place-edition .hero-copy:before{
+ content:"✳";position:absolute;top:15px;right:20px;font-size:70px;color:#f8bcbb;z-index:-1;
+ transform:rotate(21deg);opacity:.5
+}
+.good-place-edition .hero-copy .eyebrow{
+ display:inline-flex;align-items:center;gap:4px;
+ color:#376f65;background:#fffdf1;border:1px solid #cce5d2;
+ padding:10px 15px;line-height:1.55;border-radius:4px;box-shadow:4px 4px 0 #c6e4d7
+}
+.good-place-edition .hero-copy .dot{background:#ec969a}
+.good-place-edition .hero h1{font-size:clamp(65px,8.5vw,124px);letter-spacing:-.075em;line-height:.96;color:#235a54;margin:37px 0 26px}
+.good-place-edition .hero h1 em{color:#ed8e9a;text-shadow:3px 4px 0 #fee6c2}
+.good-place-edition .hero h1 .question{color:#30746b;margin-top:12px}
+.good-place-edition .hero-lede{color:#496d63;max-width:37ch;font-size:clamp(17px,2vw,21px)}
+.good-place-edition .hero-meta{margin-top:19px}
+.good-place-edition .hero-meta span{background:#fffdf1;border:1px solid #c1e0cf;border-radius:50px;padding:6px 12px;color:#416e60}
+.good-place-edition .hero-button{
+ background:#276f62;border:0;border-radius:40px;padding:16px 27px;
+ box-shadow:0 7px 0 #b8d4af;min-height:54px;font-size:15px
+}
+.good-place-edition .hero-button:hover:not(:disabled){background:#1b5649;transform:translateY(-3px)}
+.good-place-reference{
+ display:flex;align-items:flex-start;gap:15px;margin-top:24px;
+ padding:15px 16px 12px;background:#fffce6;border-left:4px solid #f2c65f;
+ max-width:490px;border-radius:0 14px 14px 0
+}
+.good-place-reference>span{font-size:29px;line-height:1;color:#e5a84d}
+.good-place-reference p{margin:0;color:#526b61;font-size:12px;line-height:1.6}
+.good-place-reference strong{color:#245b4e}
+.good-place-edition .hero-fine{margin-top:22px;max-width:47ch;color:#607b6d}
+.good-place-edition .hero-art{
+ min-height:700px;
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;
+ overflow:hidden;
+ background:linear-gradient(180deg,#b6e5ec 0%,#d1eff0 49%,#e6f4d0 76%,#c2e0b0 100%);
+ padding:27px clamp(15px,3vw,42px) 34px
+}
+.good-place-edition .hero-art:before,.good-place-edition .hero-art:after{display:none}
+.good-place-edition .sky-halo{
+ position:absolute;z-index:0;top:-160px;left:16%;width:510px;height:510px;
+ border-radius:50%;background:#fffbd5;box-shadow:0 0 0 60px #fffceb40,0 0 0 125px #fffceb24
+}
+.good-place-edition .sky-spark{position:absolute;font-family:Georgia,serif;color:#fff4ab;z-index:2;pointer-events:none}
+.good-place-edition .sky-spark-a{top:26px;left:26px;font-size:58px}
+.good-place-edition .sky-spark-b{top:100px;right:21px;font-size:52px;color:#fff}
+.good-place-edition .sky-spark-c{bottom:115px;right:28px;font-size:54px;color:#ffefb7}
+.good-place-edition .neighborhood{
+ width:100%;height:auto;position:absolute;bottom:-6px;left:0;z-index:0;
+ opacity:.8;filter:saturate(.88);pointer-events:none
+}
+.good-place-edition .floating-greeting{
+ z-index:2;display:grid;align-content:center;justify-items:center;gap:4px;
+ min-width:min(360px,92%);max-width:460px;
+ border-radius:10px 10px 50% 50% / 10px 10px 15% 15%;
+ padding:20px 30px 19px;
+ color:#235f55;background:#fffcef;border:5px solid #f4e3b2;
+ box-shadow:0 8px 0 #9ec7b7,0 18px 30px #245e5630;
+ transform:rotate(-4deg);text-align:center
+}
+.good-place-edition .floating-greeting .greeting-star{position:absolute;top:5px;left:15px;color:#e9a8ac;font-size:24px}
+.good-place-edition .floating-greeting strong{font:normal clamp(38px,4.7vw,61px)/.95 Georgia,serif;letter-spacing:-.04em}
+.good-place-edition .floating-greeting>span:not(.greeting-star){font:normal 16px/1.35 Georgia,serif;color:#4d8578}
+.good-place-edition .floating-greeting small{
+ font-size:9px;letter-spacing:.18em;font-weight:850;margin-top:8px;background:#fbe2d7;
+ border-radius:20px;padding:6px 13px;color:#bd6d6c
+}
+.good-place-edition .series-snapshot{
+ position:relative;z-index:2;
+ background:#fffefa;padding:9px 9px 15px;
+ width:min(475px,100%);margin:7px auto 10px;
+ box-shadow:0 12px 0 #a6c5a5,0 20px 42px #204a3e45;
+ border:1px solid #bdd2ca;transform:rotate(2deg)
+}
+.good-place-edition .snapshot-link{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#5a9a8f}
+.good-place-edition .snapshot-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.good-place-edition .snapshot-link:hover img{transform:scale(1.055)}
+.good-place-edition .snapshot-link:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,#132e2d99)}
+.good-place-edition .snapshot-play{
+ position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:66px;height:66px;background:#ef8286f0;color:white;border:3px solid white;
+ border-radius:50%;font-size:25px;box-shadow:0 0 0 5px #fff8
+}
+.good-place-edition .snapshot-label{
+ position:absolute;bottom:15px;left:17px;right:12px;color:white;z-index:3;
+ font-size:10px;font-weight:850;letter-spacing:.08em;text-shadow:0 1px 5px #18352e
+}
+.good-place-edition .series-snapshot figcaption{
+ margin-top:12px;color:#466960;font-size:11px;line-height:1.65
+}
+.good-place-edition .series-snapshot figcaption a{color:#2d766b;font-weight:700}
+.heaven-ribbon{
+ min-height:58px;display:flex;gap:12px 32px;align-items:center;justify-content:center;
+ padding:14px 25px;flex-wrap:wrap;
+ border-top:3px solid #fcf4c4;border-bottom:2px solid #c3dcc8;
+ background:#f8edcb;color:#39776a;font-size:11px;font-weight:850;letter-spacing:.06em;text-align:center
+}
+.heaven-ribbon span:first-child{color:#df8483}
+.heaven-ribbon .ribbon-right{font-size:9px;font-weight:700;letter-spacing:.04em;color:#818e72}
+.good-place-edition .experience{padding-top:72px}
+.good-place-edition .journey-menu{border-top:5px solid #e6a3a6;background:#f8faf2;border-radius:10px;padding:23px 15px;box-shadow:5px 5px 0 #d9e8d8}
+.good-place-edition .journey-top strong{color:#408b80}
+.good-place-edition .progressbar{background:#dfefeb;border-radius:50px}
+.good-place-edition .progressbar span{background:linear-gradient(90deg,#9acfc3,#f0a3b5)}
+.good-place-edition .step-button[aria-current="step"]{
+ border-left-color:#ed9395;background:#e2f5ee;color:#2c7060;border-radius:0 6px 6px 0
+}
+.good-place-edition .menu-note{color:#7a998d}
+.good-place-edition .chapter{position:relative}
+.good-place-edition .section-number{
+ display:inline-block;padding:8px 13px;background:#eef7e8;border:1px solid #d5e8d9;color:#3f8679;
+ border-radius:30px;font-size:11px;margin:0 0 20px
+}
+.good-place-edition .chapter h2{color:#285f5a;letter-spacing:-.05em}
+.good-place-edition .chapter h2 em{color:#de8993}
+.good-place-edition .chapter .intro{color:#466a63}
+.good-place-edition .chapter:not(#sequence-5) .intro:after{
+ content:"✻";display:inline;padding-left:9px;color:#e8a9ab;font-size:21px;white-space:nowrap
+}
+.good-place-edition .good-message{
+ position:relative;background:linear-gradient(125deg,#d9f3dd,#ecfaec);
+ border:5px double #90cbbd;border-radius:18px;box-shadow:9px 9px 0 #c5e0d1
+}
+.good-place-edition .good-message:after{
+ content:"✳ ✦ ✳";display:block;color:#e7979c;letter-spacing:7px;font-size:20px;margin-top:13px
+}
+.good-place-edition .good-message .smiley{background:#f9fff0;border:4px solid #4e9673;transform:rotate(-7deg);color:#4b9b7f}
+.good-place-edition .good-header{color:#37816f}
+.good-place-edition .media-module{
+ background:#fffef8;border:2px solid #c8dcd4;
+ padding:15px;border-radius:12px;
+ box-shadow:6px 6px 0 #e5eee4;max-width:650px
+}
+.good-place-edition .media-meta{align-items:center;color:#5a887d;font-size:12px}
+.good-place-edition .media-pill{color:#b8757a;letter-spacing:.06em}
+.good-place-edition .media-slot{background:linear-gradient(145deg,#c7e8df,#a6d7cd);border-radius:8px;border:1px solid #80b7ad}
+.good-place-edition .media-placeholder{padding:24px;color:#2e6a60}
+.good-place-edition .media-placeholder .play-disc{
+ border:2px solid #439687;background:#f9ffea;color:#297d68;width:58px;height:58px;box-shadow:0 4px 0 #9dccba
+}
+.good-place-edition .media-placeholder p{font-size:26px}
+.good-place-edition .media-placeholder .button{border-radius:40px;background:#fff9df}
+.good-place-edition .credit{color:#527d72}
+.good-place-edition .credit a{color:#1b6d5f;font-weight:750}
+.good-place-edition .media-cameo{
+ margin:28px 0;max-width:590px;background:#f9f9ee;border:3px solid #fde2cf;
+ box-shadow:7px 7px 0 #eacbb8;transform:rotate(-.8deg)
+}
+.good-place-edition .media-cameo .media-slot{min-height:175px}
+.good-place-edition .media-slot[data-media-slot="michael"] iframe,
+.good-place-edition .media-slot[data-media-slot="eleanorwow"] iframe{
+ max-width:460px;aspect-ratio:1/1
+}
+.good-place-edition .fiction-tag{
+ background:#f8e6e2;border:1px solid #e5b7ad;color:#a95e58;border-radius:6px;font-size:10px
+}
+.good-place-edition .case-file{
+ background:#fffef3;border:2px dashed #b3cfc5;
+ box-shadow:8px 9px 0 #dfece4;border-radius:9px
+}
+.good-place-edition .file-data div{background:#e8f4eb;border-radius:3px}
+.good-place-edition .decision-card{border:2px solid #cae0d8;border-radius:12px;background:#fffefa}
+.good-place-edition .decision-card[aria-pressed="true"]{border:3px solid #e996a0;background:#fef1ea;padding:12px 16px}
+.good-place-edition .choice-symbol{background:#f3e8d0;color:#ba7972}
+.good-place-edition .decision-feedback{background:#f4f9e9;border-left:4px solid #a8cba2}
+.good-place-edition .calculator{
+ background:#225c52;border:6px solid #edcdad;border-radius:13px;
+ box-shadow:8px 8px 0 #b2d8c6
+}
+.good-place-edition .calc-display strong{color:#ffe8a3}
+.good-place-edition .meter span{background:linear-gradient(90deg,#f1d08c,#f4a7ad)}
+.good-place-edition .metric-row.warning strong{color:#f3b2bc}
+.good-place-edition .insight{background:#fff2d6;border-left-color:#efac87;border-radius:0 12px 12px 0}
+.good-place-edition .insight-star{color:#e6a36e}
+.good-place-edition .voices button{border:2px solid #d7e5cd;background:#fafff5;border-radius:10px}
+.good-place-edition .voices button[aria-pressed="true"]{border:3px solid #ef999f;background:#fcece5;padding:15px 12px}
+.good-place-edition .voice-quote{background:#f2f8e9;border-left-color:#e4a0a9;border-radius:0 12px 12px 0}
+.good-place-edition .voice-quote p{color:#23645e}
+.good-place-edition .classroom{
+ background:#f3e6cf;border:8px solid #f3d9b3;border-radius:12px;box-shadow:7px 7px 0 #e4efdf
+}
+.good-place-edition .board{background:#1e5550;border-color:#dcba8d;box-shadow:inset 0 0 27px #184139a6}
+.good-place-edition .video-module{background:#fffef4;border-radius:7px;padding:14px}
+.good-place-edition .video-frame{background:#17443a;min-height:265px}
+.good-place-edition .video-poster{
+ position:relative;isolation:isolate;min-height:310px;width:100%;padding:35px 22px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;
+ overflow:hidden
+}
+.good-place-edition .video-poster img{
+ position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;
+ filter:brightness(.7) saturate(.95)
+}
+.good-place-edition .video-poster:before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:linear-gradient(180deg,#14392c38,#092c28bb)
+}
+.good-place-edition .video-poster .video-stamp,
+.good-place-edition .video-poster strong,
+.good-place-edition .video-poster .play-circle{color:white;text-shadow:0 2px 9px #111}
+.good-place-edition .video-poster .play-circle{background:#ee878d;border:2px solid #fff}
+.good-place-edition .video-poster .button{border-radius:25px;color:#275f53}
+.good-place-edition .principle-lab{background:#f3faf0;border:2px solid #d2e8d8;padding:22px;border-radius:10px}
+.good-place-edition .principle-lab h3{color:#2f6860}
+.good-place-edition .rule-options button{background:#fffcf0;border:2px solid #d2e5d7;border-radius:10px}
+.good-place-edition .rule-options button[aria-pressed="true"]{border:3px solid #eda0a4;background:#ffeff0;padding:16px}
+.good-place-edition .rule-feedback{background:#f9f7e8;border-left-color:#e8b77c}
+.good-place-edition .result-sheet{background:#fffff6;border:6px double #c2ded2;box-shadow:8px 8px 0 #e7f0e2}
+.good-place-edition .result-lesson{background:#e6f6e9;border-radius:9px}
+.good-place-edition .result-lesson strong{color:#226357}
+.good-place-edition .control-next,.good-place-edition .button-dark{background:#327a69;border-color:#327a69;border-radius:28px}
+.good-place-edition .control-back,.good-place-edition .button-outline{border-radius:28px}
+.good-place-edition .bibliography{background:#e8f5e9;border-top:5px solid #f7e5b8}
+.good-place-edition .sources-grid article{border:2px solid #d2e3d5;border-radius:10px}
+.good-place-edition .footer{background:#2c675e}
+@media(min-width:1200px){
+ .good-place-edition .hero h1{font-size:112px}
+ .good-place-edition .hero-copy{padding-top:90px}
+}
+@media(max-width:980px) and (min-width:681px){
+ .good-place-edition .hero{grid-template-columns:1fr .95fr}
+ .good-place-edition .hero-copy{padding:42px 26px}
+ .good-place-edition .hero h1{font-size:clamp(60px,8.5vw,91px)}
+ .good-place-edition .hero-art{min-height:660px;padding:22px 18px 30px}
+ .good-place-edition .floating-greeting{min-width:auto;width:90%;padding:15px}
+ .good-place-edition .floating-greeting strong{font-size:36px}
+ .good-place-edition .series-snapshot{max-width:96%}
+}
+@media(max-width:680px){
+ .good-place-edition .topbar{padding:9px 16px}
+ .good-place-edition .hero{display:flex;flex-direction:column;min-height:0}
+ .good-place-edition .hero-copy{padding:32px 22px 34px}
+ .good-place-edition .hero-copy .eyebrow{max-width:100%;font-size:9px;letter-spacing:.06em;padding:8px 10px}
+ .good-place-edition .hero h1{font-size:clamp(57px,13.7vw,88px);margin:30px 0 23px}
+ .good-place-edition .hero h1 .question{font-size:clamp(38px,8vw,56px)}
+ .good-place-edition .hero-lede{font-size:18px}
+ .good-place-reference{padding:13px 12px}
+ .good-place-edition .hero-art{min-height:485px;padding:24px 24px 39px;gap:21px}
+ .good-place-edition .sky-halo{width:390px;height:390px;left:-12%;top:-90px}
+ .good-place-edition .floating-greeting{padding:13px 20px 16px;min-width:0;width:92%}
+ .good-place-edition .floating-greeting strong{font-size:42px}
+ .good-place-edition .floating-greeting>span:not(.greeting-star){font-size:13px}
+ .good-place-edition .series-snapshot{width:min(360px,96%);margin:5px auto 10px;transform:rotate(1deg)}
+ .good-place-edition .snapshot-link{aspect-ratio:16/9}
+ .good-place-edition .snapshot-play{width:52px;height:52px;font-size:20px}
+ .good-place-edition .series-snapshot figcaption{font-size:10px}
+ .good-place-edition .neighborhood{bottom:0}
+ .heaven-ribbon{padding:14px 12px;gap:7px 20px;font-size:10px}
+ .heaven-ribbon span{flex:1 1 43%;text-align:center}
+ .heaven-ribbon .ribbon-right{flex:1 1 100%;font-size:9px}
+ .good-place-edition .experience{padding:24px 17px 45px}
+ .good-place-edition .journey-menu{background:none;box-shadow:none;padding:0 0 20px;margin:0 0 23px;border-top:0;border-radius:0}
+ .good-place-edition .section-number{font-size:9px}
+ .good-place-edition .chapter h2{font-size:clamp(43px,10.5vw,60px)}
+ .good-place-edition .media-cameo{transform:none}
+ .good-place-edition .classroom{border-width:5px;padding:8px}
+ .good-place-edition .video-module{padding:6px}
+ .good-place-edition .video-poster{min-height:220px;padding:20px 10px}
+ .good-place-edition .video-poster strong{font-size:21px}
+ .good-place-edition .principle-lab{padding:15px}
+ .good-place-edition .chapter-controls{border-top-color:#cfe2d7}
+ .good-place-edition .sources-grid article{padding:20px}
+}
+@media(max-width:345px){
+ .good-place-edition .hero h1{font-size:54px}
+ .good-place-edition .hero-art{padding:20px 12px 36px}
+ .good-place-edition .series-snapshot{width:95%}
+ .good-place-edition .floating-greeting strong{font-size:36px}
+ .good-place-edition .snapshot-label{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .good-place-edition .snapshot-link img{transition:none}
+ .good-place-edition .hero-button:hover:not(:disabled){transform:none}
+}

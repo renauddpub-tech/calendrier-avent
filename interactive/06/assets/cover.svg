@@ -1,8 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titre description">
-<title id="titre">Everything is fine. Vraiment ?</title><desc id="description">Affiche vert menthe, cercle souriant, étoiles géométriques et typographie éditoriale.</desc>
-<rect width="1200" height="900" fill="#cce9c0"/><circle cx="850" cy="370" r="340" fill="#def2cc" stroke="#73a780" stroke-width="5"/><circle cx="850" cy="370" r="270" fill="none" stroke="#a8d09d" stroke-width="2"/>
-<g fill="#4a9668" font-family="Georgia,serif"><text x="125" y="160" font-size="35" letter-spacing="7">PHILOSOPHIE MORALE — J06</text></g>
-<rect x="180" y="218" width="660" height="460" rx="8" fill="#fffdf3" stroke="#2e704c" stroke-width="8" transform="rotate(-4 500 450)"/>
-<circle cx="515" cy="420" r="140" fill="#daf0bb" stroke="#275f43" stroke-width="10"/><circle cx="458" cy="382" r="16" fill="#275f43"/><circle cx="570" cy="382" r="16" fill="#275f43"/><path d="M446 450Q516 534 588 450" fill="none" stroke="#275f43" stroke-width="12" stroke-linecap="round"/>
-<g font-family="Georgia,serif" fill="#205339"><text x="155" y="745" font-size="92" font-weight="700" letter-spacing="-5">Everything is fine.</text><text x="165" y="827" font-size="82" font-style="italic">Vraiment ?</text></g>
-<g fill="#427e56" font-size="95" font-family="Georgia,serif"><text x="1000" y="255">✳</text><text x="1020" y="760">✳</text><text x="65" y="455">✳</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titre desc">
+<title id="titre">Everything is fine. Vraiment ? — Jour 6</title>
+<desc id="desc">Couverture originale pastel inspirée de l'atmosphère du Bon Endroit : quartier idyllique, panneau de bienvenue, ciel azur et une interrogation morale.</desc>
+<defs>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b5e3eb"/><stop offset="1" stop-color="#e3f3d9"/></linearGradient>
+<linearGradient id="grass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c1dfb2"/><stop offset="1" stop-color="#8ec0a8"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="180%" height="180%"><feDropShadow dx="3" dy="13" stdDeviation="9" flood-color="#3a6351" flood-opacity=".28"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="890" cy="148" r="205" fill="#fff9cf" opacity=".8"/><circle cx="890" cy="148" r="265" fill="none" stroke="#fef8d5" stroke-width="24" opacity=".5"/>
+<g fill="#fffaf4" opacity=".72"><ellipse cx="180" cy="166" rx="145" ry="31"/><ellipse cx="1020" cy="245" rx="132" ry="26"/><ellipse cx="950" cy="80" rx="85" ry="20"/></g>
+<path d="M0 427Q200 386 402 429T810 412T1200 414V650H0z" fill="url(#grass)"/>
+<g opacity=".95">
+<path d="M40 315h265v250H40z" fill="#ffe5c4"/><path d="M23 324L174 202l151 122z" fill="#d79c9e"/>
+<rect x="147" y="406" width="53" height="159" rx="25" fill="#9fc3c5"/><rect x="64" y="395" width="58" height="66" rx="25" fill="#a5cecb"/><rect x="232" y="395" width="49" height="65" rx="25" fill="#a5cecb"/>
+<path d="M360 285h335v280H360z" fill="#f3f5e6"/><path d="M341 295l181-142 185 142z" fill="#b9acb1"/>
+<rect x="398" y="340" width="72" height="83" rx="35" fill="#9bcfca"/><rect x="581" y="340" width="72" height="83" rx="35" fill="#9bcfca"/><rect x="505" y="454" width="44" height="111" fill="#d8b598"/>
+<path d="M752 343h384v230H752z" fill="#fbcbb8"/><path d="M736 349l208-140 209 140z" fill="#c6a9c7"/>
+<rect x="795" y="405" width="64" height="69" rx="31" fill="#f1ecd6"/><rect x="900" y="405" width="64" height="69" rx="31" fill="#f1ecd6"/><rect x="1013" y="405" width="65" height="69" rx="31" fill="#f1ecd6"/>
+</g>
+<path d="M0 575Q328 527 645 573T1200 554V674H0z" fill="#88b99b" opacity=".7"/>
+<rect y="650" width="1200" height="250" fill="#215f55"/>
+<path d="M0 652h1200" stroke="#f1dca4" stroke-width="13"/>
+<g filter="url(#shadow)">
+<rect x="300" y="227" width="576" height="315" rx="23" fill="#fffdf3" stroke="#f3e5b3" stroke-width="13" transform="rotate(-4 588 384)"/>
+</g>
+<g fill="#235c52" font-family="Georgia,serif" text-anchor="middle">
+<text x="590" y="332" font-size="81" letter-spacing="-2" transform="rotate(-4 590 332)">WELCOME!</text>
+<text x="585" y="399" font-size="31" font-style="italic" transform="rotate(-4 585 399)">Everything is fine.</text>
+</g>
+<rect x="424" y="427" width="322" height="52" rx="26" fill="#fbdede" transform="rotate(-4 585 454)"/>
+<text x="585" y="458" font-size="21" font-family="Arial,sans-serif" fill="#b46f74" letter-spacing="3" text-anchor="middle" transform="rotate(-4 585 458)">SAUF CE PETIT DÉTAIL...</text>
+<g font-family="Arial,sans-serif" font-weight="800" fill="#336c61">
+<text x="75" y="98" font-size="38" letter-spacing="7">JOUR 06 • PHILOSOPHIE MORALE</text>
+</g>
+<g font-family="Georgia,serif" fill="#fffdf0">
+<text x="80" y="761" font-size="84" font-weight="bold" letter-spacing="-2">Everything is fine.</text>
+<text x="88" y="849" font-size="82" font-style="italic" fill="#f6c6bf">Vraiment ?</text>
+</g>
+<g font-family="Georgia,serif" fill="#f7dea7" font-size="77"><text x="80" y="300">✳</text><text x="1045" y="220">✦</text><text x="1032" y="625">✳</text></g>
+</svg>

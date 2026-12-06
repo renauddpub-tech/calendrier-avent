@@ -293,6 +293,17 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertIn('data-media-slot="chidi"', scanlon)
         self.assertIn("The Good Place", scanlon)
         self.assertIn('href="../../#case-6"', scanlon)
+        self.assertIn('<link rel="stylesheet" href="bon-endroit.css">', scanlon)
+        self.assertIn('https://i.ytimg.com/vi/QUryHj6L1Bg/hqdefault.jpg', scanlon)
+        self.assertIn('https://i.ytimg.com/vi/5EnPCumxQqA/hqdefault.jpg', scanlon)
+        self.assertIn("© NBCUniversal", scanlon)
+        for media in ("welcome", "reaction", "michael", "eleanorwow", "chidi"):
+            self.assertIn(f'data-media-slot="{media}"', scanlon)
+            self.assertIn(f'data-load-media="{media}"', scanlon)
+        self.assertTrue((self.output / "days" / "06" / "bon-endroit.css").is_file())
+        javascript = (self.output / "days" / "06" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("giphy.com/embed/iGvJo60YmnMnQZNkOp", javascript)
+        self.assertIn("giphy.com/embed/ZB95y3XSFbljaNu7mT", javascript)
         self.assertFalse((self.output / "days" / "06" / "assets" / "mantiq-al-tayr-frontispice.jpg").exists())
 
 

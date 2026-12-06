@@ -8,7 +8,9 @@ Six séquences : l'accueil paradisiaque ; le dilemme fictif du souvenir douloure
 
 ## Sources et médias
 
-Les trois lecteurs de médias officiels (*The Good Place* via YouTube et GIPHY) sont chargés **uniquement sur clic**, sans réhébergement. Les crédits et liens figurent directement sous chaque extrait et dans [SOURCES.md](SOURCES.md).
+**Direction artistique renforcée :** quartier paradisiaque pastel, panneaux de bienvenue, ciel et décor original en SVG/CSS, signalétique inspirée de l'esthétique de la série. La nouvelle feuille `bon-endroit.css` surcharge les styles de base sans changer le parcours interactif.
+
+**Médias de la série :** deux vignettes officielles YouTube intégrées directement par URL externe et créditées dans la page (Michael et Eleanor à l'accueil, Chidi et Eleanor en cours de philosophie) ; quatre GIF via les lecteurs intégrés GIPHY au clic ; et la scène officielle YouTube du contractualisme au clic. Tous les liens, crédits, sources, limites de réutilisation et liens de repli figurent dans [SOURCES.md](SOURCES.md). Aucun média de la série n'est copié dans le dépôt.
 
 L'illustration `assets/cover.svg` est une création graphique originale, utilisée pour la couverture de la case. Les autres fichiers proviennent de la [maquette Scanlon](../../site/maquettes/scanlon/) avec les liens de retour adaptés à la case 6.
 
