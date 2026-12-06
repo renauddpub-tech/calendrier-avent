@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4e5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Le mensonge parfait : une enquête interactive sur la morale de T. M. Scanlon, avec des extraits officiels de The Good Place.">
+  <title>Everything is fine. Vraiment ? — Expérience Scanlon · Wassmas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#parcours">Aller à l'enquête</a>
+  <header class="topbar">
+    <a class="identity" href="../" aria-label="Retour aux maquettes"><span class="mark">w.</span><span>LE LABORATOIRE<br>DES PETITES DÉCOUVERTES</span></a>
+    <div class="top-actions"><span class="test-tag">PROTOTYPE · NON INTÉGRÉ</span><a href="../../">Calendrier <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> DOSSIER 011 · PHILOSOPHIE MORALE</p>
+        <h1>Everything<br>is <em>fine.</em><span class="question">Vraiment&nbsp;?</span></h1>
+        <p class="hero-lede">Bienvenue dans un paradis où tout le monde est censé être heureux. Aujourd'hui, un dossier fait exception.</p>
+        <div class="hero-meta"><span>6 séquences</span><span>6–8 minutes</span><span>Choix interactifs</span></div>
+        <button id="heroStart" class="button button-dark hero-button" type="button">Ouvrir le dossier <span aria-hidden="true">↗</span></button>
+        <p class="hero-fine">Un récit pédagogique original, en dialogue avec <cite>The Good Place</cite> et la philosophie de T. M. Scanlon.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="suncircle"><span class="spark s1">✳</span><span class="spark s2">✳</span><span class="spark s3">✳</span></div>
+        <div class="heaven-panel">
+          <div class="heaven-top"><span>THE HAPPINESS DEPARTMENT</span><span class="statuslight"></span></div>
+          <div class="heaven-face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
+          <strong>WELCOME!</strong><span>Votre satisfaction est notre plus haute priorité.</span>
+          <div class="panel-bottom"><span>QUARTIER 011</span><span class="panel-error">ANOMALIE : 01</span></div>
+        </div>
+        <div class="hero-flower flower-one"><span></span></div><div class="hero-flower flower-two"><span></span></div>
+        <div class="caption-stamp">BIENVENUE DANS L'INCONFORT MORAL</div>
+      </div>
+    </section>
+
+    <section class="experience" id="parcours" aria-label="Enquête interactive">
+      <aside class="journey-menu" aria-label="Progression de l'enquête">
+        <div class="journey-top">
+          <p>VOTRE ENQUÊTE</p><strong id="journeyCount">01 <span>/ 06</span></strong>
+          <div class="progressbar"><span id="progressBar"></span></div>
+        </div>
+        <nav class="step-nav" aria-label="Séquences">
+          <button type="button" class="step-button" data-step="0" aria-current="step"><span>01</span> L'anomalie</button>
+          <button type="button" class="step-button" data-step="1" disabled><span>02</span> La décision</button>
+          <button type="button" class="step-button" data-step="2" disabled><span>03</span> Le calcul</button>
+          <button type="button" class="step-button" data-step="3" disabled><span>04</span> Les objections</button>
+          <button type="button" class="step-button" data-step="4" disabled><span>05</span> Le cours de Chidi</button>
+          <button type="button" class="step-button" data-step="5" disabled><span>06</span> Votre conclusion</button>
+        </nav>
+        <div class="menu-note"><span>★</span> <p>Aucune réponse n'est notée. Ce sont vos justifications qui comptent.</p></div>
+      </aside>
+
+      <div class="chapters">
+        <section class="chapter" id="sequence-1" data-chapter="0" aria-labelledby="titre-1">
+          <p class="section-number">01 — BIENVENUE</p>
+          <h2 id="titre-1" tabindex="-1">Tout va pour <em>le mieux.</em></h2>
+          <p class="intro">Dans ce quartier de l'au-delà, les bonheurs sont quantifiés, les notifications sont rassurantes et personne n'est supposé avoir de problème.</p>
+          <div class="good-message">
+            <div class="good-header"><span>ÉTAT DU QUARTIER</span><strong>✓ 99,9 %</strong></div>
+            <div class="smiley" aria-hidden="true"><span>◡</span></div>
+            <p><strong>Tout est absolument parfait.</strong><br><span>Veuillez ignorer les anomalies mineures.</span></p>
+          </div>
+          <div class="media-module">
+            <div class="media-meta"><span class="media-pill">GIF OFFICIEL · THE GOOD PLACE</span><span>Un clin d'œil à l'ouverture de la série</span></div>
+            <div class="media-slot" data-media-slot="welcome">
+              <div class="media-placeholder"><span class="play-disc" aria-hidden="true">▶</span><p>Le GIF « Everything Is Fine »</p><button class="button button-outline" data-load-media="welcome" type="button">Afficher le GIF</button></div>
+            </div>
+            <p class="credit"><cite>The Good Place</cite> © NBCUniversal, via <a href="https://giphy.com/gifs/thegoodplace-nbc-the-good-place-WocDy1iZ3AudkEcg8g" target="_blank" rel="noopener noreferrer">GIPHY / @thegoodplace</a>. Lecteur officiel, affiché à la demande.</p>
+          </div>
+          <p class="bottom-thought">Mais ce matin, le département du bonheur a reçu un dossier délicat.</p>
+        </section>
+
+        <section class="chapter" id="sequence-2" data-chapter="1" aria-labelledby="titre-2">
+          <p class="section-number">02 — VOTRE PREMIÈRE DÉCISION</p>
+          <h2 id="titre-2" tabindex="-1">Le <em>mensonge parfait.</em></h2>
+          <p class="intro">Camille garde un souvenir qui lui cause une grande souffrance. Le service affirme pouvoir l'effacer sans douleur, sans altérer ses autres souvenirs. Camille ne saurait jamais qu'on est intervenu.</p>
+          <div class="fiction-tag"><span>✳</span> EXPÉRIENCE DE PENSÉE FICTIVE — CE N'EST PAS UNE SCÈNE DE LA SÉRIE</div>
+          <div class="case-file">
+            <div class="file-top"><span>CONFIDENTIEL</span><span>REF. 011–C</span></div>
+            <div class="file-person"><span class="avatar" aria-hidden="true">C</span><div><h3>Camille</h3><p>Habitante du quartier · Volonté non consultée</p></div></div>
+            <div class="file-data"><div><small>SOUFFRANCE PRÉVUE</small><strong>ÉLEVÉE</strong></div><div><small>EFFACEMENT TECHNIQUE</small><strong>POSSIBLE</strong></div><div><small>CONSENTEMENT</small><strong>INCONNU</strong></div></div>
+          </div>
+          <fieldset class="decision-group">
+            <legend>Vous avez le pouvoir d'agir. Que décidez-vous ?</legend>
+            <button type="button" class="decision-card" data-decision="erase" aria-pressed="false"><span class="choice-symbol">✦</span><span><strong>Effacer le souvenir</strong><small>Camille souffrira moins. Elle ne saura pas ce qui a changé.</small></span><span class="choice-tick">↗</span></button>
+            <button type="button" class="decision-card" data-decision="keep" aria-pressed="false"><span class="choice-symbol">○</span><span><strong>Ne rien effacer</strong><small>Respecter le souvenir tel qu'il est, même douloureux.</small></span><span class="choice-tick">↗</span></button>
+            <button type="button" class="decision-card" data-decision="ask" aria-pressed="false"><span class="choice-symbol">✉</span><span><strong>Demander son avis</strong><small>Expliquer les conséquences et laisser Camille décider.</small></span><span class="choice-tick">↗</span></button>
+          </fieldset>
+          <p id="decisionFeedback" class="decision-feedback" role="status" aria-live="polite">Choisissez une option pour poursuivre l'enquête.</p>
+        </section>
+
+        <section class="chapter" id="sequence-3" data-chapter="2" aria-labelledby="titre-3">
+          <p class="section-number">03 — LE CALCULATEUR DE BONHEUR</p>
+          <h2 id="titre-3" tabindex="-1">Les chiffres ont <em>parlé.</em></h2>
+          <p class="intro">Votre décision est entrée dans un logiciel fictif qui prétend évaluer le bien-être. Ses chiffres sont inventés : son rôle est précisément de montrer ce qu'un score ne dit pas.</p>
+          <div class="calculator">
+            <div class="calculator-top"><span>QUARTIER 011 / MODULE DE BONHEUR</span><span class="live"><i></i> SIMULATION</span></div>
+            <div class="calc-display"><span>GAIN ESTIMÉ DE BIEN-ÊTRE</span><strong id="happinessScore" aria-live="polite">+0</strong><small>points fictifs</small></div>
+            <div class="metric-row"><span>Confort émotionnel attendu</span><strong id="comfortLevel">—</strong></div>
+            <div class="meter"><span id="scoreMeter"></span></div>
+            <div class="metric-row"><span>Consentement libre et éclairé</span><strong id="consentLevel">—</strong></div>
+            <div class="metric-row warning"><span>Respect des personnes</span><strong>NON MESURÉ</strong></div>
+          </div>
+          <div class="insight"><span class="insight-star">✳</span><div><strong>Tout ce qui compte tient-il dans un total ?</strong><p>Le résultat peut être favorable. Mais une décision qui apporte du bonheur peut-elle malgré tout être injustifiable envers la personne concernée ?</p></div></div>
+          <p class="note">La satire vise un calcul simpliste, pas une présentation fidèle de toutes les formes de conséquentialisme.</p>
+        </section>
+
+        <section class="chapter" id="sequence-4" data-chapter="3" aria-labelledby="titre-4">
+          <p class="section-number">04 — CHANGER DE POINT DE VUE</p>
+          <h2 id="titre-4" tabindex="-1">Et si Camille <em>répondait&nbsp;?</em></h2>
+          <p class="intro">Le département du bonheur demande maintenant de justifier la règle suivie. Écoutez les raisons de trois personnes, sans voter pour la plus populaire.</p>
+          <div class="voices" role="group" aria-label="Examiner les objections">
+            <button type="button" data-voice="camille" aria-pressed="true"><span class="voice-initial">C</span><strong>Camille</strong><small>La personne concernée</small></button>
+            <button type="button" data-voice="agent" aria-pressed="false"><span class="voice-initial">A</span><strong>L'agent</strong><small>Le responsable du service</small></button>
+            <button type="button" data-voice="voisin" aria-pressed="false"><span class="voice-initial">V</span><strong>Une voisine</strong><small>Un regard extérieur</small></button>
+          </div>
+          <blockquote class="voice-quote"><span class="quote-symbol">“</span><p id="voiceQuote">Si vous avez modifié ma mémoire sans me demander, comment puis-je encore vous faire confiance ?</p><cite id="voiceLabel">— Camille, objection possible</cite></blockquote>
+          <div class="voice-analysis" id="voiceAnalysis" aria-live="polite">Une personne peut raisonnablement objecter qu'on agit sur un aspect intime de sa vie sans lui laisser de choix.</div>
+          <div class="media-module reaction-module">
+            <div class="media-meta"><span class="media-pill">GIF OFFICIEL · ELEANOR</span><span>La réaction du Bon Endroit aux situations inconfortables</span></div>
+            <div class="media-slot" data-media-slot="reaction"><div class="media-placeholder"><span class="play-disc" aria-hidden="true">▶</span><p>Un regard désapprobateur d'Eleanor</p><button class="button button-outline" data-load-media="reaction" type="button">Afficher la réaction</button></div></div>
+            <p class="credit"><cite>The Good Place</cite> © NBCUniversal, via <a href="https://giphy.com/gifs/thegoodplace-season-1-xUOxf60LnwVrh70jO8" target="_blank" rel="noopener noreferrer">GIPHY / @thegoodplace</a>. Réaction de la série, pas le verdict de Scanlon.</p>
+          </div>
+          <p class="bottom-thought">Chez Scanlon, les objections ne sont pas un sondage : il faut comparer les raisons que chaque personne pourrait avancer pour refuser une règle générale.</p>
+        </section>
+
+        <section class="chapter" id="sequence-5" data-chapter="4" aria-labelledby="titre-5">
+          <p class="section-number">05 — LE COURS DE CHIDI</p>
+          <h2 id="titre-5" tabindex="-1">Ce que nous nous <em>devons.</em></h2>
+          <p class="intro">Dans l'épisode « What We Owe to Each Other », Chidi présente à Eleanor le contractualisme. Sa question : quelles règles pourrait-on justifier aux personnes qu'elles concernent ?</p>
+          <div class="classroom">
+            <div class="board">
+              <p>UNE RÈGLE JUSTIFIABLE ?</p>
+              <strong>« Personne ne pourrait raisonnablement la rejeter. »</strong>
+              <span>— Reformulation pédagogique de l'idée de T. M. Scanlon</span>
+            </div>
+            <div class="video-module">
+              <div class="video-frame" data-media-slot="chidi"><div class="video-placeholder"><span class="video-stamp">THE GOOD PLACE · S1 E6</span><span class="play-circle">▶</span><strong>Eleanor & Chidi : le contractualisme</strong><button class="button button-light" data-load-media="chidi" type="button">Lire l'extrait officiel</button></div></div>
+              <p class="credit"><cite>The Good Place</cite>, saison 1, épisode 6, « What We Owe to Each Other » (2016). Création : Michael Schur. © NBCUniversal. Extrait publié le 31 mai 2026 par <a href="https://www.youtube.com/watch?v=5EnPCumxQqA" target="_blank" rel="noopener noreferrer">la chaîne officielle YouTube The Good Place</a> ; lecteur intégré à la demande.</p>
+            </div>
+          </div>
+          <div class="principle-lab">
+            <p class="lab-title">À VOUS : FORMULER UNE RÈGLE GÉNÉRALE</p>
+            <h3>Laquelle résiste le mieux aux objections ?</h3>
+            <div class="rule-options" role="group" aria-label="Choisir le principe le plus défendable">
+              <button type="button" data-rule="score" aria-pressed="false"><span>A</span><strong>Effacer sans prévenir dès que le score de bonheur augmente.</strong></button>
+              <button type="button" data-rule="never" aria-pressed="false"><span>B</span><strong>Ne jamais intervenir, même si une personne demande de l'aide.</strong></button>
+              <button type="button" data-rule="consent" aria-pressed="false"><span>C</span><strong>Informer, proposer, respecter un choix libre quand il peut être exprimé.</strong></button>
+            </div>
+            <div class="rule-feedback" id="ruleFeedback" role="status" aria-live="polite">Choisissez une règle, puis examinez la raison pour laquelle quelqu'un pourrait la contester.</div>
+          </div>
+        </section>
+
+        <section class="chapter" id="sequence-6" data-chapter="5" aria-labelledby="titre-6">
+          <p class="section-number">06 — LE DÉNOUEMENT</p>
+          <h2 id="titre-6" tabindex="-1">Pas de note <em>finale.</em></h2>
+          <p class="intro">Nous ne vous attribuerons pas de points de vertu. Le plus important est de voir si votre principe reste justifiable lorsque la personne concernée répond.</p>
+          <div class="result-sheet">
+            <div class="result-header"><span>VOTRE DOSSIER / REF. 011–C</span><span class="result-seal">ENQUÊTE TERMINÉE</span></div>
+            <span class="result-caption">Votre décision initiale</span><h3 id="resultChoice">—</h3>
+            <span class="result-caption">Votre principe retenu</span><p id="resultRule">—</p>
+            <div class="result-lesson"><span>LE DÉPLACEMENT DE SCANLON</span><strong>Ce qui est utile n'est pas nécessairement justifiable à autrui.</strong></div>
+          </div>
+          <div class="closing-copy"><h3>La morale n'est pas une simple addition.</h3><p>Dans <cite>What We Owe to Each Other</cite> (1998), T. M. Scanlon examine les principes qu'aucune personne ne pourrait raisonnablement rejeter. Cette approche ne supprime pas les désaccords : elle impose de prendre au sérieux les raisons des individus, et soulève elle-même des débats sur la comparaison des dommages et des avantages.</p><p><strong>Notre machine à effacer les souvenirs n'existe que dans cette fiction.</strong> Elle sert à poser une question réelle : comment aider quelqu'un sans décider à sa place ?</p></div>
+          <div class="end-actions"><button type="button" id="restart" class="button button-dark">Rejouer l'expérience <span aria-hidden="true">↺</span></button><a class="button button-outline" href="../">Voir les autres maquettes <span aria-hidden="true">↗</span></a></div>
+        </section>
+
+        <nav class="chapter-controls" aria-label="Navigation dans l'expérience">
+          <button class="control-back" id="prev" type="button">← Précédent</button>
+          <span id="mobileCount" aria-live="polite">01 / 06</span>
+          <button class="control-next" id="next" type="button">Continuer <span aria-hidden="true">→</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="bibliography" id="sources">
+      <div class="sources-head"><p class="eyebrow">LE CARNET DE SOURCES</p><h2>Fiction, philosophie et télévision.</h2><p>Cette maquette est une création pédagogique indépendante. Elle ne reprend aucun dialogue ni extrait sous forme de fichier vidéo ou GIF réhébergé.</p></div>
+      <div class="sources-grid">
+        <article><span>01 / PHILOSOPHIE</span><h3>T. M. Scanlon</h3><p><cite>What We Owe to Each Other</cite>, Harvard University Press, 1998. La notion de rejet raisonnable est présentée ici de manière simplifiée.</p></article>
+        <article><span>02 / SÉRIE</span><h3><cite>The Good Place</cite></h3><p>Série créée par Michael Schur. Saison 1, épisode 6, « What We Owe to Each Other » (NBC, 13 octobre 2016). © NBCUniversal.</p><a href="https://www.peacocktv.com/watch-online/tv/the-good-place/8072313607672974112/seasons/1" target="_blank" rel="noopener noreferrer">Fiche officielle de la saison ↗</a></article>
+        <article><span>03 / EXTRAITS</span><h3>Lecteurs officiels</h3><p>GIF issus du compte GIPHY officiel @thegoodplace. Vidéo diffusée par la chaîne YouTube officielle The Good Place. Leur affichage dépend des règles des plateformes.</p><a href="https://www.youtube.com/watch?v=5EnPCumxQqA" target="_blank" rel="noopener noreferrer">Voir l'extrait sur YouTube ↗</a></article>
+      </div>
+      <p class="copyright-note">La citation de la série n'autorise pas à copier librement ses images. Les médias externes s'affichent uniquement après votre action, via les lecteurs des ayants droit et plateformes. Si l'intégration est indisponible, les liens sources restent utilisables. Aucune scène de l'effacement de mémoire n'est présentée comme une scène de la série.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>WASSMAS — LE LABORATOIRE</span><a href="../">Autres maquettes</a><a href="../../">Calendrier</a><a href="#sources">Sources et crédits</a></footer>
+  <noscript><div class="nojs"><strong>JavaScript est désactivé.</strong> Vous pouvez lire toutes les séquences ci-dessus, mais les choix et les médias intégrés nécessitent JavaScript. Les sources restent accessibles via leurs liens.</div></noscript>
+</body>
+</html>

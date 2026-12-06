@@ -42,3 +42,9 @@ La fiche du **5 décembre** (« Une chanson de l’Eurovision et la Révolution 
 Les deux versions remplacent les archives des jours correspondants à la date de Paris, en appliquant le mécanisme de `scripts/build.sh` déjà utilisé pour le jour 4. Les anciennes URL de prévisualisation sont des redirections vers les cases 5 et 6, sans assets publics avant ouverture. Leurs sources et licences figurent dans les dossiers `interactive/05/` et `interactive/06/`. Ces sources restent consultables dans le dépôt GitHub public, même avant ouverture sur GitHub Pages.
 
 La suite de tests vérifie le verrouillage les 3–4 décembre, la publication de la fiche 5 le 5 décembre et celle de la fiche 6 le 6 décembre. Elle est exécutée par GitHub Actions avant chaque déploiement nécessaire.
+
+## Prototype Scanlon : le mensonge parfait
+
+Une expérience indépendante est accessible à `site/maquettes/scanlon/`. Elle explore le contractualisme de T. M. Scanlon à travers une fiction sur la mémoire, avec des références explicites à *The Good Place*. Les GIF et l'extrait officiel sont chargés en iframe après clic ; aucun média tiers n'est réhébergé. Voir la [documentation du prototype](site/maquettes/scanlon/README.md).
+
+Les tests incluent désormais `test_scanlon_prototype.py` ; ce prototype ne remplace aucune case du calendrier.
