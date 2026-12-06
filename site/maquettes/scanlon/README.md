@@ -1,6 +1,6 @@
 # Everything is fine. Vraiment ? — Prototype Scanlon
 
-Cette version test est accessible à `/maquettes/scanlon/` depuis le calendrier Wassmas. Elle est distincte des cases quotidiennes et ne remplace aucune archive `content/NN.enc`.
+Cette version test reste accessible à `/maquettes/scanlon/`. **La version publiée dans le calendrier est désormais la case du 6 décembre**, située dans `interactive/06/`. La bibliothèque persane, auparavant affectée à cette case, est préservée dans `site/maquettes/persan/`.
 
 ## Parcours pédagogique (6 séquences)
 
@@ -40,4 +40,4 @@ python3 -B -m unittest discover -s tests -p 'test_scanlon_prototype.py' -v
 node --check site/maquettes/scanlon/app.js
 ```
 
-La navigation et le rendu sur de vrais appareils ne sont pas certifiés par ces tests statiques et doivent être validés en navigateur si la maquette est retenue pour une case future.
+La navigation et le rendu sur de vrais appareils ne sont pas certifiés par les tests statiques. La version publique du 6 décembre conserve les interactions du prototype avec les liens de retour adaptés.

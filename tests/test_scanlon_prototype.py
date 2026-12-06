@@ -105,8 +105,11 @@ class ScanlonPrototypeTests(unittest.TestCase):
         self.assertIn("noindex, nofollow", self.html)
         self.assertNotIn("localStorage", self.js)
 
-    def test_prototype_is_not_assigned_to_a_day(self):
-        self.assertFalse((ROOT / "interactive" / "11").exists(), "Do not replace an Advent day")
+    def test_scanlon_prototype_and_day_six_link(self):
+        self.assertTrue((ROOT / "interactive" / "06" / "fiche.json").is_file())
+        self.assertIn("Everything is fine", (ROOT / "interactive" / "06" / "fiche.json").read_text(encoding="utf-8"))
+        self.assertIn('href="../../#case-6"', (ROOT / "interactive" / "06" / "index.html").read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "site" / "maquettes" / "persan" / "index.html").is_file())
         self.assertTrue((ROOT / "site" / "maquettes" / "index.html").is_file())
         self.assertIn('href="scanlon/"', (ROOT / "site" / "maquettes" / "index.html").read_text(encoding="utf-8"))
 

@@ -181,12 +181,18 @@ class InteractiveBuildTests(unittest.TestCase):
                 with self.subTest(no_legacy_content=str(path.relative_to(self.output))):
                     self.assertNotIn(LEGACY_MARKER, path.read_bytes())
 
-        for name in ("radio-oeillets", "persan"):
-            preview_dir = self.output / "maquettes" / name
-            visible_files = {p.relative_to(preview_dir).as_posix() for p in preview_dir.rglob("*") if p.is_file()}
-            self.assertEqual(visible_files, {"index.html"})
-            redirect = (preview_dir / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f"#case-{5 if name == 'radio-oeillets' else 6}", redirect)
+        preview_dir = self.output / "maquettes" / "radio-oeillets"
+        visible_files = {p.relative_to(preview_dir).as_posix() for p in preview_dir.rglob("*") if p.is_file()}
+        self.assertEqual(visible_files, {"index.html"})
+        redirect = (preview_dir / "index.html").read_text(encoding="utf-8")
+        self.assertIn("#case-5", redirect)
+
+        persian = self.output / "maquettes" / "persan"
+        self.assertTrue((persian / "index.html").is_file())
+        self.assertTrue((persian / "styles.css").is_file())
+        self.assertTrue((persian / "app.js").is_file())
+        self.assertTrue((persian / "assets" / "mantiq-al-tayr-frontispice.jpg").is_file())
+        self.assertNotIn("#case-6", (persian / "index.html").read_text(encoding="utf-8"))
 
         for name in ("index.html", "app.js", "style.css"):
             self.assertEqual((self.output / name).read_bytes(), (self.fixture / "site" / name).read_bytes())
@@ -275,12 +281,19 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assert_new_interactive_day(5, index[5])
         self.assertFalse((self.output / "days" / "06").exists())
 
-    def test_december_06_replaces_persian(self):
+    def test_december_06_replaces_persian_with_scanlon(self):
         index = self.build("20261206", [3, 4, 5, 6])
         self.assert_classic_day(3, index[3])
         self.assert_interactive_day(index[4])
         self.assert_new_interactive_day(5, index[5])
         self.assert_new_interactive_day(6, index[6])
+        self.assertIn("contractualisme", index[6]["discipline"])
+        self.assertIn("Everything is fine", index[6]["title"])
+        scanlon = (self.output / "days" / "06" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-media-slot="chidi"', scanlon)
+        self.assertIn("The Good Place", scanlon)
+        self.assertIn('href="../../#case-6"', scanlon)
+        self.assertFalse((self.output / "days" / "06" / "assets" / "mantiq-al-tayr-frontispice.jpg").exists())
 
 
 if __name__ == "__main__":

@@ -1,1 +1,246 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=../../#case-6"><title>Jour 6 · Wassmas</title><script>location.replace("../../#case-6");</script></head><body><p>Cette expérience est dans la <a href="../../#case-6">case 6 du calendrier</a>, disponible à partir du 6 décembre.</p></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e34">
+  <meta name="description" content="Un atelier de traduction du persan vers le français : cinq étapes pour explorer le pronom او, le rôle du contexte et les limites de l’interprétation.">
+  <title>Il ou elle ? — La bibliothèque des mots · Maquette Wassmas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#atelier">Aller à l’atelier</a>
+  <header class="site-header">
+    <a class="back-link" href="../">← Les maquettes</a>
+    <span class="prototype-label">Atelier · Maquette</span>
+    <a class="calendar-link" href="../../">Calendrier</a>
+  </header>
+
+  <main id="atelier" class="atelier">
+    <div class="masthead">
+      <div class="library-copy">
+        <p class="eyebrow library-name">La bibliothèque des mots</p>
+        <p class="collection-line">Un atelier de traduction</p>
+        <h1>Il ou <em>elle</em><span class="question-mark">&nbsp;?</span></h1>
+        <p class="introduction">Une phrase en persan. Un choix en français.<br>Et si l’information était ailleurs&nbsp;?</p>
+        <p class="edition-note"><span>Persan / Français</span><span>Un atelier en 5 étapes</span></p>
+      </div>
+      <figure class="manuscript-figure">
+        <div class="manuscript-frame">
+          <img src="assets/mantiq-al-tayr-frontispice.jpg" width="445" height="624" alt="Page enluminée du Langage des oiseaux, ornée de motifs floraux bleus et dorés." fetchpriority="high">
+        </div>
+        <figcaption class="manuscript-caption"><span><cite>Le Langage des oiseaux</cite>, détail.<br>Enluminure, vers 1600.</span><a href="https://www.metmuseum.org/art/collection/search/455250">The Met · Domaine public</a></figcaption>
+      </figure>
+    </div>
+
+    <nav class="stepper" aria-label="Étapes de l’atelier" data-interactive hidden>
+      <button type="button" data-step-to="0" aria-label="Étape 1 sur 5 : Premier essai" aria-current="step"><span class="step-number">1</span><span class="step-name">Essai</span></button>
+      <button type="button" data-step-to="1" aria-label="Étape 2 sur 5 : Les mots"><span class="step-number">2</span><span class="step-name">Mots</span></button>
+      <button type="button" data-step-to="2" aria-label="Étape 3 sur 5 : Les accords"><span class="step-number">3</span><span class="step-name">Accords</span></button>
+      <button type="button" data-step-to="3" aria-label="Étape 4 sur 5 : Le contexte"><span class="step-number">4</span><span class="step-name">Contexte</span></button>
+      <button type="button" data-step-to="4" aria-label="Étape 5 sur 5 : Ce qu’on retient"><span class="step-number">5</span><span class="step-name">Bilan</span></button>
+    </nav>
+
+    <noscript><p class="reading-note">L’atelier est présenté en lecture continue. Tous les exemples et leurs explications sont disponibles ci-dessous.</p></noscript>
+
+    <div class="chapters">
+      <section id="etape-1" class="chapter" aria-labelledby="title-1">
+        <div class="chapter-heading">
+          <p class="eyebrow">Premier essai</p>
+          <h2 id="title-1" tabindex="-1">À vous de traduire.</h2>
+          <p>Cette phrase parle d’une personne. Sans autre information, quelle traduction choisiriez-vous&nbsp;?</p>
+        </div>
+        <div class="workbench">
+          <div class="translation-sheet">
+            <div class="sheet-label"><span>Texte source</span><span>Persan</span></div>
+            <p class="persian sentence" lang="fa" dir="rtl">او پزشک است</p>
+            <p class="transcription" lang="fa-Latn" dir="ltr">u pezeshk ast</p>
+            <div class="translation-area">
+              <p class="sheet-label" id="first-translation-label">Votre traduction</p>
+              <div id="first-translation" class="translation-text"><span>… est médecin.</span></div>
+            </div>
+            <p class="sheet-footnote">Le texte source reste le même.</p>
+          </div>
+          <div class="workbench-notes">
+            <div class="choice-stack" role="group" aria-label="Choisir une traduction" data-interactive hidden>
+              <button type="button" class="choice-button" data-first-choice="il" aria-pressed="false">Il est médecin.</button>
+              <button type="button" class="choice-button" data-first-choice="elle" aria-pressed="false">Elle est médecin.</button>
+              <button type="button" class="choice-button context-choice" data-first-choice="context" aria-pressed="false">Il manque le contexte.</button>
+            </div>
+            <div id="first-feedback" class="feedback" aria-live="polite" aria-atomic="true" data-interactive hidden>
+              <p>Faites un premier choix. Vous pourrez essayer les autres.</p>
+            </div>
+            <noscript><p class="reading-note"><strong>« Il est médecin » et « Elle est médecin » sont deux traductions possibles.</strong> La phrase isolée ne permet pas de choisir : le pronom persan ne marque pas cette distinction de genre.</p></noscript>
+            <p class="margin-note">Observez la phrase persane, puis comparez les deux traductions. Quelles informations avez-vous pour choisir ?</p>
+            <a class="source-link" href="#source-texas-being">Voir l’exemple universitaire</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="etape-2" class="chapter" aria-labelledby="title-2">
+        <div class="chapter-heading">
+          <p class="eyebrow">Les mots à la loupe</p>
+          <h2 id="title-2" tabindex="-1">Trois mots. Trois rôles.</h2>
+          <p>Touchez un mot pour découvrir ce qu’il apporte à la phrase.</p>
+        </div>
+        <div class="workbench">
+          <div class="translation-sheet">
+            <div class="sheet-label"><span>Texte source</span><span>Persan</span></div>
+            <p class="persian sentence no-js-only" lang="fa" dir="rtl">او پزشک است</p>
+            <div class="persian word-row" dir="rtl" role="group" aria-label="Les trois mots persans à explorer" data-interactive hidden>
+              <button type="button" data-word="u" aria-label="u : explorer ce mot" aria-pressed="false"><span lang="fa" dir="rtl">او</span></button>
+              <button type="button" data-word="pezeshk" aria-label="pezeshk : explorer ce mot" aria-pressed="false"><span lang="fa" dir="rtl">پزشک</span></button>
+              <button type="button" data-word="ast" aria-label="ast : explorer ce mot" aria-pressed="false"><span lang="fa" dir="rtl">است</span></button>
+            </div>
+            <p class="transcription" lang="fa-Latn" dir="ltr">u · pezeshk · ast</p>
+            <div class="translation-area">
+              <p class="sheet-label">Deux traductions possibles</p>
+              <p class="translation-text translation-pair">Il est médecin.<br>Elle est médecin.</p>
+            </div>
+            <p class="sheet-footnote">En persan, la lecture va de droite à gauche.</p>
+          </div>
+          <div class="workbench-notes">
+            <div id="word-feedback" class="word-definition" aria-live="polite" aria-atomic="true" data-interactive hidden>
+              <p class="definition-tag">À explorer</p>
+              <h3>Commencez par un mot.</h3>
+              <p>Le pronom, le métier ou le verbe&nbsp;: chaque mot joue un rôle différent.</p>
+            </div>
+            <div class="no-js-only word-definition">
+              <h3><span lang="fa" dir="rtl">او</span> · u · Le pronom</h3>
+              <p>Un pronom de troisième personne du singulier, sans distinction grammaticale entre masculin et féminin.</p>
+              <h3><span lang="fa" dir="rtl">پزشک</span> · pezeshk · Le métier</h3>
+              <p>« Médecin ». Ici, le mot ne précise pas le genre de la personne.</p>
+              <h3><span lang="fa" dir="rtl">است</span> · ast · Le verbe</h3>
+              <p>« Est ». Les exemples de cet atelier suivent la forme écrite standard du persan.</p>
+            </div>
+            <p class="key-note"><strong>Le persan a bien un pronom pour parler d’une troisième personne.</strong> Sa forme ne choisit pas entre «&nbsp;il&nbsp;» et «&nbsp;elle&nbsp;».</p>
+            <details class="small-details">
+              <summary>Comment lire la transcription&nbsp;?</summary>
+              <p>Dans cet atelier, <strong>u</strong> se lit «&nbsp;ou&nbsp;», <strong>sh</strong> se lit «&nbsp;ch&nbsp;», et <strong>â</strong> note la voyelle écrite <em>ā</em> dans les sources. C’est une aide de lecture simplifiée.</p>
+            </details>
+            <a class="source-link" href="#source-texas-pronouns">Voir le tableau des pronoms</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="etape-3" class="chapter" aria-labelledby="title-3">
+        <div class="chapter-heading">
+          <p class="eyebrow">L’accord apparaît</p>
+          <h2 id="title-3" tabindex="-1">Ce qui change en français.</h2>
+          <p>Passez d’une traduction à l’autre. Observez les mots surlignés.</p>
+        </div>
+        <div class="workbench">
+          <div class="translation-sheet">
+            <div class="sheet-label"><span>Texte source</span><span>Persan</span></div>
+            <p class="persian sentence" lang="fa" dir="rtl">او آمد</p>
+            <p class="transcription" lang="fa-Latn" dir="ltr">u âmad</p>
+            <div class="translation-area">
+              <p class="sheet-label">Une traduction possible</p>
+              <p id="agreement-translation" class="translation-text"><span class="marked-word">Il</span> est <span class="marked-word">venu.</span></p>
+            </div>
+            <p class="sheet-footnote">La phrase persane reste identique.</p>
+          </div>
+          <div class="workbench-notes">
+            <div class="segmented-options" role="group" aria-label="Comparer les traductions" data-interactive hidden>
+              <button type="button" data-agreement="il" aria-pressed="true">Il est venu.</button>
+              <button type="button" data-agreement="elle" aria-pressed="false">Elle est venue.</button>
+            </div>
+            <div id="agreement-feedback" class="feedback" aria-live="polite" aria-atomic="true">
+              <p><strong>Il</strong> et <strong>venu</strong> sont au masculin dans cette traduction française.</p>
+            </div>
+            <noscript><p class="reading-note">L’autre traduction est <strong>« Elle est venue. »</strong> En français, le pronom et le participe passé changent ; le persan reste <span lang="fa" dir="rtl">او آمد</span>.</p></noscript>
+            <p class="key-note">Le français marque ici le genre à deux endroits&nbsp;: le pronom et le participe passé. <strong>La phrase persane, seule, ne fournit pas cette information.</strong></p>
+            <a class="source-link" href="#source-texas-past">Voir l’exemple de « venir »</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="etape-4" class="chapter" aria-labelledby="title-4">
+        <div class="chapter-heading">
+          <p class="eyebrow">Le contexte entre en scène</p>
+          <h2 id="title-4" tabindex="-1">Une information en plus.</h2>
+          <p>Deux scènes fictives, deux personnes distinctes. Cette fois, le pronom utilisé en français est indiqué explicitement.</p>
+        </div>
+        <div class="workbench">
+          <div class="translation-sheet">
+            <div class="sheet-label"><span>Texte source</span><span>Persan</span></div>
+            <p class="persian sentence" lang="fa" dir="rtl">او پزشک است</p>
+            <p class="transcription" lang="fa-Latn" dir="ltr">u pezeshk ast</p>
+            <div class="translation-area">
+              <p id="context-translation-label" class="sheet-label">Traduction · Scène A</p>
+              <p id="context-translation" class="translation-text"><span class="marked-word">Elle</span> est médecin.</p>
+            </div>
+            <p class="sheet-footnote">Même phrase, autre contexte de référence.</p>
+          </div>
+          <div class="workbench-notes">
+            <div class="segmented-options" role="group" aria-label="Choisir une scène fictive" data-interactive hidden>
+              <button type="button" data-scene="a" aria-pressed="true">Scène A</button>
+              <button type="button" data-scene="b" aria-pressed="false">Scène B</button>
+            </div>
+            <div id="scene-feedback" class="context-card" aria-live="polite" aria-atomic="true">
+              <p class="definition-tag">Scène A · Fiction pédagogique</p>
+              <h3>Le contexte précise «&nbsp;elle&nbsp;».</h3>
+              <p>Dans cette scène, la personne dont on parle utilise «&nbsp;elle&nbsp;» en français. La traduction est donc&nbsp;: <strong>«&nbsp;Elle est médecin.&nbsp;»</strong></p>
+            </div>
+            <noscript><div class="context-card"><p class="definition-tag">Scène B · Fiction pédagogique</p><h3>Le contexte précise «&nbsp;il&nbsp;».</h3><p>Dans cette autre scène, une autre personne utilise «&nbsp;il&nbsp;» en français. La traduction est donc «&nbsp;Il est médecin.&nbsp;» Le texte persan reste le même.</p></div></noscript>
+            <p class="key-note"><strong>L’information vient du contexte, pas de la forme du pronom persan.</strong> Le contexte établit de qui l’on parle ; la traduction française peut alors se préciser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etape-5" class="chapter" aria-labelledby="title-5">
+        <div class="chapter-heading">
+          <p class="eyebrow">Le bilan de l’atelier</p>
+          <h2 id="title-5" tabindex="-1">Le contexte compte.</h2>
+          <p>Traduire, c’est aussi savoir d’où vient l’information.</p>
+        </div>
+        <div class="conclusion-layout">
+          <div class="takeaways">
+            <div class="takeaway"><h3>La grammaire</h3><p>Le persan n’a pas de genre grammatical masculin/féminin. <span lang="fa" dir="rtl">او</span> <em>(u)</em> est un pronom de troisième personne du singulier qui ne marque pas cette distinction.</p></div>
+            <div class="takeaway"><h3>Le contexte</h3><p>Il peut préciser de qui l’on parle et guider la traduction. Le pronom persan conserve la même forme lorsque cette information devient disponible.</p></div>
+            <div class="takeaway"><h3>L’interprétation</h3><p>Quand l’information manque, plusieurs traductions restent possibles. On peut aussi reformuler en français pour préserver cette incertitude.</p></div>
+          </div>
+          <aside class="society-note" aria-labelledby="society-title">
+            <p class="eyebrow">Une distinction essentielle</p>
+            <h3 id="society-title">Grammaire et société : deux questions.</h3>
+            <p>Le persan possède aussi les mots <strong><span lang="fa" dir="rtl">زن</span> <em>zan</em></strong>, «&nbsp;femme&nbsp;», et <strong><span lang="fa" dir="rtl">مرد</span> <em>mard</em></strong>, «&nbsp;homme&nbsp;». L’absence de genre grammatical n’efface pas ces distinctions dans le vocabulaire.</p>
+            <p><strong>Elle ne permet pas non plus de conclure à l’égalité sociale.</strong> Pour étudier une société, il faut d’autres sources et d’autres observations.</p>
+            <a class="source-link" href="#source-texas-lexicon">Voir les exemples de vocabulaire</a>
+          </aside>
+        </div>
+        <div class="next-experiment">
+          <p><span class="eyebrow">Un autre atelier</span><br><strong>La radio des œillets</strong><br>Une autre façon d’entrer dans une histoire.</p>
+          <a class="text-button" href="../../#case-5">Découvrir cet atelier</a>
+        </div>
+        <button type="button" class="restart-button" id="restart" data-interactive hidden>Refaire l’expérience</button>
+      </section>
+    </div>
+
+    <div class="journey-controls" aria-label="Navigation dans l’atelier" data-interactive hidden>
+      <button type="button" id="previous-step" class="navigation-button secondary" disabled>Précédent</button>
+      <p id="step-status" class="step-status" aria-live="polite" aria-atomic="true">Étape 1 sur 5</p>
+      <button type="button" id="next-step" class="navigation-button primary">Suivant</button>
+      <a id="finish-link" class="navigation-button primary" href="../" hidden>Les maquettes</a>
+    </div>
+
+    <details id="sources" class="sources">
+      <summary>Sources et précisions</summary>
+      <div class="sources-content">
+        <p>Les exemples suivent le persan écrit standard. La transcription a été simplifiée pour la lecture française&nbsp;: <em>â</em> pour <em>ā</em>, <em>sh</em> pour <em>š</em>. Les scènes de l’étape 4 sont des fictions pédagogiques.</p>
+        <ol>
+          <li id="source-grammar" tabindex="-1"><a href="https://www.eva.mpg.de/lingua/tools-at-lingboard/pdf/Roberts_PersianGrammarSketch.pdf">Persian Grammar Sketch · document hébergé par le Max Planck</a><p>Section 4.1.1.4, page 15&nbsp;: absence de classes nominales de genre et emploi du pronom <em>u</em>. La version consultée porte la date du 22 août 2005.</p></li>
+          <li id="source-texas-pronouns" tabindex="-1"><a href="https://sites.la.utexas.edu/persian_online_resources/pronouns/">University of Texas at Austin · Pronouns</a><p>Le tableau donne <span lang="fa" dir="rtl">او</span>, <em>u</em>, avec les traductions anglaises «&nbsp;he, she&nbsp;».</p></li>
+          <li id="source-texas-being" tabindex="-1"><a href="https://sites.la.utexas.edu/persian_online_resources/verbs/verb-to-be/">University of Texas at Austin · Verb “To Be”</a><p>Source de l’exemple exact <span lang="fa" dir="rtl">او پزشک است</span>, <em>u pezešk ast</em>&nbsp;: «&nbsp;Il/Elle est médecin.&nbsp;»</p></li>
+          <li id="source-texas-past" tabindex="-1"><a href="https://sites.la.utexas.edu/persian_online_resources/prepositions/basic-prepositions/">University of Texas at Austin · Basic Preposition Usage</a><p>Attestation de <span lang="fa" dir="rtl">او</span> avec <span lang="fa" dir="rtl">آمد</span> dans une phrase comprenant des compléments. Notre exemple <span lang="fa" dir="rtl">او آمد</span> est construit en retirant ces compléments. Le passé composé est une traduction française naturelle, sans équivalence de construction entre les deux langues.</p></li>
+          <li id="source-texas-lexicon" tabindex="-1"><a href="https://sites.la.utexas.edu/persian_online_resources/demonstratives/">University of Texas at Austin · Demonstratives</a><p>Exemples comportant <span lang="fa" dir="rtl">زن</span>, <em>zan</em>, «&nbsp;femme&nbsp;», et <span lang="fa" dir="rtl">مرد</span>, <em>mard</em>, «&nbsp;homme&nbsp;».</p></li>
+          <li id="source-book-art" tabindex="-1"><a href="https://www.metmuseum.org/art/collection/search/455250">The Metropolitan Museum of Art · Frontispice du Mantiq al-Tayr</a><p>Le texte du <cite>Langage des oiseaux</cite> a été copié à Hérat en 1487 ; l’enluminure a été réalisée à Ispahan vers 1600. Œuvre 63.210.1, domaine public. Le détail reproduit dans l’en-tête situe l’atelier dans les arts du livre persans ; il ne constitue pas un exemple grammatical.</p></li>
+          <li id="source-typeface" tabindex="-1"><a href="https://github.com/rastikerdar/vazirmatn">Vazirmatn · Police de lecture persane</a><p>Vazirmatn Regular, une police conçue pour la lecture du persan. Licence SIL Open Font License 1.1.</p></li>
+        </ol>
+        <p>Le propos porte sur une distinction grammaticale. Il ne présente pas <em>u</em> comme l’équivalent automatique d’un pronom français particulier, et ne déduit aucune organisation sociale de la grammaire.</p>
+      </div>
+    </details>
+    <footer class="page-footer"><span>La bibliothèque des mots</span><a href="../">Revenir aux maquettes</a></footer>
+  </main>
+</body>
+</html>

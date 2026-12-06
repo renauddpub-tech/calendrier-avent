@@ -1,236 +1,191 @@
 (() => {
   'use strict';
+  const $ = id => document.getElementById(id);
+  const chapters = [...document.querySelectorAll('[data-chapter]')];
+  const steps = [...document.querySelectorAll('[data-step]')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const experience = $('parcours');
+  const decisions = {
+    erase: {
+      label: 'Effacer le souvenir',
+      feedback: 'Vous privilégiez la réduction immédiate de la souffrance. Mais Camille pourrait objecter qu’on a modifié un aspect intime de sa vie sans lui demander.',
+      score: '+95', comfort: 'TRÈS ÉLEVÉ', consent: 'NON DEMANDÉ', meter: 95
+    },
+    keep: {
+      label: 'Ne rien effacer',
+      feedback: 'Vous refusez d’intervenir sans autorisation. Cela évite de décider à la place de Camille, mais ne résout pas la souffrance qu’elle pourrait souhaiter atténuer.',
+      score: '+10', comfort: 'FAIBLE', consent: 'PAS D’INTERVENTION', meter: 10
+    },
+    ask: {
+      label: 'Demander son avis',
+      feedback: 'Vous choisissez de rendre la décision à Camille. Ce choix ne garantit pas la disparition de sa souffrance, mais prend en compte son autonomie.',
+      score: '+62', comfort: 'INCERTAIN', consent: 'À RECUEILLIR', meter: 62
+    }
+  };
+  const voices = {
+    camille: {
+      quote: 'Si vous avez modifié ma mémoire sans me demander, comment puis-je encore vous faire confiance ?',
+      label: '— Camille, objection possible',
+      analysis: 'Une personne peut raisonnablement objecter qu’on modifie son histoire personnelle sans lui laisser de choix.'
+    },
+    agent: {
+      quote: 'Si je pouvais éviter une souffrance importante, n’aurais-je pas une raison d’intervenir ?',
+      label: '— L’agent du bonheur, justification possible',
+      analysis: 'Le soulagement de la souffrance est une raison importante. Reste à savoir si elle permet de passer outre le consentement de la personne concernée.'
+    },
+    voisin: {
+      quote: 'Je voudrais que l’on m’aide quand je souffre. Mais pas qu’on change ma mémoire en secret.',
+      label: '— Une voisine, objection possible',
+      analysis: 'L’enjeu n’oppose pas nécessairement aide et respect : une règle peut prévoir de proposer une aide et d’en discuter.'
+    }
+  };
+  const rules = {
+    score: 'Cette règle accorde tout le pouvoir au calcul. Une personne pourrait raisonnablement refuser qu’on modifie sa mémoire sans consentement, même si les chiffres annoncent davantage de bonheur.',
+    never: 'Cette règle protège contre les interventions imposées. Mais une personne qui demande librement de l’aide pourrait objecter qu’on lui interdit toute possibilité d’être secourue.',
+    consent: 'Cette règle protège la possibilité de consentir ou de refuser. Parmi les trois proposées, elle paraît ici la plus défendable. Mais un vrai raisonnement scanlonien comparerait les raisons de rejet dans des situations concrètes.',
+  };
+  const ruleLabels = {
+    score: 'Effacer sans prévenir dès que le score de bonheur augmente.',
+    never: 'Ne jamais intervenir, même si une personne demande de l’aide.',
+    consent: 'Informer, proposer, respecter un choix libre quand il peut être exprimé.'
+  };
+  let current = 0;
+  let unlocked = 0;
+  let decision = null;
+  let rule = null;
 
-  const chapters = Array.from(document.querySelectorAll('.chapter'));
-  const stepButtons = Array.from(document.querySelectorAll('[data-step-to]'));
-  const previous = document.getElementById('previous-step');
-  const next = document.getElementById('next-step');
-  const finish = document.getElementById('finish-link');
-  const status = document.getElementById('step-status');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let currentStep = 0;
-
-  function setPressed(selector, attribute, value) {
-    document.querySelectorAll(selector).forEach((button) => {
+  document.body.classList.add('enhanced');
+  function stateButton(group, value, attribute) {
+    document.querySelectorAll('[' + attribute + ']').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset[attribute] === value));
     });
   }
-
-  function animateWords(element) {
-    if (reducedMotion.matches || typeof element.animate !== 'function') return;
-    element.querySelectorAll('.word').forEach((word, index) => {
-      if (typeof word.getAnimations === 'function') word.getAnimations().forEach((animation) => animation.cancel());
-      word.animate([
-        { opacity: 0, transform: 'translateY(7px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 250, delay: index * 35, easing: 'ease-out', fill: 'backwards' });
-    });
+  function updateDecision(value) {
+    if (!Object.hasOwn(decisions, value)) return;
+    decision = value;
+    stateButton('decision', value, 'decision');
+    $('decisionFeedback').textContent = decisions[value].feedback;
+    $('happinessScore').textContent = decisions[value].score;
+    $('comfortLevel').textContent = decisions[value].comfort;
+    $('consentLevel').textContent = decisions[value].consent;
+    $('scoreMeter').style.width = decisions[value].meter + '%';
+    updateControls();
   }
-
-  function renderTranslation(element, lines, markedIndices = [], shouldAnimate = true) {
-    const fragment = document.createDocumentFragment();
-    lines.forEach((text) => {
-      const line = document.createElement('span');
-      line.className = 'translation-line';
-      text.split(' ').forEach((textWord, index, words) => {
-        const word = document.createElement('span');
-        word.className = 'word' + (markedIndices.includes(index) ? ' marked-word' : '');
-        word.textContent = textWord;
-        line.appendChild(word);
-        if (index < words.length - 1) line.appendChild(document.createTextNode(' '));
-      });
-      fragment.appendChild(line);
-    });
-    element.replaceChildren(fragment);
-    if (shouldAnimate) animateWords(element);
+  function updateRule(value) {
+    if (!Object.hasOwn(rules, value)) return;
+    rule = value;
+    stateButton('rule', value, 'rule');
+    $('ruleFeedback').textContent = rules[value];
+    updateControls();
   }
-
-  function renderNote(element, { label, title, text }) {
-    const fragment = document.createDocumentFragment();
-    if (label) {
-      const tag = document.createElement('p');
-      tag.className = 'definition-tag';
-      tag.textContent = label;
-      fragment.appendChild(tag);
-    }
-    if (title) {
-      const heading = document.createElement('h3');
-      heading.textContent = title;
-      fragment.appendChild(heading);
-    }
-    const paragraph = document.createElement('p');
-    text.split(/([\u0600-\u06FF]+)/).filter(Boolean).forEach((part) => {
-      if (/[\u0600-\u06FF]/.test(part)) {
-        const persian = document.createElement('span');
-        persian.lang = 'fa';
-        persian.dir = 'rtl';
-        persian.textContent = part;
-        paragraph.appendChild(persian);
-      } else paragraph.appendChild(document.createTextNode(part));
-    });
-    fragment.appendChild(paragraph);
-    element.replaceChildren(fragment);
+  function updateVoice(value) {
+    if (!Object.hasOwn(voices, value)) return;
+    stateButton('voice', value, 'voice');
+    $('voiceQuote').textContent = voices[value].quote;
+    $('voiceLabel').textContent = voices[value].label;
+    $('voiceAnalysis').textContent = voices[value].analysis;
   }
-
-  function setStep(index, { focus = true, updateHash = true, animate = true } = {}) {
-    if (!Number.isInteger(index) || index < 0 || index >= chapters.length) return;
-    currentStep = index;
-    chapters.forEach((chapter, chapterIndex) => {
-      chapter.hidden = chapterIndex !== index;
-      chapter.classList.remove('is-entering');
-    });
-    stepButtons.forEach((button, buttonIndex) => {
-      if (buttonIndex === index) button.setAttribute('aria-current', 'step');
+  function updateControls() {
+    const ready = (current !== 1 || decision !== null) && (current !== 4 || rule !== null);
+    $('next').disabled = !ready;
+    $('next').hidden = current === chapters.length - 1;
+    $('prev').disabled = current === 0;
+    $('journeyCount').innerHTML = String(current + 1).padStart(2, '0') + ' <span>/ 06</span>';
+    $('mobileCount').textContent = String(current + 1).padStart(2, '0') + ' / 06';
+    $('progressBar').style.width = (100 * (current + 1) / chapters.length) + '%';
+    steps.forEach((button, index) => {
+      button.disabled = index > unlocked;
+      if (index === current) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
-    previous.disabled = index === 0;
-    next.hidden = index === chapters.length - 1;
-    finish.hidden = index !== chapters.length - 1;
-    status.textContent = 'Étape ' + (index + 1) + ' sur ' + chapters.length;
-    if (updateHash) {
-      const url = new URL(window.location.href);
-      url.hash = 'etape-' + (index + 1);
-      window.history.replaceState(null, '', url.href);
-    }
-    const chapter = chapters[index];
-    if (animate && !reducedMotion.matches) chapter.classList.add('is-entering');
-    if (focus) {
-      chapter.querySelector('h2').focus({ preventScroll: true });
-      chapter.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    if (current === 5) {
+      $('resultChoice').textContent = decisions[decision]?.label || 'Aucune décision enregistrée';
+      $('resultRule').textContent = ruleLabels[rule] || 'Aucun principe sélectionné';
     }
   }
-
-  function chooseFirst(value, animate = true) {
-    const translation = document.getElementById('first-translation');
-    const label = document.getElementById('first-translation-label');
-    const feedback = document.getElementById('first-feedback');
-    setPressed('[data-first-choice]', 'firstChoice', value);
-    if (value === 'context') {
-      label.textContent = 'Deux traductions possibles';
-      translation.classList.add('translation-pair');
-      renderTranslation(translation, ['Il est médecin.', 'Elle est médecin.'], [0], animate);
-      renderNote(feedback, {
-        title: 'Oui, il manque le contexte.',
-        text: 'Ces deux traductions sont possibles. La forme du pronom persan ne permet pas, à elle seule, de choisir entre « il » et « elle ».'
-      });
-      return;
-    }
-    label.textContent = 'Votre traduction';
-    translation.classList.remove('translation-pair');
-    renderTranslation(translation, [value === 'elle' ? 'Elle est médecin.' : 'Il est médecin.'], [0], animate);
-    renderNote(feedback, {
-      title: 'Une possibilité, pas une certitude.',
-      text: 'Cette traduction peut convenir. L’autre aussi : sans contexte, la phrase persane ne précise pas le genre de la personne. Essayez l’autre proposition.'
+  function go(index, focus = true) {
+    if (!Number.isInteger(index) || index < 0 || index >= chapters.length || index > unlocked) return;
+    current = index;
+    chapters.forEach((section, i) => {
+      const active = i === current;
+      section.classList.toggle('is-current', active);
+      section.hidden = !active;
     });
+    updateControls();
+    if (focus) {
+      const target = $('titre-' + (current + 1));
+      target.focus({preventScroll:true});
+      const top = experience.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 680 ? 12 : 28);
+      window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
+    }
   }
-
-  const wordDefinitions = {
-    u: {
-      label: 'u · Le pronom',
-      title: 'Une troisième personne.',
-      text: 'او est un pronom de troisième personne du singulier. Il ne marque pas la distinction entre masculin et féminin. Selon le contexte, il peut se traduire par « il » ou « elle ».'
+  function next() {
+    if (current === 1 && decision === null) return;
+    if (current === 4 && rule === null) return;
+    if (current >= chapters.length - 1) return;
+    unlocked = Math.max(unlocked, current + 1);
+    go(current + 1);
+  }
+  document.querySelectorAll('[data-decision]').forEach(button => {
+    button.addEventListener('click', () => updateDecision(button.dataset.decision));
+  });
+  document.querySelectorAll('[data-rule]').forEach(button => {
+    button.addEventListener('click', () => updateRule(button.dataset.rule));
+  });
+  document.querySelectorAll('[data-voice]').forEach(button => {
+    button.addEventListener('click', () => updateVoice(button.dataset.voice));
+  });
+  steps.forEach(button => button.addEventListener('click', () => go(Number(button.dataset.step))));
+  $('heroStart').addEventListener('click', () => go(0));
+  $('prev').addEventListener('click', () => go(current - 1));
+  $('next').addEventListener('click', next);
+  $('restart').addEventListener('click', () => {
+    decision = null;
+    rule = null;
+    unlocked = 0;
+    current = 0;
+    stateButton('decision', '', 'decision');
+    stateButton('rule', '', 'rule');
+    $('decisionFeedback').textContent = 'Choisissez une option pour poursuivre l’enquête.';
+    $('ruleFeedback').textContent = 'Choisissez une règle, puis examinez la raison pour laquelle quelqu’un pourrait la contester.';
+    $('happinessScore').textContent = '+0';
+    $('comfortLevel').textContent = '—';
+    $('consentLevel').textContent = '—';
+    $('scoreMeter').style.width = '10%';
+    updateVoice('camille');
+    go(0);
+  });
+  const media = {
+    welcome: {
+      src: 'https://giphy.com/embed/WocDy1iZ3AudkEcg8g',
+      title: 'The Good Place, GIF officiel : Everything Is Fine'
     },
-    pezeshk: {
-      label: 'pezeshk · Le métier',
-      title: 'La personne est médecin.',
-      text: 'پزشک signifie « médecin ». Dans cette phrase, le mot indique un métier, sans préciser le genre de la personne.'
+    reaction: {
+      src: 'https://giphy.com/embed/xUOxf60LnwVrh70jO8',
+      title: 'The Good Place, réaction officielle d’Eleanor'
     },
-    ast: {
-      label: 'ast · Le verbe',
-      title: 'Le verbe « être ».',
-      text: 'است signifie ici « est ». Les exemples de cet atelier suivent la forme écrite standard du persan.'
+    chidi: {
+      src: 'https://www.youtube-nocookie.com/embed/5EnPCumxQqA?rel=0',
+      title: 'The Good Place, Eleanor’s Sexy Mailman and Contractualism : extrait officiel'
     }
   };
-
-  function chooseWord(value) {
-    const definition = wordDefinitions[value];
-    if (!definition) return;
-    setPressed('[data-word]', 'word', value);
-    renderNote(document.getElementById('word-feedback'), definition);
-  }
-
-  function chooseAgreement(value, animate = true) {
-    const feminine = value === 'elle';
-    setPressed('[data-agreement]', 'agreement', value);
-    renderTranslation(document.getElementById('agreement-translation'), [feminine ? 'Elle est venue.' : 'Il est venu.'], [0, 2], animate);
-    renderNote(document.getElementById('agreement-feedback'), {
-      title: feminine ? 'Elle · venue' : 'Il · venu',
-      text: feminine
-        ? 'Le pronom et le participe passé sont au féminin dans cette traduction française. La phrase persane n’a pas changé.'
-        : 'Le pronom et le participe passé sont au masculin dans cette traduction française. La phrase persane n’a pas changé.'
-    });
-  }
-
-  function chooseScene(value, animate = true) {
-    const sceneA = value === 'a';
-    setPressed('[data-scene]', 'scene', value);
-    document.getElementById('context-translation-label').textContent = 'Traduction · Scène ' + (sceneA ? 'A' : 'B');
-    renderTranslation(document.getElementById('context-translation'), [sceneA ? 'Elle est médecin.' : 'Il est médecin.'], [0], animate);
-    renderNote(document.getElementById('scene-feedback'), {
-      label: 'Scène ' + (sceneA ? 'A' : 'B') + ' · Fiction pédagogique',
-      title: 'Le contexte précise « ' + (sceneA ? 'elle' : 'il') + ' ».',
-      text: sceneA
-        ? 'Dans cette scène, la personne dont on parle utilise « elle » en français. La traduction est donc : « Elle est médecin. »'
-        : 'Dans cette autre scène, une autre personne utilise « il » en français. La traduction est donc : « Il est médecin. »'
-    });
-  }
-
-  stepButtons.forEach((button) => button.addEventListener('click', () => setStep(Number(button.dataset.stepTo))));
-  previous.addEventListener('click', () => setStep(currentStep - 1));
-  next.addEventListener('click', () => setStep(currentStep + 1));
-  document.querySelectorAll('[data-first-choice]').forEach((button) => button.addEventListener('click', () => chooseFirst(button.dataset.firstChoice)));
-  document.querySelectorAll('[data-word]').forEach((button) => button.addEventListener('click', () => chooseWord(button.dataset.word)));
-  document.querySelectorAll('[data-agreement]').forEach((button) => button.addEventListener('click', () => chooseAgreement(button.dataset.agreement)));
-  document.querySelectorAll('[data-scene]').forEach((button) => button.addEventListener('click', () => chooseScene(button.dataset.scene)));
-
-  document.getElementById('restart').addEventListener('click', () => {
-    setPressed('[data-first-choice]', 'firstChoice', '');
-    document.getElementById('first-translation-label').textContent = 'Votre traduction';
-    const firstTranslation = document.getElementById('first-translation');
-    firstTranslation.classList.remove('translation-pair');
-    renderTranslation(firstTranslation, ['… est médecin.'], [], false);
-    renderNote(document.getElementById('first-feedback'), { text: 'Faites un premier choix. Vous pourrez essayer les autres.' });
-    setPressed('[data-word]', 'word', '');
-    renderNote(document.getElementById('word-feedback'), {
-      label: 'À explorer', title: 'Commencez par un mot.',
-      text: 'Le pronom, le métier ou le verbe : chaque mot joue un rôle différent.'
-    });
-    chooseAgreement('il', false);
-    chooseScene('a', false);
-    setStep(0);
-  });
-
-  function revealSource(id, focus) {
-    const target = document.getElementById(id);
-    if (!target || !target.closest('#sources')) return false;
-    document.getElementById('sources').open = true;
-    if (focus) {
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    }
-    return true;
-  }
-
-  document.querySelectorAll('a[href^="#source-"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const id = link.getAttribute('href').slice(1);
-      if (!revealSource(id, true)) return;
-      event.preventDefault();
-      const url = new URL(window.location.href);
-      url.hash = id;
-      window.history.replaceState(null, '', url.href);
+  document.querySelectorAll('[data-load-media]').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.loadMedia;
+      if (!Object.hasOwn(media, id)) return;
+      const slot = document.querySelector('[data-media-slot="' + id + '"]');
+      if (!slot || slot.dataset.loaded === 'true') return;
+      const iframe = document.createElement('iframe');
+      iframe.src = media[id].src;
+      iframe.title = media[id].title;
+      iframe.allow = id === 'chidi' ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share' : 'fullscreen';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      slot.replaceChildren(iframe);
+      slot.dataset.loaded = 'true';
     });
   });
-
-  window.addEventListener('hashchange', () => {
-    const match = window.location.hash.match(/^#etape-([1-5])$/);
-    if (match) setStep(Number(match[1]) - 1, { updateHash: false });
-    else revealSource(window.location.hash.slice(1), true);
-  });
-
-  document.querySelectorAll('[data-interactive]').forEach((element) => { element.hidden = false; });
-  document.body.classList.add('enhanced');
-  const initialStep = window.location.hash.match(/^#etape-([1-5])$/);
-  setStep(initialStep ? Number(initialStep[1]) - 1 : 0, { focus: false, updateHash: false, animate: false });
-  if (window.location.hash.startsWith('#source-')) revealSource(window.location.hash.slice(1), true);
+  updateVoice('camille');
+  go(0, false);
 })();

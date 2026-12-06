@@ -1,16 +1,20 @@
 {
   "num": 6,
-  "title": "Le persan sans « il » ni « elle »",
-  "discipline": "Linguistique · persan",
+  "title": "Everything is fine. Vraiment ? — Ce que nous nous devons les uns aux autres",
+  "discipline": "Philosophie morale · contractualisme",
   "format": "interactive",
   "blocks": [
     {
       "t": "fig",
-      "src": "assets/mantiq-al-tayr-frontispice.jpg",
-      "w": 445,
-      "h": 624,
-      "alt": "Frontispice enluminé du Langage des oiseaux",
-      "caption": "The Metropolitan Museum of Art — domaine public"
+      "src": "assets/cover.svg",
+      "w": 1200,
+      "h": 900,
+      "alt": "Visuel vert menthe avec visage souriant et mention Everything is fine. Vraiment ?",
+      "caption": "Illustration graphique originale pour le calendrier"
+    },
+    {
+      "t": "p",
+      "text": "Une enquête interactive sur la morale de T. M. Scanlon et le consentement, dans un univers inspiré de <em>The Good Place</em>."
     }
   ]
 }
