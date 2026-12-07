@@ -281,30 +281,24 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assert_new_interactive_day(5, index[5])
         self.assertFalse((self.output / "days" / "06").exists())
 
-    def test_december_06_replaces_persian_with_scanlon(self):
+    def test_december_06_restores_persian_library(self):
         index = self.build("20261206", [3, 4, 5, 6])
         self.assert_classic_day(3, index[3])
         self.assert_interactive_day(index[4])
         self.assert_new_interactive_day(5, index[5])
         self.assert_new_interactive_day(6, index[6])
-        self.assertIn("contractualisme", index[6]["discipline"])
-        self.assertIn("Everything is fine", index[6]["title"])
-        scanlon = (self.output / "days" / "06" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-media-slot="chidi"', scanlon)
-        self.assertIn("The Good Place", scanlon)
-        self.assertIn('href="../../#case-6"', scanlon)
-        self.assertIn('<link rel="stylesheet" href="bon-endroit.css">', scanlon)
-        self.assertIn('https://i.ytimg.com/vi/QUryHj6L1Bg/hqdefault.jpg', scanlon)
-        self.assertIn('https://i.ytimg.com/vi/5EnPCumxQqA/hqdefault.jpg', scanlon)
-        self.assertIn("© NBCUniversal", scanlon)
-        for media in ("welcome", "reaction", "michael", "eleanorwow", "chidi"):
-            self.assertIn(f'data-media-slot="{media}"', scanlon)
-            self.assertIn(f'data-load-media="{media}"', scanlon)
-        self.assertTrue((self.output / "days" / "06" / "bon-endroit.css").is_file())
-        javascript = (self.output / "days" / "06" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("giphy.com/embed/iGvJo60YmnMnQZNkOp", javascript)
-        self.assertIn("giphy.com/embed/ZB95y3XSFbljaNu7mT", javascript)
-        self.assertFalse((self.output / "days" / "06" / "assets" / "mantiq-al-tayr-frontispice.jpg").exists())
+        self.assertEqual(index[6]["title"], "Le persan sans « il » ni « elle »")
+        self.assertEqual(index[6]["discipline"], "Linguistique · persan")
+        persian = self.output / "days" / "06"
+        self.assertTrue((persian / "assets" / "mantiq-al-tayr-frontispice.jpg").is_file())
+        self.assertTrue((persian / "assets" / "Vazirmatn-Regular.woff2").is_file())
+        self.assertIn('href="../../#case-6"', (persian / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("The Good Place", (persian / "index.html").read_text(encoding="utf-8"))
+        scanlon = self.output / "maquettes" / "scanlon"
+        self.assertTrue((scanlon / "bon-endroit.css").is_file())
+        self.assertTrue((scanlon / "assets" / "cover.svg").is_file())
+        self.assertIn("i.ytimg.com/vi/5EnPCumxQqA", (scanlon / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("#case-6", (scanlon / "index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

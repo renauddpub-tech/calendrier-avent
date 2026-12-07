@@ -107,7 +107,7 @@ class ScanlonPrototypeTests(unittest.TestCase):
 
     def test_scanlon_prototype_and_day_six_link(self):
         self.assertTrue((ROOT / "interactive" / "06" / "fiche.json").is_file())
-        self.assertIn("Everything is fine", (ROOT / "interactive" / "06" / "fiche.json").read_text(encoding="utf-8"))
+        self.assertIn("Le persan sans", (ROOT / "interactive" / "06" / "fiche.json").read_text(encoding="utf-8"))
         self.assertIn('href="../../#case-6"', (ROOT / "interactive" / "06" / "index.html").read_text(encoding="utf-8"))
         self.assertTrue((ROOT / "site" / "maquettes" / "persan" / "index.html").is_file())
         self.assertTrue((ROOT / "site" / "maquettes" / "index.html").is_file())

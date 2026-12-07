@@ -164,6 +164,14 @@
       src: 'https://giphy.com/embed/xUOxf60LnwVrh70jO8',
       title: 'The Good Place, réaction officielle d’Eleanor'
     },
+    michael: {
+      src: 'https://giphy.com/embed/iGvJo60YmnMnQZNkOp',
+      title: 'The Good Place : Michael accueille, GIF officiel'
+    },
+    eleanorwow: {
+      src: 'https://giphy.com/embed/ZB95y3XSFbljaNu7mT',
+      title: 'The Good Place : réaction d’Eleanor, GIF officiel'
+    },
     chidi: {
       src: 'https://www.youtube-nocookie.com/embed/5EnPCumxQqA?rel=0',
       title: 'The Good Place, Eleanor’s Sexy Mailman and Contractualism : extrait officiel'

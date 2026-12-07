@@ -8,14 +8,14 @@ Le site affiche 24 cases du 1er au 24 décembre. Le script `scripts/build.sh` n'
 
 - **4 décembre — Le calcaire vote-t-il à gauche ?** : `interactive/04/` ; cartographie, résultats électoraux, géologie.
 - **5 décembre — Eurovision et Révolution des œillets** : `interactive/05/` ; poste de radio interactif, documents d'archives datés.
-- **6 décembre — Everything is fine. Vraiment ? / Scanlon** : `interactive/06/` ; dilemme sur l'effacement d'un souvenir douloureux, comparaison de principes, objections et liens vers les extraits officiels de *The Good Place*. Cette version remplace l'atelier persan précédemment affecté à la case 6.
+- **6 décembre — Le persan sans « il » ni « elle »** : `interactive/06/` ; expérience interactive de traduction, bibliothèque persane, pages enluminées et jeu de contexte. Cette version est rétablie en remplacement de la fiche Scanlon.
 
 Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de retour vers la case correspondante. Le calendrier récupère `days/index.json` après le déploiement.
 
 ## Maquettes conservées
 
-- `site/maquettes/scanlon/` : prototype d'origine de l'animation Scanlon, conservé pour comparaison et évolution.
-- `site/maquettes/persan/` : **bibliothèque persane complète**, désormais hors calendrier ; ses fichiers, images, polices et crédits sont préservés en vue d'une réaffectation.
+- `site/maquettes/scanlon/` : **version enrichie complète** de l’animation Scanlon et de sa DA inspirée de *The Good Place*, hors calendrier, conservée pour une autre date.
+- `site/maquettes/persan/` : maquette de la bibliothèque persane, également publiée dans la case 6.
 - `site/maquettes/radio-oeillets/` : redirection vers la case 5, qui est l'édition publiée.
 - `site/maquettes/calcaire/` : redirection vers la case 4.
 
@@ -23,7 +23,7 @@ L'index du laboratoire se trouve dans `site/maquettes/index.html`.
 
 ## Sources et droits
 
-Voir les fichiers `SOURCES.md` propres à chaque expérience. Les GIF GIPHY et l'extrait officiel YouTube de *The Good Place* sont intégrés via les lecteurs des plateformes **uniquement après un clic**. Aucune vidéo ni GIF historique n'est réhébergé. Les photographies portugaises et les assets de la bibliothèque persane conservent leurs crédits.
+Voir les fichiers `SOURCES.md` propres à chaque expérience. Dans la maquette Scanlon, les GIF GIPHY et l’extrait officiel YouTube de *The Good Place* sont intégrés via les lecteurs des plateformes **uniquement après un clic**. Leur lecture automatique n’est pas garantie, contrairement à l’expérience persane qui n’en dépend pas. Aucune vidéo ni GIF historique n'est réhébergé. Les photographies portugaises et les assets de la bibliothèque persane conservent leurs crédits.
 
 ## Tests et déploiement
 
