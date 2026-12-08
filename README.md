@@ -13,6 +13,10 @@ Le site affiche 24 cases du 1er au 24 décembre. Le script `scripts/build.sh` n'
 
 Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de retour vers la case correspondante. Le calendrier récupère `days/index.json` après le déploiement.
 
+## Nouveau mini-jeu en laboratoire
+
+- **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable non affectée à une date. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
+
 ## Maquettes conservées
 
 - `site/maquettes/scanlon/` : **version enrichie complète** de l’animation Scanlon et de sa DA inspirée de *The Good Place*, hors calendrier, conservée pour une autre date.
