@@ -63,8 +63,8 @@ class ScanlonPrototypeTests(unittest.TestCase):
             self.assertIn(id_, self.parser.ids)
 
     def test_media_are_consent_click_only(self):
-        self.assertEqual(set(self.parser.media_slots), {"welcome", "reaction", "chidi"})
-        self.assertEqual(set(self.parser.load_buttons), {"welcome", "reaction", "chidi"})
+        self.assertEqual(set(self.parser.media_slots), {"welcome", "reaction", "michael", "eleanorwow", "chidi"})
+        self.assertEqual(set(self.parser.load_buttons), {"welcome", "reaction", "michael", "eleanorwow", "chidi"})
         self.assertFalse(self.parser.iframes, "No third-party iframe is preloaded")
         self.assertNotIn("<video", self.html.lower())
         self.assertIn("button.addEventListener('click'", self.js)
