@@ -10,12 +10,13 @@ Le site affiche 24 cases du 1er au 24 décembre. Le script `scripts/build.sh` n'
 - **5 décembre — Eurovision et Révolution des œillets** : `interactive/05/` ; poste de radio interactif, documents d'archives datés.
 - **6 décembre — Le persan sans « il » ni « elle »** : `interactive/06/` ; expérience interactive de traduction, bibliothèque persane, pages enluminées et jeu de contexte. Cette version est rétablie en remplacement de la fiche Scanlon.
 - **8 décembre — Et si c’était Wass qui faisait éternuer Toma ?** : `interactive/08/` ; jeu d’enquête original arc-en-ciel, cinq suspects, microscope, archives vétérinaires, piège du test positif et tribunal final. Publication automatique le 8 décembre à l’heure de Paris.
+- **9 décembre — The Great Goat Show / Monty Hall** : `interactive/09/` ; jeu télévisé psychédélique avec 3 portes, simulation de 100 manches, finale de 100 portes et comparaison des règles de l’animateur. **Déblocage programmé le 9 décembre à 00 h 00 (Europe/Paris)** ; remplace la fiche chiffrée préexistante `content/09.enc` lors de la publication.
 
 Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de retour vers la case correspondante. Le calendrier récupère `days/index.json` après le déploiement.
 
 ## Nouveau mini-jeu en laboratoire
 
-- **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable non affectée à une date. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
+- **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable conservée pour les tests ; son édition principale est affectée à la case du 9 décembre. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
 
 ## Maquettes conservées
 
@@ -38,6 +39,6 @@ Exécuter :
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Les tests construisent un site temporaire avec une clé fictive aux 3, 4, 5, 6, 7 et 8 décembre et contrôlent les assets de chaque fiche et les URL de retour. La GitHub Action `Publier le calendrier` teste puis construit et déploie sur GitHub Pages depuis `main`.
+Les tests construisent un site temporaire avec une clé fictive aux 3, 4, 5, 6, 7, 8 et 9 décembre et contrôlent les assets de chaque fiche et les URL de retour. La GitHub Action `Publier le calendrier` teste puis construit et déploie sur GitHub Pages depuis `main`.
 
 Le code source du dépôt GitHub est public ; le mécanisme de date contraint uniquement les pages publiées, pas la lecture du code source.

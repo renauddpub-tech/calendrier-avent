@@ -2,7 +2,7 @@
 
 **Adresse :** `/maquettes/monty-hall/`.
 
-Version jouable autonome de la fiche 17 (« Monty Hall », mathématiques et probabilités) du carnet pédagogique Wassmas. **Non affectée à une date du calendrier** : aucun fichier sous `interactive/NN/` n'est créé ou remplacé pour cette expérience.
+Version jouable autonome de la fiche 17 (« Monty Hall », mathématiques et probabilités) du carnet pédagogique Wassmas. **Édition principale affectée au 9 décembre 2026** : le jeu de la case se trouve dans `interactive/09/` et sera déverrouillé au changement de date selon le fuseau Europe/Paris. Cette URL conserve la prévisualisation hors calendrier.
 
 ## Parcours (5 à 7 minutes)
 1. **Choisir une porte** : voiture tirée uniformément au hasard.
@@ -33,4 +33,4 @@ node --check site/maquettes/monty-hall/math.js
 
 Les tests couvrent les 3, 5 et 100 portes exhaustivement (emplacement de la voiture et première porte), la conservation de la voiture, les deux stratégies complémentaires, une simulation reproductible de 100 000 manches et l'exactitude du mode animateur aléatoire sous condition de dévoiler une chèvre.
 
-La vérification du rendu réel sur plusieurs navigateurs reste utile avant d'affecter cette maquette à une date du calendrier.
+La vérification du rendu réel sur plusieurs navigateurs demeure utile ; les contrôles de publication testent également le verrouillage au 8 décembre et l’ouverture au 9 décembre.

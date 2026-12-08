@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a205f">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="The Great Goat Show : un jeu interactif sur le problème de Monty Hall. Choisissez une porte, changez d'avis et découvrez les probabilités.">
+  <title>Jour 9 — The Great Goat Show · Monty Hall · Wassmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="math.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#jeu">Aller au mini-jeu</a>
+  <header class="masthead">
+    <a class="brand" href="../../#case-9" aria-label="Retour au calendrier, case 9"><span>w.</span><small>WASSMAS<br>CALENDRIER</small></a>
+    <div class="masthead-right"><span class="prototype-tag">JOUR 09 · 9 DÉCEMBRE</span><button type="button" class="sound-toggle" id="sound" aria-pressed="false" aria-label="Activer les effets sonores">♪ SON OFF</button><a class="return-link" href="../../#case-9">← Retour à la case 9</a></div>
+  </header>
+
+  <main>
+    <section class="intro-stage" id="accueil">
+      <div class="show-bg" aria-hidden="true"><span class="star st1">✳</span><span class="star st2">✦</span><span class="star st3">✳</span><span class="star st4">✦</span><div class="sunburst"></div></div>
+      <div class="intro-layout">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="live-dot"></span> EN DIRECT DU STUDIO 1975</p>
+          <div class="main-logo"><span>THE GREAT</span><strong>GOAT</strong><strong>SHOW<span class="logo-bang">!</span></strong></div>
+          <p class="intro-kicker">UNE VOITURE. DEUX CHÈVRES. TROIS PORTES.</p>
+          <h1>Allez-vous <em>changer d'avis&nbsp;?</em></h1>
+          <p class="intro-description">Bienvenue dans un jeu télévisé où une simple décision défie l'intuition. À vous de choisir. Notre animateur connaît déjà la réponse…</p>
+          <div class="intro-details"><span>⏱ 5–7 MINUTES</span><span>✦ SIX ACTES</span><span>↻ REJOUABLE</span></div>
+          <button type="button" class="button button-primary start-show" id="start">ENTRER SUR LE PLATEAU <span aria-hidden="true">✦</span></button>
+          <p class="intro-note">Un mini-jeu original inspiré du problème de Monty Hall. Les résultats proviennent de vrais tirages aléatoires.</p>
+        </div>
+        <div class="intro-stage-art" aria-label="Illustration originale du présentateur du Great Goat Show devant trois portes">
+          <div class="bulbs top-bulbs" aria-hidden="true"></div>
+          <div class="show-poster" aria-hidden="true">
+            <div class="poster-banner">UN SHOW ABSOLUMENT ABSURDE</div>
+            <div class="poster-doors">
+              <span class="poster-door pink">1<small>?</small></span><span class="poster-door mint">2<small>?</small></span><span class="poster-door lilac">3<small>?</small></span>
+            </div>
+            <span class="poster-tag">PRÊT À TOUT PERDRE ?</span>
+          </div>
+          <svg class="host-illustration" viewBox="0 0 310 420" role="img" aria-labelledby="host-title" xmlns="http://www.w3.org/2000/svg">
+            <title id="host-title">L'animateur fictif du Great Goat Show, costume orange flamboyant, brushing et micro</title>
+            <ellipse cx="153" cy="405" rx="118" ry="13" fill="#250f39" opacity=".3"/>
+            <path d="M92 235Q41 265 52 335L82 370L121 359L143 290L180 290L194 360L234 366L249 314Q251 264 211 231Z" fill="#F58142" stroke="#432154" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M93 239L123 305L154 250L183 305L217 241Z" fill="#FCE8BA" stroke="#432154" stroke-width="7"/>
+            <path d="M127 269L154 281L185 263L161 302Z" fill="#702C71"/>
+            <circle cx="130" cy="280" r="13" fill="#FAD56F" stroke="#432154" stroke-width="4"/><circle cx="182" cy="280" r="13" fill="#FAD56F" stroke="#432154" stroke-width="4"/>
+            <path d="M118 318L100 402M194 318L207 401" stroke="#4E235F" stroke-width="29" stroke-linecap="round"/>
+            <path d="M84 401h51M178 401h53" stroke="#F5CC65" stroke-width="16" stroke-linecap="round"/>
+            <path d="M84 260Q34 250 19 218" stroke="#F58142" stroke-width="30" fill="none" stroke-linecap="round"/>
+            <circle cx="19" cy="219" r="17" fill="#ECA57C" stroke="#432154" stroke-width="5"/>
+            <path d="M214 266Q269 249 280 183" stroke="#F58142" stroke-width="28" fill="none" stroke-linecap="round"/>
+            <circle cx="280" cy="184" r="16" fill="#ECA57C" stroke="#432154" stroke-width="5"/>
+            <path d="M98 135Q77 90 107 64Q128 28 170 43Q221 32 234 95L227 159Q217 216 163 226Q107 218 98 170Z" fill="#F1AC80" stroke="#432154" stroke-width="7"/>
+            <path d="M96 115Q78 93 86 69Q110 35 154 33Q188 5 228 40Q254 70 242 124Q218 109 211 80Q165 111 115 99Z" fill="#5B2A5D" stroke="#432154" stroke-width="6" stroke-linejoin="round"/>
+            <ellipse cx="128" cy="141" rx="7" ry="9" fill="#432154"/><ellipse cx="196" cy="141" rx="7" ry="9" fill="#432154"/>
+            <path d="M126 123q12-9 24-2M178 121q14-9 27-1" stroke="#432154" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M137 177Q166 210 198 174" fill="#fff5d0" stroke="#432154" stroke-width="5"/>
+            <path d="M250 118L262 170" stroke="#311A4A" stroke-width="10" stroke-linecap="round"/><ellipse cx="246" cy="109" rx="20" ry="29" transform="rotate(-17 246 109)" fill="#F5C959" stroke="#432154" stroke-width="5"/>
+            <circle cx="156" cy="257" r="7" fill="#F8C55B"/><circle cx="156" cy="322" r="7" fill="#F8C55B"/>
+          </svg>
+          <div class="host-caption">VOTRE ANIMATEUR : MONSIEUR MONTÉ</div>
+          <div class="floor-disc" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="intro-footer-strip" aria-hidden="true"><span>✳ CHÈVRES FABULEUSES ✳</span><span>✦ VOITURE SPECTACULAIRE ✦</span><span>✳ CHOIX TERRIBLES ✳</span></div>
+    </section>
+
+    <section class="game-shell" id="jeu" aria-label="Le jeu télévisé interactif">
+      <aside class="scoreboard" aria-label="Progression">
+        <div class="scoreboard-title"><span>◆ EN DIRECT ◆</span><strong id="stageCount">01 / 06</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <nav class="step-nav" aria-label="Actes du jeu">
+          <button type="button" data-nav="0" aria-current="step"><span>01</span> Le premier choix</button>
+          <button type="button" data-nav="1" disabled><span>02</span> Rester ou changer</button>
+          <button type="button" data-nav="2" disabled><span>03</span> Voiture ou chèvre</button>
+          <button type="button" data-nav="3" disabled><span>04</span> Duel de stratégies</button>
+          <button type="button" data-nav="4" disabled><span>05</span> Les 100 portes</button>
+          <button type="button" data-nav="5" disabled><span>06</span> Dans les coulisses</button>
+        </nav>
+        <div class="side-stats"><span>VOTRE PALMARÈS</span><strong id="personalWins">0 <small>VOITURE</small></strong><p id="personalPlayed">0 manche jouée</p></div>
+        <div class="side-note">La voiture est tirée au hasard. Monsieur Monté n'ouvre jamais une porte gagnante dans les manches classiques.</div>
+      </aside>
+
+      <div class="acts">
+        <section class="act" data-act="0" id="act-1" aria-labelledby="act-title-1">
+          <p class="act-kicker">ACTE 01 · SOUS LES PROJECTEURS</p>
+          <h2 tabindex="-1" id="act-title-1">À vous de <em>jouer !</em></h2>
+          <p class="act-lede">Derrière les trois portes se cachent une voiture et deux chèvres. Votre mission : trouver la voiture. Pas de piège… enfin, presque.</p>
+          <div class="stage-card">
+            <div class="stage-header"><span>LE GRAND PLATEAU</span><span class="stage-lights" aria-hidden="true">✦ ✧ ✦</span></div>
+            <div class="doors-three" id="doorsPick" role="group" aria-label="Choisissez une porte">
+              <button type="button" class="door-frame" data-pick="0"><span class="door-number">01</span><span class="door-face"><span class="door-decoration">✦</span><span class="door-handle"></span></span><span class="door-caption">PORTE 1</span></button>
+              <button type="button" class="door-frame" data-pick="1"><span class="door-number">02</span><span class="door-face"><span class="door-decoration">✦</span><span class="door-handle"></span></span><span class="door-caption">PORTE 2</span></button>
+              <button type="button" class="door-frame" data-pick="2"><span class="door-number">03</span><span class="door-face"><span class="door-decoration">✦</span><span class="door-handle"></span></span><span class="door-caption">PORTE 3</span></button>
+            </div>
+            <div class="on-stage-quote" id="pickMessage" aria-live="polite">« Faites votre choix, cher public ! Et surtout… faites-le avec conviction ! »</div>
+          </div>
+          <p class="aside-info">Chaque porte a exactement une chance sur trois de cacher la voiture avant le premier choix.</p>
+        </section>
+
+        <section class="act" data-act="1" id="act-2" aria-labelledby="act-title-2">
+          <p class="act-kicker">ACTE 02 · LE DOUTE S'INSTALLE</p>
+          <h2 tabindex="-1" id="act-title-2">Une chèvre. <em>Deux choix.</em></h2>
+          <p class="act-lede">Monsieur Monté connaît l'emplacement de la voiture. Il va ouvrir une porte que vous n'avez pas choisie et qui contient une chèvre. Il le fait à chaque manche.</p>
+          <div class="stage-card">
+            <div class="stage-header"><span>LE GRAND PLATEAU</span><span class="showtime-label">SUSPENSE MAXIMUM</span></div>
+            <div class="doors-three" id="doorsReveal" aria-label="État des trois portes après l'intervention de l'animateur"></div>
+            <div class="on-stage-quote" id="hostMessage" role="status" aria-live="polite">« Hmm… si j'ouvrais une petite porte, juste pour le spectacle ? »</div>
+            <button type="button" class="button button-gold" id="hostOpen">MONSIEUR MONTÉ, OUVREZ UNE PORTE !</button>
+          </div>
+          <div class="decision-zone" id="decisionZone" hidden>
+            <h3>Il reste deux portes fermées. On fait quoi ?</h3>
+            <p>Votre premier choix était la porte <strong id="initialDoorLabel">—</strong>. L'autre porte encore fermée est la <strong id="alternateDoorLabel">—</strong>.</p>
+            <div class="duel-buttons">
+              <button type="button" id="stay" class="button choice-stay">JE RESTE ! <small>Je garde mon premier choix</small></button>
+              <button type="button" id="switch" class="button choice-switch">JE CHANGE ! <small>Je prends l'autre porte</small></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="act" data-act="2" id="act-3" aria-labelledby="act-title-3">
+          <p class="act-kicker">ACTE 03 · LE GRAND VERDICT</p>
+          <h2 tabindex="-1" id="act-title-3">Jackpot… <em>ou bêêê ?</em></h2>
+          <p class="act-lede">La porte finale s'ouvre. Chaque manche est un véritable tirage : perdre en changeant, ou gagner en restant, est tout à fait possible.</p>
+          <div class="result-board" id="resultBoard">
+            <div class="result-prize" id="resultEmoji" aria-hidden="true">?</div>
+            <p class="result-overline" id="resultOverline">LE SUSPENSE EST TOTAL</p>
+            <h3 id="resultTitle">Le verdict approche</h3>
+            <p id="resultExplained">Votre choix final apparaîtra ici.</p>
+            <div class="counterfactual" id="otherOutcome" aria-live="polite"></div>
+          </div>
+          <div class="result-actions"><button type="button" class="button button-outline" id="playAgain">↻ REJOUER UNE MANCHE</button><button type="button" class="button button-gold" id="toDuel">PASSER AU DUEL DES STRATÉGIES →</button></div>
+          <div class="records" id="roundHistory"><h3>VOTRE FEUILLE DE MATCH</h3><div id="historyRows">Aucune manche pour l'instant.</div></div>
+        </section>
+
+        <section class="act" data-act="3" id="act-4" aria-labelledby="act-title-4">
+          <p class="act-kicker">ACTE 04 · L'ORDINATEUR DISCO</p>
+          <h2 tabindex="-1" id="act-title-4">Deux stratégies. <em>100 manches.</em></h2>
+          <p class="act-lede">Madame Je-Reste et Monsieur Je-Change s'affrontent. Ils participent aux <strong>100 mêmes tirages</strong>, mais appliquent deux stratégies opposées. Qui repart avec le plus de voitures ?</p>
+          <div class="simulation-stage">
+            <div class="sim-competitors">
+              <div class="competitor competitor-stay"><span class="avatar-competitor" aria-hidden="true">♟</span><span>MADAME JE-RESTE</span><strong id="simStay">0</strong><small>VOITURES</small><div class="sim-bar"><span id="stayBar"></span></div><b id="stayRate">—</b></div>
+              <div class="competitor competitor-change"><span class="avatar-competitor" aria-hidden="true">↔</span><span>MONSIEUR JE-CHANGE</span><strong id="simSwitch">0</strong><small>VOITURES</small><div class="sim-bar"><span id="switchBar"></span></div><b id="switchRate">—</b></div>
+            </div>
+            <div class="sim-teleprinter"><span class="sim-dot" aria-hidden="true"></span><strong id="simStatus" aria-live="polite">L'ordinateur attend votre signal.</strong><span id="simProgress">000 / 100</span></div>
+            <div class="sim-controls"><button type="button" class="button button-gold" id="runSim">▶ SIMULER 100 PARTIES</button><button type="button" class="button button-outline" id="skipSim" hidden>VOIR LE RÉSULTAT ⏭</button></div>
+          </div>
+          <div class="reveal-theory" id="simTheory" hidden>
+            <h3>Vous ne rêvez pas. Changer double les chances.</h3>
+            <div class="probability-pair"><div><small>TOUJOURS RESTER</small><strong>1/3</strong><span>33,3 % en théorie</span></div><div><small>TOUJOURS CHANGER</small><strong>2/3</strong><span>66,7 % en théorie</span></div></div>
+            <p>À chaque partie, la voiture est dans votre première porte une fois sur trois. Elle est ailleurs deux fois sur trois : changer gagne donc précisément quand votre premier choix était mauvais.</p>
+            <button type="button" class="button button-primary" id="toHundred">ET SI ON JOUAIT AVEC 100 PORTES ? ✦</button>
+          </div>
+        </section>
+
+        <section class="act" data-act="4" id="act-5" aria-labelledby="act-title-5">
+          <p class="act-kicker">ACTE 05 · LA FINALE IMPOSSIBLE</p>
+          <h2 tabindex="-1" id="act-title-5">Cent portes. <em>Une voiture.</em></h2>
+          <p class="act-lede">Cette fois, 100 portes ! Choisissez-en une. L'animateur, qui sait où est la voiture, ouvrira 98 autres portes perdantes et vous proposera encore une fois l'échange.</p>
+          <div class="hundred-stage">
+            <div class="hundred-title"><span>LE MUR DES 100 PORTES</span><span id="hundredCounter">100 FERMÉES</span></div>
+            <div class="door-wall" id="hundredWall" role="group" aria-label="Cent portes numérotées à sélectionner"></div>
+            <p class="hundred-prompt" id="hundredMessage" role="status" aria-live="polite">Touchez une porte pour la choisir.</p>
+            <div class="hundred-actions">
+              <button type="button" class="button button-gold" id="reveal98" hidden>OUVRIR 98 PORTES →</button>
+              <button type="button" class="button button-outline" id="skip98" hidden>PASSER L'ANIMATION ⏭</button>
+              <div class="hundred-decision" id="hundredDecision" hidden><button type="button" class="button choice-stay" id="stay100">GARDER MA PORTE</button><button type="button" class="button choice-switch" id="switch100">CHANGER DE PORTE</button></div>
+            </div>
+          </div>
+          <div class="hundred-results" id="hundredResults" hidden>
+            <h3 id="hundredResultTitle"></h3><p id="hundredResultBody"></p>
+            <div class="probability-pair"><div><small>GARDER SA PORTE</small><strong>1 %</strong><span>1 chance sur 100</span></div><div><small>CHANGER</small><strong>99 %</strong><span>99 chances sur 100</span></div></div>
+            <p class="hint">Les 98 portes éliminées n'ont pas été choisies au hasard : l'animateur savait qu'elles cachaient toutes une chèvre.</p>
+            <div class="inline-actions"><button type="button" class="button button-outline" id="replay100">↻ REJOUER 100 PORTES</button><button type="button" class="button button-primary" id="toBackstage">COMPRENDRE LE SECRET →</button></div>
+          </div>
+        </section>
+
+        <section class="act" data-act="5" id="act-6" aria-labelledby="act-title-6">
+          <p class="act-kicker">ACTE 06 · LES COULISSES</p>
+          <h2 tabindex="-1" id="act-title-6">Le secret, c'est <em>l'animateur.</em></h2>
+          <p class="act-lede">Le calcul ne change pas parce que deux portes restent fermées. Il change selon <strong>la manière dont l'information est produite</strong>.</p>
+          <div class="backstage-rules">
+            <div><span class="rule-symbol">1</span><p>Il <strong>sait</strong> où est la voiture.</p></div>
+            <div><span class="rule-symbol">2</span><p>Il ouvre <strong>toujours</strong> une porte avec une chèvre.</p></div>
+            <div><span class="rule-symbol">3</span><p>Il vous propose <strong>toujours</strong> de changer.</p></div>
+          </div>
+          <div class="rules-machine">
+            <p class="machine-kicker">LES EXPÉRIENCES DE MONSIEUR MONTÉ</p>
+            <h3>Et s'il choisissait la porte au hasard ?</h3>
+            <p>Modifiez uniquement la règle de l'ouverture. Simulez 1 000 manches, puis comparez les résultats <strong>parmi celles où une chèvre a été dévoilée</strong>.</p>
+            <div class="rule-switch" role="group" aria-label="Mode de l'animateur">
+              <button type="button" data-mode="classic" aria-pressed="true">ANIMATEUR INFORMÉ</button>
+              <button type="button" data-mode="random" aria-pressed="false">ANIMATEUR AU HASARD</button>
+            </div>
+            <p id="modeDescription" class="mode-description">Il sait où est la voiture et ouvre toujours une chèvre. Les deux stratégies peuvent toujours être comparées.</p>
+            <button type="button" class="button button-gold" id="runRules">LANCER 1 000 PARTIES</button>
+            <div class="rules-output" id="rulesOutput" hidden>
+              <div class="mini-stats"><div><small>MANCHES AVEC CHÈVRE</small><strong id="ruleEligible">—</strong></div><div><small>VOITURE RÉVÉLÉE PAR ERREUR</small><strong id="ruleSpoiled">—</strong></div></div>
+              <div class="mini-stats rates"><div><small>VICTOIRES EN RESTANT</small><strong id="ruleStay">—</strong></div><div><small>VICTOIRES EN CHANGEANT</small><strong id="ruleSwitch">—</strong></div></div>
+              <p id="ruleInsight"></p>
+            </div>
+          </div>
+          <div class="final-message"><span class="final-star" aria-hidden="true">✳</span><h3>Le secret n'est pas derrière les portes.<br><em>Il est dans ce que sait l'animateur.</em></h3><p>Un résultat n'a de sens qu'avec les règles du jeu qui le produisent.</p></div>
+          <div class="bonus-grid">
+            <details><summary>✦ BONUS : LES 10 000 LETTRES</summary><p>En 1990, Marilyn vos Savant explique dans <cite>Parade</cite> qu'il faut changer de porte. Sa réponse provoque une controverse majeure : environ 10 000 courriers, dont de nombreux signés par des titulaires de doctorat. <a href="https://www.math.leidenuniv.nl/~gillrd/essential_MHP.pdf" target="_blank" rel="noopener noreferrer">Lire l'analyse de Richard Gill ↗</a></p></details>
+            <details><summary>✦ BONUS : LES PIGEONS VOUS BATTENT ?</summary><p>Une petite étude de 2010 a examiné l'apprentissage de six pigeons et de douze étudiants face à une variante du problème. Les pigeons ont progressivement privilégié la stratégie avantageuse. Ce résultat porte sur cet échantillon et cette tâche, pas sur l'intelligence générale. <a href="https://pubmed.ncbi.nlm.nih.gov/20175592/" target="_blank" rel="noopener noreferrer">Lire l'étude scientifique ↗</a></p></details>
+          </div>
+          <div class="end-actions"><button type="button" class="button button-primary" id="restart">↻ RECOMMENCER LE SHOW</button><a class="button button-outline" href="../../#case-9">← RETOUR AU CALENDRIER</a></div>
+        </section>
+
+        <nav class="game-controls" aria-label="Navigation dans le mini-jeu"><button type="button" id="prev" class="control-back">← PRÉCÉDENT</button><span id="mobileStep">01 / 06</span><button type="button" id="next" class="control-next">CONTINUER →</button></nav>
+      </div>
+    </section>
+
+    <section class="sources" id="sources"><div class="sources-container">
+      <p class="act-kicker">APRÈS LE SHOW</p><h2>Pourquoi tout ça marche ?</h2>
+      <p>Le jeu illustre le <strong>problème de Monty Hall</strong>, dans sa version standard. La distribution de la voiture est uniforme ; le présentateur connaît sa position, montre toujours une chèvre et propose toujours le changement. Les résultats des 100 et 1 000 manches sont générés par simulation et changent à chaque lancement.</p>
+      <div class="source-cards">
+        <article><span>01 · HISTOIRE</span><h3>Le problème de Monty Hall</h3><p>Steve Selvin publie une version mathématique en 1975. La chronique de Marilyn vos Savant en 1990 suscite une controverse.</p><a href="https://www.math.leidenuniv.nl/~gillrd/essential_MHP.pdf" target="_blank" rel="noopener noreferrer">Richard Gill, étude historique et mathématique ↗</a></article>
+        <article><span>02 · PROBABILITÉS</span><h3>La règle de l'animateur</h3><p>La réponse dépend des hypothèses. Le présentateur informé et celui qui ouvre au hasard ne fournissent pas la même information.</p><a href="https://www.math.leidenuniv.nl/~gillrd/mhp-statprob.pdf" target="_blank" rel="noopener noreferrer">Richard Gill, analyse probabiliste ↗</a></article>
+        <article><span>03 · PSYCHOLOGIE</span><h3>Les pigeons et l'intuition</h3><p>Une étude expérimentale a comparé l'apprentissage de pigeons et d'étudiants dans une version de Monty Hall.</p><a href="https://pubmed.ncbi.nlm.nih.gov/20175592/" target="_blank" rel="noopener noreferrer">Herbranson & Schroeder, 2010 ↗</a></article>
+      </div>
+      <p class="editorial-note">L'animateur, le plateau, les visuels, les dialogues, la musique éventuelle et les personnages du Great Goat Show sont des créations originales. Le jeu constitue une adaptation ludique d'un problème de probabilités public ; il n'est pas une reproduction de l'émission télévisée <cite>Let's Make a Deal</cite>.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><span>THE GREAT GOAT SHOW · WASSMAS · JOUR 09</span><a href="../../#case-9">Case 9 du calendrier</a><a href="../../">Calendrier</a><a href="#sources">Sources</a></footer>
+  <noscript><div class="noscript"><strong>JavaScript est désactivé.</strong> Le jeu nécessite JavaScript pour tirer les portes, simuler les stratégies et afficher les résultats. Les sources pédagogiques restent consultables ci-dessus.</div></noscript>
+</body>
+</html>

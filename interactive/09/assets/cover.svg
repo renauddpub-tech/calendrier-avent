@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titre desc">
+<title id="titre">The Great Goat Show, jour 9</title><desc id="desc">Couverture graphique rétro psychédélique avec trois portes de jeu télévisé et slogans dorés.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#80508d"/><stop offset="1" stop-color="#43205f"/></radialGradient><pattern id="stars" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M22 5L27 19 42 23 27 27 22 42 17 27 2 23 17 19z" fill="#f3c475" opacity=".34"/></pattern></defs>
+<rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" fill="url(#stars)" opacity=".7"/>
+<g opacity=".17" stroke="#fff4cc" stroke-width="24"><path d="M590-120V1010M-90 453H1290M-50-90L1250 1000M1250-80L-50 1000"/></g>
+<rect x="45" y="46" width="1110" height="808" rx="32" fill="#5a316b" stroke="#f8c660" stroke-width="19"/><rect x="74" y="75" width="1052" height="750" rx="21" fill="none" stroke="#ed8da8" stroke-width="11" stroke-dasharray="27 19"/>
+<text x="600" y="167" text-anchor="middle" fill="#fff3cd" font-family="Arial Black,Impact,sans-serif" font-weight="900" letter-spacing="9" font-size="54">THE GREAT</text>
+<text x="600" y="299" text-anchor="middle" fill="#f8c660" stroke="#47225d" stroke-width="6" paint-order="stroke" font-family="Arial Black,Impact,sans-serif" font-weight="900" letter-spacing="-8" font-size="156">GOAT SHOW!</text>
+<g stroke="#45205d" stroke-width="9">
+<path d="M158 626V438Q158 360 236 360H388Q466 360 466 438V626Z" fill="#ef89aa"/><path d="M159 620H465V653H159Z" fill="#f8d37a"/>
+<path d="M448 626V438Q448 360 526 360H674Q752 360 752 438V626Z" fill="#76d9bd"/><path d="M447 620H753V653H447Z" fill="#f8d37a"/>
+<path d="M734 626V438Q734 360 812 360H964Q1042 360 1042 438V626Z" fill="#b9a2df"/><path d="M733 620H1043V653H733Z" fill="#f8d37a"/></g>
+<g font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="105" fill="#43205f" text-anchor="middle"><text x="312" y="536">01</text><text x="600" y="536">02</text><text x="888" y="536">03</text></g>
+<g fill="#f8d57e"><circle cx="414" cy="545" r="13"/><circle cx="702" cy="545" r="13"/><circle cx="991" cy="545" r="13"/></g>
+<rect x="154" y="699" width="892" height="95" rx="11" fill="#f7c661" stroke="#47225d" stroke-width="8"/>
+<text x="600" y="752" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="32" letter-spacing="3" fill="#50215f">UNE VOITURE · DEUX CHÈVRES</text>
+<text x="600" y="783" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="19" letter-spacing="6" fill="#50215f">ET UNE CHANCE DE CHANGER D'AVIS !</text>
+<g fill="#fff4c4"><text x="98" y="231" font-size="66" font-family="Georgia,serif">✳</text><text x="1031" y="324" font-size="70" font-family="Georgia,serif">✦</text><text x="72" y="665" font-size="64" font-family="Georgia,serif">✦</text></g>
+</svg>

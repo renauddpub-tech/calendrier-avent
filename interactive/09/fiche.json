@@ -1,0 +1,20 @@
+{
+  "num": 9,
+  "title": "The Great Goat Show — Le problème de Monty Hall",
+  "discipline": "Mathématiques · probabilités",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.svg",
+      "w": 1200,
+      "h": 900,
+      "alt": "Affiche psychédélique des années 1970 du Great Goat Show, avec trois grandes portes géométriques rose, vert menthe et violet, deux chèvres et une voiture",
+      "caption": "Affiche originale du mini-jeu Monty Hall — The Great Goat Show"
+    },
+    {
+      "t": "p",
+      "text": "Entrez dans un jeu télévisé psychédélique : choisissez une porte, décidez de rester ou changer, affrontez 100 simulations et découvrez le grand final des 100 portes. Un problème de probabilités où l'animateur sait tout."
+    }
+  ]
+}

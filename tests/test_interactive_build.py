@@ -38,7 +38,7 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        for day in (4, 5, 6, 8):
+        for day in (4, 5, 6, 8, 9):
             number = f"{day:02d}"
             shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
@@ -99,7 +99,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        for day in (4, 5, 6, 8):
+        for day in (4, 5, 6, 8, 9):
             (cls.base / "content" / f"{day:02d}.enc").write_bytes(
                 LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
             )
@@ -265,6 +265,7 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertFalse((self.output / "days" / "05").exists())
         self.assertFalse((self.output / "days" / "06").exists())
         self.assertFalse((self.output / "days" / "08").exists())
+        self.assertFalse((self.output / "days" / "09").exists())
         self.assertEqual(list(self.output.rglob("alabama.js")), [])
         self.assertEqual(list(self.output.rglob("blackbelt-nasa.jpg")), [])
 
@@ -307,7 +308,9 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assert_classic_day(7, index[7])
         self.assert_new_interactive_day(6, index[6])
         self.assertFalse((self.output / "days" / "08").exists())
+        self.assertFalse((self.output / "days" / "09").exists())
         self.assertNotIn(8, index)
+        self.assertNotIn(9, index)
 
     def test_december_08_opens_toma_investigation(self):
         index = self.build("20261208", [3, 4, 5, 6, 7, 8])
@@ -330,6 +333,38 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertNotIn("localStorage", script)
         self.assertTrue((day8 / "assets" / "cover.svg").is_file())
         self.assertIn("Et si c'était Wass", (day8 / "assets" / "cover.svg").read_text(encoding="utf-8"))
+        self.assertFalse((self.output / "days" / "09").exists())
+        self.assertNotIn(9, index)
+
+    def test_december_09_unlocks_monty_hall(self):
+        index = self.build("20261209", [3, 4, 5, 6, 7, 8, 9])
+        self.assert_new_interactive_day(8, index[8])
+        self.assert_new_interactive_day(9, index[9])
+        self.assertEqual(index[9]["title"], "The Great Goat Show — Le problème de Monty Hall")
+        self.assertEqual(index[9]["discipline"], "Mathématiques · probabilités")
+        self.assertEqual(index[9]["format"], "interactive")
+        game = self.output / "days" / "09"
+        page = (game / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../../#case-9"', page)
+        self.assertIn("JOUR 09 · 9 DÉCEMBRE", page)
+        self.assertIn("THE GREAT", page)
+        self.assertEqual(page.count('data-act="'), 6)
+        self.assertTrue((game / "app.js").is_file())
+        self.assertTrue((game / "math.js").is_file())
+        self.assertTrue((game / "style.css").is_file())
+        self.assertTrue((game / "assets" / "cover.svg").is_file())
+        self.assertNotIn("PROTOTYPE · HORS CALENDRIER", page)
+        self.assertNotIn("LABORATOIRE WASSMAS", page)
+        self.assertNotIn("INVALID_ARCHIVE_9", page)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_day_09_javascript_syntax(self):
+        for name in ("app.js", "math.js"):
+            result = subprocess.run(
+                ["node", "--check", str(REPO_ROOT / "interactive" / "09" / name)],
+                text=True, capture_output=True, timeout=15
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
     def test_day_08_javascript_syntax(self):
