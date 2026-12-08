@@ -14,8 +14,9 @@ Le site affiche 24 cases du 1er au 24 décembre. Le script `scripts/build.sh` n'
 
 Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de retour vers la case correspondante. Le calendrier récupère `days/index.json` après le déploiement.
 
-## Nouveau mini-jeu en laboratoire
+## Nouveaux mini-jeux en laboratoire
 
+- **Le goût du match / GOLDEN** : `site/maquettes/golden-match/`, maquette jouable de rencontres fictives entre huit golden retrievers masculins, sur les goûts, l'habitus, le capital culturel et la distinction. Interface de swipe, trois préférences, matchs réciproques fictifs, révélations sociologiques et expérience sur la légitimation du goût. **Non affectée à une date**. Illustrations originales SVG et tests dans `tests/test_golden_match.py`.
 - **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable conservée pour les tests ; son édition principale est affectée à la case du 9 décembre. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
 
 ## Maquettes conservées

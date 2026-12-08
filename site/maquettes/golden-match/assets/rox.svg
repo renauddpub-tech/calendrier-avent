@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="660" viewBox="0 0 520 660" role="img" aria-labelledby="tit desc">
+<title id="tit">Rox, golden retriever masculin</title><desc id="desc">Portrait original d'un chien anthropomorphe masculin de 29 ans, dans un décor de karaoke, en dessin animé satirique aux couleurs en aplats.</desc>
+<defs><linearGradient id="back" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#65446e"/><stop offset="1" stop-color="#a25b9a"/></linearGradient><pattern id="texture" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#fff" opacity=".18"/></pattern></defs>
+<rect width="520" height="660" fill="url(#back)"/><rect width="520" height="660" fill="url(#texture)"/><circle cx="93" cy="102" r="51" fill="#d8c0eb"/><path d="M40 104h105M94 51v103M58 67l74 74M132 67l-74 74" stroke="#8c7ac2" stroke-width="6"/><path d="M350 70h113v130H350Z" fill="#783760"/><circle cx="399" cy="134" r="44" fill="#e882b5"/><g fill="#f1c97e"><circle cx="39" cy="246" r="12"/><circle cx="461" cy="260" r="20"/></g>
+<path d="M0 570Q247 510 520 570V660H0Z" fill="#a25b9a" opacity=".67"/>
+<ellipse cx="262" cy="657" rx="185" ry="23" fill="#523945" opacity=".22"/>
+<path d="M65 660Q64 456 256 430Q438 456 462 660Z" fill="#d462a7" stroke="#4b3745" stroke-width="10"/>
+<path d="M166 457q47 66 91 79t100-77" fill="#46a7a5" stroke="#46a7a5" stroke-width="19"/>
+<path d="M202 417q4 70 53 73t56-66" fill="#f6c27a" stroke="#b4824c" stroke-width="7"/>
+<path d="M151 245q-63-101-58 34t76 123L211 321Z" fill="#d39253" stroke="#916039" stroke-width="9"/>
+<path d="M365 245q67-99 66 35t-73 122l-44-82Z" fill="#c78347" stroke="#916039" stroke-width="9"/>
+<path d="M164 151q74-65 157-14 56 34 56 130l-4 94q-21 72-117 86-96-11-117-88l-5-111Z" fill="#efb766" stroke="#a7733e" stroke-width="9"/>
+<path d="M152 223q18-91 95-104t124 75q-38-37-67-35-32 19-64 4t-88 60" fill="#f6c776" stroke="#ad733f" stroke-width="7"/>
+<ellipse cx="254" cy="354" rx="97" ry="69" fill="#ffe0a6" stroke="#c28e55" stroke-width="7"/>
+<ellipse cx="252" cy="318" rx="41" ry="31" fill="#443340"/>
+<ellipse cx="204" cy="283" rx="28" ry="35" fill="#ffe9bf"/><ellipse cx="308" cy="283" rx="28" ry="35" fill="#ffe9bf"/>
+<path d="M186 285q18-18 37 0M291 285q18-18 36 0" fill="none" stroke="#4c3942" stroke-width="6"/>
+<path d="M185 238q17-13 40-4M286 234q25-10 45 4" fill="none" stroke="#95643d" stroke-width="7" stroke-linecap="round"/>
+<path d="M254 348q0 26-21 31M254 347q14 31 37 27" fill="none" stroke="#926b54" stroke-width="5"/>
+<path d="M206 376q49 59 95-1q-3 43-47 46t-48-45" fill="#733d45" stroke="#6c4447" stroke-width="6"/><path d="M214 378q42 17 78-2" stroke="#f9e4c9" stroke-width="12"/>
+<path d="M130 587q45-30 70 14M329 600q42-42 68-15" fill="none" stroke="#efbb77" stroke-width="34" stroke-linecap="round"/>
+<path d="M190 481q70 40 127-6" fill="none" stroke="#E8C06F" stroke-width="12"/><path d="M118 547 188 644" stroke="#2f3454" stroke-width="15" stroke-linecap="round"/><ellipse cx="112" cy="527" rx="24" ry="38" transform="rotate(-23 112 527)" fill="#b3c2c9" stroke="#414159" stroke-width="7"/>
+</svg>

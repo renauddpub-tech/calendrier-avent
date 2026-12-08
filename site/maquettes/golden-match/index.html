@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6b6ad">
+  <meta name="description" content="Le goût du match : une expérience interactive inspirée de La Distinction de Pierre Bourdieu. Une application de rencontres entre golden retrievers masculins, une enquête sociologique sur les goûts.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Le goût du match — GOLDEN · Laboratoire Wassmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#jeu">Aller au mini-jeu</a>
+  <header class="masthead">
+    <a class="mast-brand" href="../" aria-label="Retour au laboratoire"><span>w.</span><small>WASSMAS<br>GAME LAB</small></a>
+    <div class="mast-right"><span class="prototype-tag">MAQUETTE · HORS CALENDRIER</span><a href="../" class="back-link">← Le laboratoire</a></div>
+  </header>
+  <main>
+    <section class="intro" id="intro">
+      <div class="intro-decor" aria-hidden="true"><span class="iheart h1">♥</span><span class="iheart h2">♥</span><span class="iheart h3">✦</span><span class="iheart h4">✳</span></div>
+      <div class="intro-content">
+        <p class="eyebrow">UNE RENCONTRE AVEC LA SOCIOLOGIE</p>
+        <div class="brand-big"><span class="brand-mark">♥</span> GOLDEN<span class="brand-dot">.</span></div>
+        <h1>Le goût<br>du <em>match.</em></h1>
+        <p class="lead">Tu crois choisir selon tes goûts.<br>Et si tes goûts te choisissaient aussi ?</p>
+        <p class="sublead">Huit golden retrievers. Huit hommes. Des bios, des loisirs, des attirances… et quelques petits jugements sociaux.</p>
+        <div class="intro-tags"><span>♥ RENCONTRES ENTRE HOMMES</span><span>✦ SOCIOLOGIE</span><span>↻ 6–8 MINUTES</span></div>
+        <button type="button" class="button button-dark" id="introStart">COMMENCER À SWIPER <span aria-hidden="true">→</span></button>
+        <p class="intro-note">Une fiction interactive inspirée des travaux de Pierre Bourdieu. Les personnages, leurs affinités et les résultats sont inventés à des fins pédagogiques.</p>
+      </div>
+      <div class="intro-portraits" aria-label="Portraits illustrés de quatre profils masculins de golden retrievers">
+        <img src="assets/hector.svg" alt="Hector, golden retriever masculin en col roulé dans une galerie" width="520" height="660">
+        <img src="assets/rox.svg" alt="Rox, golden retriever masculin dans un club de karaoké" width="520" height="660">
+        <img src="assets/nino.svg" alt="Nino, golden retriever masculin dans un salon" width="520" height="660">
+        <img src="assets/gaspard.svg" alt="Gaspard, golden retriever masculin dans un décor chic" width="520" height="660">
+        <div class="intro-bubble">« Ce n’est pas toi.<br>C’est peut-être mon habitus. »</div>
+      </div>
+    </section>
+
+    <section class="game-section" id="jeu" aria-label="Application fictive GOLDEN">
+      <div class="game-layout">
+        <aside class="editorial-side">
+          <div class="side-sticky">
+            <p class="side-eyebrow">GOLDEN · L'EXPÉRIENCE</p>
+            <h2>Qui choisit<br><em>qui ?</em></h2>
+            <p>Une application apparemment légère, puis un regard sociologique sur ce qui paraît le plus intime : nos préférences.</p>
+            <div class="side-milestones" aria-label="Progression">
+              <span data-milestone="0" aria-current="step">01 <b>Bienvenue</b></span>
+              <span data-milestone="1">02 <b>Ton profil</b></span>
+              <span data-milestone="2">03 <b>Les swipes</b></span>
+              <span data-milestone="3">04 <b>Les matchs</b></span>
+              <span data-milestone="4">05 <b>Les coulisses</b></span>
+              <span data-milestone="5">06 <b>Le bon goût</b></span>
+              <span data-milestone="6">07 <b>La révélation</b></span>
+            </div>
+            <div class="side-note"><strong>Une nuance importante :</strong> le jeu ne prétend pas identifier ta classe sociale. Il illustre des mécanismes, pas un diagnostic personnel.</div>
+          </div>
+        </aside>
+
+        <div class="phone-outer">
+          <div class="app-phone">
+            <div class="phone-top"><span class="phone-camera" aria-hidden="true"></span><span>GOLDEN <span class="app-heart">♥</span></span><button type="button" id="homeButton" class="phone-home" aria-label="Revenir à l'accueil du jeu" title="Revenir au début">⌂</button></div>
+            <div class="phone-progress"><div id="progressBar"></div></div>
+            <div class="phone-inner">
+              <section class="screen" data-screen="0" id="screen-0">
+                <div class="welcome-image">
+                  <img src="assets/sandy.svg" alt="Sandy, golden retriever masculin souriant au café" width="520" height="660">
+                  <div class="floating-notification">♥ 8 HOMMES AUTOUR DE TOI</div>
+                </div>
+                <div class="screen-copy">
+                  <span class="tag">BIENVENUE SUR GOLDEN</span>
+                  <h3>L'amour n'a pas de classe.</h3>
+                  <p>Enfin… c'est ce que dit notre service marketing.</p>
+                  <p>Crée ton profil, rencontre huit hommes et découvre ce qui se joue derrière le « feeling ».</p>
+                  <button type="button" class="button button-pink" id="welcomeNext">CRÉER MON PROFIL →</button>
+                </div>
+              </section>
+
+              <section class="screen" data-screen="1" id="screen-1" hidden>
+                <div class="screen-copy profile-screen">
+                  <span class="tag">01 · TON PROFIL</span>
+                  <h3>Alors, tu es<br><em>quel genre ?</em></h3>
+                  <p>Choisis ce qui te fait vraiment plaisir. Aucun goût n'est « bon » ou « mauvais » ici.</p>
+                  <div id="choiceQuestions" class="choice-questions" aria-label="Choisir trois préférences"></div>
+                  <div class="profile-progress"><span id="profileCount">0 / 3 choix</span><span id="profilePreview">L'algorithme ne sait encore presque rien.</span></div>
+                  <button type="button" class="button button-pink" id="createProfile" disabled>FAIRE DÉFILER LES PROFILS →</button>
+                  <p class="tiny-note">Ces choix servent à personnaliser les rencontres fictives, pas à estimer tes ressources ni ton origine sociale.</p>
+                </div>
+              </section>
+
+              <section class="screen screen-swipe" data-screen="2" id="screen-2" hidden>
+                <div class="swipe-header"><span class="tag">02 · LA DÉCOUVERTE</span><span id="swipeCount">1 / 8</span></div>
+                <p class="swipe-instruction">Le fameux feeling. Que va-t-il se passer ?</p>
+                <div class="swipe-card-wrap">
+                  <article class="swipe-card" id="swipeCard" aria-live="polite">
+                    <div class="swipe-photo"><img id="swipeImage" alt="" src="assets/hector.svg" width="520" height="660"><span class="photo-corner">GOLDEN MEMBER</span></div>
+                    <div class="swipe-overlay stamp-no" aria-hidden="true">PASSÉ !</div>
+                    <div class="swipe-overlay stamp-yes" aria-hidden="true">LIKE !</div>
+                    <div class="swipe-description">
+                      <h3><span id="swipeName">Hector</span><small id="swipeAge">32</small></h3>
+                      <p id="swipeBio"></p>
+                      <div id="swipeTags" class="profile-tags"></div>
+                      <p class="swipe-prompt">Tu as envie de le connaître ?</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="swipe-actions" role="group" aria-label="Choisir pour ce profil">
+                  <button type="button" class="swipe-button reject" id="reject" aria-label="Passer ce profil" title="Passer">✕<small>PASSER</small></button>
+                  <button type="button" class="swipe-button accept" id="like" aria-label="Aimer ce profil" title="Liker">♥<small>LIKER</small></button>
+                </div>
+                <p class="gesture-hint">Glisse la carte ou utilise les deux boutons.</p>
+              </section>
+
+              <section class="screen" data-screen="3" id="screen-3" hidden>
+                <div class="screen-copy results-screen">
+                  <span class="tag">03 · LES AFFINITÉS</span>
+                  <h3>It's a <em>match ?</em></h3>
+                  <p id="matchesIntro">Voyons qui a également envie de faire ta connaissance.</p>
+                  <div id="matchesList" class="matches-list"></div>
+                  <div class="matches-note" id="matchExplanation"></div>
+                  <div class="chat-scene" id="chatScene" hidden>
+                    <span class="chat-heading">UN PREMIER MESSAGE</span>
+                    <div id="chatMessage" class="chat-bubble"></div>
+                    <p class="chat-question">Comment tu lui réponds ?</p>
+                    <div class="chat-choices" id="chatChoices">
+                      <button type="button" data-reply="curious">« Pourquoi préciser ça ? »</button>
+                      <button type="button" data-reply="agree">« Je vois très bien ce que tu veux dire. »</button>
+                    </div>
+                    <div class="chat-answer" id="chatAnswer" hidden></div>
+                  </div>
+                  <button type="button" class="button button-dark" id="toReveal">DÉCOUVRIR LES COULISSES →</button>
+                </div>
+              </section>
+
+              <section class="screen" data-screen="4" id="screen-4" hidden>
+                <div class="screen-copy reveal-screen">
+                  <span class="tag">04 · LE BACK OFFICE</span>
+                  <h3>Ce que tu<br><em>ne voyais pas.</em></h3>
+                  <p>Les profils racontaient des préférences. Mais pas toute l'histoire sociale de ceux qui les ont acquises.</p>
+                  <div class="hack-alert">GOLDEN INSIGHTS <span>● DOSSIERS OUVERTS</span></div>
+                  <div id="revealProfiles" class="reveal-profiles"></div>
+                  <div class="concepts">
+                    <details open><summary>Capital culturel</summary><p>Diplômes, familiarité avec les œuvres et les codes, biens culturels : des ressources acquises et reconnues socialement.</p></details>
+                    <details><summary>Habitus</summary><p>Des dispositions forgées par nos expériences et notre socialisation, qui orientent ce qui nous paraît attirant, évident ou déplacé.</p></details>
+                    <details><summary>Distinction</summary><p>Certains goûts et manières d'en parler peuvent servir à établir des distances ou des proximités entre groupes.</p></details>
+                  </div>
+                  <button type="button" class="button button-pink" id="toTaste">UN DERNIER PETIT TEST →</button>
+                </div>
+              </section>
+
+              <section class="screen" data-screen="5" id="screen-5" hidden>
+                <div class="screen-copy taste-screen">
+                  <span class="tag">05 · L'ÉPREUVE DU GOÛT</span>
+                  <h3>Le grand test<br>du <em>bon goût.</em></h3>
+                  <p>Deux propositions de sortie. L'une t'attire plus que l'autre ?</p>
+                  <div class="taste-options" role="group" aria-label="Choisir une sortie">
+                    <button type="button" data-taste="a"><span>🎤</span><strong>Un karaoké entre amis</strong><small>Des tubes connus, des paroles approximatives et beaucoup de rires.</small></button>
+                    <button type="button" data-taste="b"><span>🎭</span><strong>Une performance vocale participative</strong><small>Une réappropriation collective du patrimoine musical populaire.</small></button>
+                  </div>
+                  <div id="tasteTwist" class="taste-twist" hidden><span>✳ PLOT TWIST</span><h4>… c'est le même karaoké.</h4><p>La pratique n'a pas changé : seulement les mots utilisés pour la présenter. Certaines formulations peuvent lui conférer davantage de prestige.</p><p><strong>Le jeu illustre un mécanisme de légitimation</strong>, pas une mesure scientifique de ton goût.</p></div>
+                  <button type="button" class="button button-dark" id="toFinal" hidden>VOIR LA CONCLUSION →</button>
+                </div>
+              </section>
+
+              <section class="screen" data-screen="6" id="screen-6" hidden>
+                <div class="screen-copy final-screen">
+                  <span class="tag">06 · LA DISTINCTION</span>
+                  <div class="final-mark">♥</div>
+                  <h3>Tu es plus compliqué que <em>ton profil.</em></h3>
+                  <p id="finalPersonal"></p>
+                  <div class="final-quote">« Tu pensais swiper au feeling. Le feeling a aussi une histoire sociale. »</div>
+                  <p>Avec <strong>Pierre Bourdieu</strong>, on observe comment les préférences sont liées à la socialisation et aux rapports sociaux. Avec <strong>Richard Peterson et Roger Kern</strong>, on comprend que l'éclectisme peut lui aussi distinguer. Avec <strong>Bernard Lahire</strong>, on rappelle qu'un même individu peut cultiver des goûts contradictoires.</p>
+                  <p class="final-caveat">Ce jeu n'a pas identifié ton habitus ni ta classe sociale. Ses personnages et ses matchs sont fictifs : il propose des questions sociologiques, pas un classement des personnes.</p>
+                  <div class="final-actions"><button type="button" class="button button-pink" id="restart">↻ REJOUER AUTREMENT</button><button type="button" class="button button-outline" id="seeAll">VOIR LES HUIT HOMMES</button></div>
+                  <div id="allProfiles" class="cast-grid" hidden></div>
+                </div>
+              </section>
+            </div>
+            <footer class="phone-footer"><span id="phoneStatus">BIENVENUE · 1/7</span><span>GOLDEN. POUR L'HISTOIRE SOCIALE DU MATCH</span></footer>
+          </div>
+          <div class="below-phone"><button type="button" id="backStep" class="ghost-link" hidden>← Étape précédente</button><span>Une fiction jouable · 7 séquences</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sources"><div class="about-inner">
+      <p class="eyebrow">LA SCIENCE DERRIÈRE LE SWIPE</p>
+      <h2>Le goût est personnel.<br><em>Il a aussi une histoire sociale.</em></h2>
+      <p>Cette expérience mobilise des concepts issus de <cite>La Distinction</cite> (1979) de Pierre Bourdieu. Elle les confronte à des prolongements de la sociologie culturelle : l'éclectisme des goûts et la pluralité des socialisations.</p>
+      <div class="source-grid">
+        <article><span>01 · LA THÈSE</span><h3>Pierre Bourdieu</h3><p><cite>La Distinction. Critique sociale du jugement</cite> (1979). Les préférences culturelles entretiennent des relations avec les positions sociales et avec des façons de se distinguer.</p></article>
+        <article><span>02 · L'ÉCLECTISME</span><h3>Peterson &amp; Kern</h3><p>« Changing Highbrow Taste: From Snob to Omnivore » (1996). La diversité des pratiques peut elle-même constituer une ressource symbolique.</p></article>
+        <article><span>03 · LES DISSONANCES</span><h3>Bernard Lahire</h3><p><cite>La Culture des individus</cite> (2004). Les trajectoires peuvent produire des combinaisons de goûts difficiles à réduire à un profil homogène.</p></article>
+      </div>
+      <p class="about-credit">Tous les personnages sont des golden retrievers masculins fictifs, intéressés par des rencontres avec des hommes. Les huit illustrations et les dialogues de GOLDEN sont originaux ; aucun personnage ou extrait d'une série télévisée n'est reproduit. Les décisions restent dans ton navigateur pendant la partie, sans compte utilisateur ni sauvegarde.</p>
+    </div></section>
+  </main>
+  <footer class="site-footer"><span>WASSMAS · GOLDEN · LE GOÛT DU MATCH</span><a href="../">Les maquettes</a><a href="../../">Le calendrier</a><a href="#sources">Sources</a></footer>
+  <noscript>Ce mini-jeu nécessite JavaScript pour faire défiler les profils. Le contenu pédagogique reste visible dans la section « La science derrière le swipe ».</noscript>
+</body>
+</html>

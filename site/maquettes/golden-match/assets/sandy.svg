@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="660" viewBox="0 0 520 660" role="img" aria-labelledby="tit desc">
+<title id="tit">Sandy, golden retriever masculin</title><desc id="desc">Portrait original d'un chien anthropomorphe masculin de 28 ans, dans un décor de cafe, en dessin animé satirique aux couleurs en aplats.</desc>
+<defs><linearGradient id="back" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#dbacbd"/><stop offset="1" stop-color="#f4cfc5"/></linearGradient><pattern id="texture" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#fff" opacity=".18"/></pattern></defs>
+<rect width="520" height="660" fill="url(#back)"/><rect width="520" height="660" fill="url(#texture)"/><rect x="27" y="47" width="160" height="160" fill="#F3D0C2" stroke="#AA788C" stroke-width="11"/><circle cx="105" cy="120" r="45" fill="#e8b67e"/><path d="M85 74q35 59 59 15" stroke="#9d7386" stroke-width="16" fill="none"/><circle cx="443" cy="89" r="34" fill="#f9ecdc"/><path d="M0 276q110-38 225 0t295-7" fill="none" stroke="#eac7c7" stroke-width="26"/>
+<path d="M0 570Q247 510 520 570V660H0Z" fill="#f4cfc5" opacity=".67"/>
+<ellipse cx="262" cy="657" rx="185" ry="23" fill="#523945" opacity=".22"/>
+<path d="M65 660Q64 456 256 430Q438 456 462 660Z" fill="#b48fb5" stroke="#4b3745" stroke-width="10"/>
+<path d="M166 457q47 66 91 79t100-77" fill="#f9e3cb" stroke="#f9e3cb" stroke-width="19"/>
+<path d="M202 417q4 70 53 73t56-66" fill="#f6c27a" stroke="#b4824c" stroke-width="7"/>
+<path d="M151 245q-63-101-58 34t76 123L211 321Z" fill="#d39253" stroke="#916039" stroke-width="9"/>
+<path d="M365 245q67-99 66 35t-73 122l-44-82Z" fill="#c78347" stroke="#916039" stroke-width="9"/>
+<path d="M164 151q74-65 157-14 56 34 56 130l-4 94q-21 72-117 86-96-11-117-88l-5-111Z" fill="#efb766" stroke="#a7733e" stroke-width="9"/>
+<path d="M152 223q18-91 95-104t124 75q-38-37-67-35-32 19-64 4t-88 60" fill="#f6c776" stroke="#ad733f" stroke-width="7"/>
+<ellipse cx="254" cy="354" rx="97" ry="69" fill="#ffe0a6" stroke="#c28e55" stroke-width="7"/>
+<ellipse cx="252" cy="318" rx="41" ry="31" fill="#443340"/>
+<ellipse cx="204" cy="283" rx="28" ry="35" fill="#ffe9bf"/><ellipse cx="308" cy="283" rx="28" ry="35" fill="#ffe9bf"/>
+<path d="M186 285q18-18 37 0M291 285q18-18 36 0" fill="none" stroke="#4c3942" stroke-width="6"/>
+<path d="M185 238q17-13 40-4M286 234q25-10 45 4" fill="none" stroke="#95643d" stroke-width="7" stroke-linecap="round"/>
+<path d="M254 348q0 26-21 31M254 347q14 31 37 27" fill="none" stroke="#926b54" stroke-width="5"/>
+<path d="M206 376q49 59 95-1q-3 43-47 46t-48-45" fill="#733d45" stroke="#6c4447" stroke-width="6"/><path d="M214 378q42 17 78-2" stroke="#f9e4c9" stroke-width="12"/>
+<path d="M130 587q45-30 70 14M329 600q42-42 68-15" fill="none" stroke="#efbb77" stroke-width="34" stroke-linecap="round"/>
+<path d="M176 233q-7-80 80-80t87 80" fill="none" stroke="#6b5b79" stroke-width="15"/><rect x="150" y="216" width="33" height="74" rx="12" fill="#4b496a"/><rect x="328" y="216" width="33" height="74" rx="12" fill="#4b496a"/><path d="M92 537h125l-22 98h-87Z" fill="#f6c6d1" stroke="#795973" stroke-width="7"/><path d="M100 544h109" stroke="#fff1d2" stroke-width="14"/><path d="M169 501l19 49" stroke="#463a56" stroke-width="8"/>
+</svg>

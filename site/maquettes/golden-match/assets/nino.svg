@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="660" viewBox="0 0 520 660" role="img" aria-labelledby="tit desc">
+<title id="tit">Nino, golden retriever masculin</title><desc id="desc">Portrait original d'un chien anthropomorphe masculin de 33 ans, dans un décor de living, en dessin animé satirique aux couleurs en aplats.</desc>
+<defs><linearGradient id="back" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#afbea8"/><stop offset="1" stop-color="#dcc6b4"/></linearGradient><pattern id="texture" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#fff" opacity=".18"/></pattern></defs>
+<rect width="520" height="660" fill="url(#back)"/><rect width="520" height="660" fill="url(#texture)"/><rect x="38" y="45" width="170" height="160" fill="#f2dec5" stroke="#9e8d81" stroke-width="12"/><path d="M60 187 115 79l64 108Z" fill="#91ab89"/><path d="M0 276q120-70 240 0t280 0" fill="none" stroke="#80a590" stroke-width="30"/><rect x="388" y="53" width="89" height="159" rx="8" fill="#d0be9b"/><path d="M400 76h62m-62 41h62m-62 41h62" stroke="#739483" stroke-width="13"/>
+<path d="M0 570Q247 510 520 570V660H0Z" fill="#dcc6b4" opacity=".67"/>
+<ellipse cx="262" cy="657" rx="185" ry="23" fill="#523945" opacity=".22"/>
+<path d="M65 660Q64 456 256 430Q438 456 462 660Z" fill="#467059" stroke="#4b3745" stroke-width="10"/>
+<path d="M166 457q47 66 91 79t100-77" fill="#f6e8cb" stroke="#f6e8cb" stroke-width="19"/>
+<path d="M202 417q4 70 53 73t56-66" fill="#f6c27a" stroke="#b4824c" stroke-width="7"/>
+<path d="M151 245q-63-101-58 34t76 123L211 321Z" fill="#d39253" stroke="#916039" stroke-width="9"/>
+<path d="M365 245q67-99 66 35t-73 122l-44-82Z" fill="#c78347" stroke="#916039" stroke-width="9"/>
+<path d="M164 151q74-65 157-14 56 34 56 130l-4 94q-21 72-117 86-96-11-117-88l-5-111Z" fill="#efb766" stroke="#a7733e" stroke-width="9"/>
+<path d="M152 223q18-91 95-104t124 75q-38-37-67-35-32 19-64 4t-88 60" fill="#f6c776" stroke="#ad733f" stroke-width="7"/>
+<ellipse cx="254" cy="354" rx="97" ry="69" fill="#ffe0a6" stroke="#c28e55" stroke-width="7"/>
+<ellipse cx="252" cy="318" rx="41" ry="31" fill="#443340"/>
+<ellipse cx="204" cy="283" rx="28" ry="35" fill="#ffe9bf"/><ellipse cx="308" cy="283" rx="28" ry="35" fill="#ffe9bf"/>
+<circle cx="210" cy="284" r="6" fill="#3c3540"/><circle cx="305" cy="284" r="6" fill="#3c3540"/>
+<path d="M185 238q17-13 40-4M286 234q25-10 45 4" fill="none" stroke="#95643d" stroke-width="7" stroke-linecap="round"/>
+<path d="M254 348q0 26-21 31M254 347q14 31 37 27" fill="none" stroke="#926b54" stroke-width="5"/>
+<path d="M214 383q41 14 82-6" fill="none" stroke="#795349" stroke-width="7" stroke-linecap="round"/>
+<path d="M130 587q45-30 70 14M329 600q42-42 68-15" fill="none" stroke="#efbb77" stroke-width="34" stroke-linecap="round"/>
+<path d="M186 459q71 37 133 0" fill="none" stroke="#ca8b83" stroke-width="35"/><path d="M312 477q22 58-4 115" stroke="#ca8b83" stroke-width="28"/><path d="M77 560q22-41 64-35h80q47-5 72 37l10 34q-3 31-31 19l-59-26h-56l-52 29q-31 9-30-23Z" fill="#455069" stroke="#efdec1" stroke-width="8"/><path d="M111 567v33m-16-16h32" stroke="#b8d5be" stroke-width="8"/><circle cx="250" cy="575" r="8" fill="#e49499"/><circle cx="268" cy="593" r="8" fill="#f2c56e"/>
+</svg>
