@@ -106,6 +106,13 @@ function decide(like){
 }
 $("reject").addEventListener("click",()=>decide(false));
 $("like").addEventListener("click",()=>decide(true));
+document.addEventListener("keydown",event=>{
+ if(state.step!==2||state.animating||event.altKey||event.ctrlKey||event.metaKey)return;
+ const target=event.target;
+ if(target&&["INPUT","TEXTAREA","SELECT"].includes(target.tagName))return;
+ if(event.key==="ArrowLeft"){event.preventDefault();decide(false);}
+ if(event.key==="ArrowRight"){event.preventDefault();decide(true);}
+});
 const card=$("swipeCard");
 card.addEventListener("pointerdown",e=>{
  if(state.animating||state.step!==2||e.button!==0)return;

@@ -51,6 +51,8 @@ class GoldenTests(unittest.TestCase):
         self.assertIn("noindex,nofollow",self.html)
         self.assertNotIn("<iframe",self.html.lower())
         self.assertIn("prefers-reduced-motion",self.css)
+        self.assertIn('event.key==="ArrowLeft"',self.js)
+        self.assertIn('event.key==="ArrowRight"',self.js)
         self.assertNotIn("localStorage",self.js)
         self.assertNotIn("fetch(",self.js)
 
