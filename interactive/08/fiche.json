@@ -1,0 +1,20 @@
+{
+  "num": 8,
+  "title": "Et si c'était Wass qui faisait éternuer Toma ?",
+  "discipline": "Sciences · allergologie vétérinaire",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.svg",
+      "w": 1200,
+      "h": 900,
+      "alt": "Affiche arc-en-ciel pixel-pop avec un chien détective, un chat et un tampon SUSPECT : WASS",
+      "caption": "Illustration originale Wassmas — enquête vétérinaire pop, clins d'œil à la culture des mèmes Internet"
+    },
+    {
+      "t": "p",
+      "text": "Une enquête interactive au salon : cinq suspects, un microscope, deux études scientifiques et le piège du test positif. Un résultat n'est pas un verdict."
+    }
+  ]
+}

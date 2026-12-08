@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#35156f">
+  <meta name="description" content="Et si c’était Wass qui faisait éternuer Toma ? Une enquête interactive sur les allergies des animaux aux humains.">
+  <title>Jour 8 · Et si c'était Wass qui faisait éternuer Toma ? — Wassmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#jeu">Passer à l'enquête</a>
+  <div class="star-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <a class="back" href="../../#case-8" aria-label="Retour à la case du 8 décembre"><span aria-hidden="true">←</span> WASSMAS.EXE</a>
+    <div class="topstatus"><span class="live-dot"></span> CASE 08 / 24 <span class="top-divider">✦</span> PET DETECTIVE CLUB</div>
+    <button id="motionToggle" class="mini-button" type="button" aria-pressed="false" title="Réduire les animations">EFFETS : ON</button>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="rainbow-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="sticker yellow">✳ 08 DÉCEMBRE 2026 ✳</div>
+          <p class="pixel-kicker">LE MYSTÈRE DU CANAPÉ · ÉDITION SPÉCIALE</p>
+          <h1>Et si c'était <span class="name">Wass</span> qui faisait éternuer <span class="name-alt">Toma&nbsp;?</span></h1>
+          <p class="lead">Un éternuement. Cinq suspects. Un humain beaucoup trop confiant. Et une enquête zoologiquement <em>suspecte</em>.</p>
+          <div class="hero-actions"><button class="big-button" id="start" type="button">LANCER L'ENQUÊTE <span aria-hidden="true">↗</span></button><span class="meta">6 ÉTAPES · 5–7 MIN · 100 % CHAOS</span></div>
+          <p class="caution"><strong>ATTENTION :</strong> le jeu est une fiction. Les informations scientifiques sont sourcées à la fin ; personne ne diagnostique Toma par Internet.</p>
+        </div>
+        <div class="hero-art" aria-label="Illustration originale d'un animal détective et d'un chat sur fond arc-en-ciel">
+          <div class="hero-caption">MISSING: THE TRUTH 👀</div>
+          <div class="meme-punch"><span>VERY SUSPICIOUS</span><strong>WOW.</strong></div>
+          <div class="rainbow-halo"></div>
+          <svg class="pet-illustration" viewBox="0 0 450 370" role="img" aria-labelledby="illustration-title" xmlns="http://www.w3.org/2000/svg">
+            <title id="illustration-title">Deux animaux détectives cartoon dans une ambiance colorée</title>
+            <g stroke="#28134c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M92 235Q55 192 75 119Q108 61 167 105Q214 73 264 114Q299 155 258 238L238 291H112z" fill="#F3AF69"/>
+              <path d="M121 126Q82 68 62 119Q49 189 112 202Z" fill="#B56B50"/>
+              <path d="M237 129Q274 71 302 123Q319 185 265 204Z" fill="#B56B50"/>
+              <ellipse cx="176" cy="197" rx="90" ry="76" fill="#FFD4A0"/>
+              <circle cx="142" cy="167" r="8" fill="#28134c"/><circle cx="217" cy="167" r="8" fill="#28134c"/>
+              <path d="M164 184Q174 176 188 184L179 199z" fill="#28134c"/><path d="M180 199Q162 219 141 205M180 199Q197 221 218 206" fill="none"/>
+              <path d="M134 286L119 314M220 288L238 315" fill="none" stroke="#F3AF69" stroke-width="24"/>
+              <path d="M112 105Q177 68 257 104" fill="none" stroke="#28134c" stroke-width="11"/>
+              <path d="M109 106L255 106" stroke="#FDE65F" stroke-width="16"/>
+              <path d="M141 88L151 48L180 83L217 43L218 91" fill="#D763EE"/>
+            </g>
+            <g stroke="#28134c" stroke-width="6" stroke-linecap="round">
+              <circle cx="282" cy="229" r="51" fill="#89EBD2" fill-opacity=".72"/>
+              <path d="M314 266l48 48" stroke-width="19"/><path d="M320 274l41 40" stroke="#FDF2CD" stroke-width="7"/>
+            </g>
+            <g transform="translate(295 110)" stroke="#28134c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M12 59L20 8L52 39L86 8L94 56Q105 122 59 133Q6 123 12 59Z" fill="#C7B7F9"/>
+              <path d="M32 63l12 1M71 63l11 1" stroke-width="11"/>
+              <path d="M55 84l-8 7h16z" fill="#28134c"/><path d="M55 91q-7 12-16 5M55 91q8 11 17 4" fill="none"/>
+              <path d="M16 91L0 83M95 91l15-8" fill="none"/>
+            </g>
+            <g fill="#FFF6A7" stroke="#28134c" stroke-width="4"><path d="M37 50l10 19 19 10-19 10-10 18-10-18L8 79l19-10z"/><path d="M367 43l9 15 14 8-14 8-9 16-9-16-16-8 16-8z"/></g>
+          </svg>
+          <div class="hero-emoji left">much itch ✳</div><div class="hero-emoji right">very mystery ☆</div>
+          <div class="hero-footnote">Personnages originaux · clin d'œil aux codes de Nyan Cat, Doge et des mèmes animaux</div>
+        </div>
+      </div>
+      <div class="meme-ticker" aria-hidden="true"><span>✦ SUCH SNEEZE ✦ MUCH ALLERGY ✦ VERY SUS ✦ WOW ✦ SCIENCE SAYS: NOT SO FAST ✦</span><span>✦ SUCH SNEEZE ✦ MUCH ALLERGY ✦ VERY SUS ✦ WOW ✦ SCIENCE SAYS: NOT SO FAST ✦</span></div>
+    </section>
+
+    <div id="jeu" class="game-layout">
+      <aside class="game-hud" aria-label="Tableau d'enquête">
+        <div class="hud-top"><span class="tiny-label">WASS INVESTIGATION BUREAU</span><strong id="hudStep">01 / 06</strong></div>
+        <div class="hud-rainbow" aria-hidden="true"></div>
+        <p class="hud-label">INDICES RÉCUPÉRÉS</p><p class="hud-value" id="hudClues">0 <span>/ 5</span></p>
+        <div class="hud-meter"><span id="hudBar"></span></div>
+        <div class="mugshot">
+          <div class="mugshot-icon" aria-hidden="true">🧍</div><div><span class="tiny-label">SUSPECT PRINCIPAL</span><strong>WASS</strong></div>
+          <span class="sus-stamp">SUS ?</span>
+        </div>
+        <p class="hud-note">« Un indice n'est pas une condamnation. » — Le chat du labo, probablement.</p>
+        <nav class="step-nav" aria-label="Séquences de l'enquête">
+          <button type="button" data-jump="0" aria-current="step"><b>01</b> Incident</button>
+          <button type="button" data-jump="1" disabled><b>02</b> Suspects</button>
+          <button type="button" data-jump="2" disabled><b>03</b> Micro-zoom</button>
+          <button type="button" data-jump="3" disabled><b>04</b> Labo</button>
+          <button type="button" data-jump="4" disabled><b>05</b> Plot twist</button>
+          <button type="button" data-jump="5" disabled><b>06</b> Verdict</button>
+        </nav>
+      </aside>
+
+      <div class="game-content">
+        <section class="scene" id="stage-1" data-stage="0" aria-labelledby="h-1">
+          <div class="scene-head"><span class="chapter-tag">01 / UNE JOURNÉE PRESQUE NORMALE</span><span class="reaction-sticker">HELLO ???</span></div>
+          <h2 id="h-1" tabindex="-1">Breaking news : <em>Toma éternue.</em></h2>
+          <p class="scene-lede">La paix règne dans le salon. Jusqu'à ce que Wass entre. Toma devient instantanément l'objet d'un drame en trois actes.</p>
+          <div class="animal-picker" role="group" aria-label="Choisir la représentation de Toma">
+            <span>Dans cette fiction, Toma apparaît comme…</span>
+            <button type="button" data-pet="dog" aria-pressed="true">🐶 UN CHIEN</button>
+            <button type="button" data-pet="cat" aria-pressed="false">🐱 UN CHAT</button>
+          </div>
+          <div class="sneeze-box">
+            <div class="sneeze-bg"><span class="float-sticker a">✦</span><span class="float-sticker b">✳</span><span class="float-sticker c">❤</span></div>
+            <div id="animalFace" class="animal-face" role="img" aria-label="Toma, animal cartoon">🐶</div>
+            <div class="speech" id="sneezeSpeech">« Rien à signaler. »</div>
+            <div class="wass-entrance">WASS ENTRE <span aria-hidden="true">🧍</span></div>
+          </div>
+          <div class="scene-action"><button type="button" id="sneeze" class="big-button secondary">FAIRE ÉTERNUER TOMA <span aria-hidden="true">💥</span></button></div>
+          <p id="sneezeResult" class="inline-feedback" role="status" aria-live="polite">Appuie sur le bouton : cet éternuement fictif déclenche l'enquête. Il ne prouve aucune allergie.</p>
+        </section>
+
+        <section class="scene" id="stage-2" data-stage="1" aria-labelledby="h-2">
+          <div class="scene-head"><span class="chapter-tag">02 / EXPLORE LE SALON</span><span class="reaction-sticker purple">CLUE HUNT!</span></div>
+          <h2 id="h-2" tabindex="-1">Qui est le <em>vrai suspect ?</em></h2>
+          <p class="scene-lede">Clique sur les objets pour récolter <strong>5 indices</strong>. Attention : chaque suspect est une piste à examiner, pas une cause déjà démontrée.</p>
+          <div class="investigation-map" aria-label="Plan interactif du salon">
+            <div class="scene-window" aria-hidden="true"><span>☁</span><span>☼</span></div>
+            <div class="pixel-couch" aria-hidden="true"></div>
+            <div class="carpet" aria-hidden="true"></div>
+            <button class="suspect suspect-wass" data-clue="wass" type="button"><span class="suspect-icon" aria-hidden="true">🧍</span><strong>WASS</strong><small>très sus</small></button>
+            <button class="suspect suspect-carpet" data-clue="carpet" type="button"><span class="suspect-icon" aria-hidden="true">🛋️</span><strong>TAPIS</strong><small>dustcore</small></button>
+            <button class="suspect suspect-bowl" data-clue="bowl" type="button"><span class="suspect-icon" aria-hidden="true">🥣</span><strong>GAMELLE</strong><small>mmm food</small></button>
+            <button class="suspect suspect-petbed" data-clue="petbed" type="button"><span class="suspect-icon" aria-hidden="true">🪳</span><strong>PUCES</strong><small>no thanks</small></button>
+            <button class="suspect suspect-plant" data-clue="plant" type="button"><span class="suspect-icon" aria-hidden="true">🪴</span><strong>POLLENS</strong><small>flower power</small></button>
+          </div>
+          <div class="clue-output" id="clueOutput" role="status" aria-live="polite">
+            <span class="sticker lemon">NO CLUES YET</span><h3>Inspecte les cinq suspects.</h3><p>Chaque découverte complétera ton dossier.</p>
+          </div>
+          <p class="data-reminder">Dans la vraie vie, une consultation vétérinaire commencerait par l'histoire des symptômes, l'examen de l'animal et la recherche d'autres causes possibles.</p>
+        </section>
+
+        <section class="scene" id="stage-3" data-stage="2" aria-labelledby="h-3">
+          <div class="scene-head"><span class="chapter-tag">03 / MICROSCOPIE INTERNET-CORE</span><span class="reaction-sticker cyan">ENHANCE!!!</span></div>
+          <h2 id="h-3" tabindex="-1">Wass perd sa peau. <em>OMG.</em></h2>
+          <p class="scene-lede">Les êtres humains perdent continuellement de minuscules fragments de peau : les <strong>squames</strong>. Elles font partie des éléments qu'on peut retrouver dans la poussière de la maison.</p>
+          <div class="microscope">
+            <div class="micro-toolbar"><span>MICROSCOPE.EXE</span><span>RÉSOLUTION : TRÈS INTERNET</span></div>
+            <div class="micro-field" id="microField">
+              <span class="particle p1" aria-hidden="true">✹</span><span class="particle p2" aria-hidden="true">✹</span><span class="particle p3" aria-hidden="true">✦</span><span class="particle p4" aria-hidden="true">✺</span>
+              <span class="micro-label">SQUAME ? ACARIEN ? POLLEN ?</span>
+            </div>
+            <label class="zoom-label" for="zoom">ZOOM <strong id="zoomValue">×2</strong></label>
+            <input id="zoom" type="range" min="1" max="4" value="2" step="1">
+          </div>
+          <fieldset class="micro-question"><legend>Quel élément provient directement de la peau de Wass ?</legend>
+            <button type="button" data-particle="mite" aria-pressed="false">🕷️ Acarien</button>
+            <button type="button" data-particle="dander" aria-pressed="false">✳ Squame humaine</button>
+            <button type="button" data-particle="pollen" aria-pressed="false">🌼 Pollen</button>
+          </fieldset>
+          <div class="inline-feedback fact-box" id="microFeedback" role="status" aria-live="polite">Choisis le bon élément pour ajouter l'indice scientifique.</div>
+        </section>
+
+        <section class="scene" id="stage-4" data-stage="3" aria-labelledby="h-4">
+          <div class="scene-head"><span class="chapter-tag">04 / LE DR MEOW SORT LES ARCHIVES</span><span class="reaction-sticker">VERY SCIENCE</span></div>
+          <h2 id="h-4" tabindex="-1">Le labo du <em>chaos.</em></h2>
+          <p class="scene-lede">Le vétérinaire-chat consulte des publications. Attention : <strong>ce sont des données de recherche chez des chiens, pas des résultats de test réalisés sur Toma.</strong></p>
+          <div class="lab-window">
+            <div class="window-head"><span>🐱 DR.MEOW / VETERINARY RESEARCH DATABASE</span><span>● ● ●</span></div>
+            <div class="lab-main"><div class="doctor">👨‍⚕️🐈</div><div class="lab-monitor"><span>SCANNER LES ARCHIVES</span><strong id="labStatus">EN ATTENTE…</strong><small>Ne jamais confondre une archive et un diagnostic individuel.</small></div></div>
+            <button type="button" id="scan" class="big-button dark">LANCER LE SCANNER <span aria-hidden="true">⚡</span></button>
+          </div>
+          <div class="archive-panel" id="archive" hidden>
+            <div class="sticker yellow">ARCHIVES UNLOCKED</div>
+            <h3>Une réaction aux squames humaines ? C'est documenté.</h3>
+            <div class="archive-cards">
+              <article><span>1985 · NORVÈGE</span><strong>122 chiens</strong><p>Dans cette étude, 65,6 % ont réagi à au moins un extrait testé. Les squames humaines figuraient parmi les extraits provoquant fréquemment des réactions. <strong>65,6 % ne désigne pas le taux de réaction aux seuls humains.</strong></p><a href="https://pubmed.ncbi.nlm.nih.gov/4000919/" target="_blank" rel="noopener noreferrer">Source : Vollset (1985) ↗</a></article>
+              <article><span>2015 · RECOMMANDATIONS</span><strong>Les tests ne suffisent pas</strong><p>Pour diagnostiquer une dermatite atopique canine, il faut rechercher d’autres causes. Les tests allergologiques interviennent après l’évaluation clinique, notamment pour préparer une immunothérapie.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4531508/" target="_blank" rel="noopener noreferrer">Source : Hensel et al. (2015) ↗</a></article>
+            </div>
+            <p class="species-note" id="speciesNote">Ces observations ne permettent toujours pas d'accuser Wass.</p>
+          </div>
+        </section>
+
+        <section class="scene" id="stage-5" data-stage="4" aria-labelledby="h-5">
+          <div class="scene-head"><span class="chapter-tag">05 / PIÈGE À CONCLUSION HÂTIVE</span><span class="reaction-sticker purple">PLOT TWIST!</span></div>
+          <h2 id="h-5" tabindex="-1">TEST POSITIF <em>≠ COUPABLE.</em></h2>
+          <p class="scene-lede">Imagine maintenant qu'un chien atteint de problèmes de peau réagisse positivement à un extrait de squames humaines lors d'un test vétérinaire. Que démontre cette réaction ?</p>
+          <div class="test-report"><div class="report-header">RÉSULTAT FICTIF / LABORATOIRE</div><div class="report-row"><span>EXTRAIT</span><strong>SQUAMES HUMAINES</strong></div><div class="report-row"><span>RÉACTION CUTANÉE</span><strong class="positive">POSITIVE</strong></div><div class="report-row"><span>CAUSE DES SYMPTÔMES</span><strong>NON ÉTABLIE</strong></div></div>
+          <fieldset class="verdict-choices"><legend>Verdict scientifique ?</legend>
+            <button type="button" data-answer="guilty" aria-pressed="false"><span>🧍</span><strong>Wass est forcément responsable des symptômes.</strong></button>
+            <button type="button" data-answer="sensitized" aria-pressed="false"><span>🧪</span><strong>Une réactivité à l'extrait est constatée, sans preuve suffisante du rôle clinique.</strong></button>
+            <button type="button" data-answer="ban" aria-pressed="false"><span>🚫</span><strong>Il faut immédiatement bannir les humains du canapé.</strong></button>
+          </fieldset>
+          <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">Le chat du labo attend une conclusion prudente…</div>
+          <div class="twist-banner" aria-hidden="true">SCIENCE SAYS: NOT SO FAST!</div>
+        </section>
+
+        <section class="scene" id="stage-6" data-stage="5" aria-labelledby="h-6">
+          <div class="scene-head"><span class="chapter-tag">06 / LE TRIBUNAL DES POILS</span><span class="reaction-sticker cyan">CASE CLOSED?</span></div>
+          <h2 id="h-6" tabindex="-1">Le procès de <em>Wass.</em></h2>
+          <p class="scene-lede">Il te reste trois pièces à verser au dossier. Sélectionne-les pour rendre un verdict que la science peut défendre.</p>
+          <div class="courtroom">
+            <div class="judge" aria-hidden="true">⚖️ <span id="judgeAnimal">🐶</span></div>
+            <p class="court-text">Le tribunal scientifique demande des preuves, pas des vibes.</p>
+            <div class="evidence-tokens" role="group" aria-label="Pièces à verser au dossier">
+              <button type="button" data-token="dander" aria-pressed="false">✳ <span>Squames humaines : une piste possible</span></button>
+              <button type="button" data-token="testing" aria-pressed="false">🧪 <span>Réactivité documentée chez certains chiens</span></button>
+              <button type="button" data-token="clinical" aria-pressed="false">🔎 <span>Diagnostic clinique : à établir</span></button>
+            </div>
+            <div class="final-verdict" id="finalVerdict" role="status" aria-live="polite"><strong>VERDICT EN ATTENTE…</strong><p>Réunis les trois pièces.</p></div>
+          </div>
+          <div class="closing-note" id="closingNote" hidden>
+            <p class="end-kicker">LE VRAI COUPABLE ?</p>
+            <h3>La conclusion trop rapide.</h3>
+            <p>Certains chiens peuvent réagir à des extraits de squames humaines. Mais l'histoire des symptômes, l'examen vétérinaire, les puces, l'alimentation et l'environnement doivent aussi être explorés. Pour les chats, les syndromes allergiques cutanés existent, mais <strong>les études citées ici documentent surtout des chiens</strong>.</p>
+            <div class="end-buttons"><button id="restart" type="button" class="big-button">REJOUER ↻</button><a class="ghost-link" href="../../#case-8">RETOUR AU CALENDRIER ↗</a></div>
+          </div>
+        </section>
+        <nav class="scene-controls" aria-label="Navigation dans l'enquête">
+          <button id="previous" type="button" class="nav-previous">← PRÉCÉDENT</button>
+          <span id="stepCounter" aria-live="polite">01 / 06</span>
+          <button id="next" type="button" class="nav-next">SUIVANT →</button>
+        </nav>
+      </div>
+    </div>
+
+    <section class="references" id="sources"><div class="references-inner">
+      <p class="pixel-kicker">GAME OVER · SCIENCE UNLOCKED</p><h2>Et dans la vraie vie ?</h2>
+      <p>Cette fiction est construite pour expliquer ce que l'on peut — et ne peut pas — conclure à partir d'une réaction allergique. Un éternuement isolé n'établit aucune allergie ; les études historiques citées portent principalement sur la peau de chiens atteints de dermatite atopique.</p>
+      <div class="references-grid">
+        <article><span>01 / ÉTUDE HISTORIQUE</span><h3>Vollset (1985)</h3><p>122 chiens présentant une dermatite atopique ; réactions aux extraits environnementaux, dont les squames humaines.</p><a href="https://pubmed.ncbi.nlm.nih.gov/4000919/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></article>
+        <article><span>02 / TESTS CANINS</span><h3>Hensel et al. (2015)</h3><p>Recommandations sur le diagnostic de la dermatite atopique canine ; les tests allergologiques ne remplacent pas l’évaluation clinique et la recherche d’autres causes.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4531508/" target="_blank" rel="noopener noreferrer">BMC Veterinary Research ↗</a></article>
+        <article><span>03 / PRUDENCE CLINIQUE</span><h3>AAHA (2023)</h3><p>Les tests d'allergènes ne suffisent pas à diagnostiquer une dermatite atopique ; l'histoire clinique et l'élimination d'autres causes sont essentielles.</p><a href="https://www.aaha.org/resources/2023-aaha-management-of-allergic-skin-diseases-in-dogs-and-cats-guidelines/" target="_blank" rel="noopener noreferrer">Recommandations ↗</a></article>
+      </div>
+      <p class="rights">Illustrations et interfaces originales réalisées pour le calendrier. Les références à Nyan Cat, Doge, Pop Cat et aux anciens mèmes Internet sont des clins d'œil stylistiques ; aucune image ou musique de ces œuvres n'est copiée. Ce jeu ne fournit aucun diagnostic vétérinaire.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><span>ET SI C'ÉTAIT WASS…? · 08 DÉCEMBRE</span><a href="../../#case-8">↖ Calendrier</a><a href="#sources">Sources et crédits</a></footer>
+  <noscript><div class="nojs">JavaScript est désactivé : le texte et les sources sont visibles, mais les interactions nécessitent JavaScript.</div></noscript>
+</body>
+</html>

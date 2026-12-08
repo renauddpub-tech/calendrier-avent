@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titre descr">
+<title id="titre">Et si c'était Wass qui faisait éternuer Toma ?</title><desc id="descr">Affiche originale pixel-pop arc-en-ciel avec deux animaux détectives et une inscription au sujet de Wass.</desc>
+<defs><linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff9ed4"/><stop offset=".55" stop-color="#7dcafa"/><stop offset="1" stop-color="#bdfbd2"/></linearGradient><filter id="shadow"><feDropShadow dx="10" dy="13" stdDeviation="0" flood-color="#50217b"/></filter></defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<g opacity=".63" transform="rotate(-16 600 450)">
+<path d="M-200 250H1400" stroke="#ff686f" stroke-width="65"/><path d="M-200 316H1400" stroke="#ffaf51" stroke-width="65"/><path d="M-200 382H1400" stroke="#fff066" stroke-width="65"/><path d="M-200 448H1400" stroke="#8bef8f" stroke-width="65"/><path d="M-200 514H1400" stroke="#7abaf7" stroke-width="65"/><path d="M-200 580H1400" stroke="#b48bfa" stroke-width="65"/>
+</g>
+<rect x="35" y="35" width="1130" height="830" rx="26" fill="#ffffff38" stroke="#301452" stroke-width="10"/>
+<g font-family="Courier New,monospace" font-size="29" font-weight="900" letter-spacing="3"><rect x="79" y="74" width="444" height="64" fill="#fff078" stroke="#301452" stroke-width="7"/><text x="105" y="116" fill="#3c1469">WASSMAS • JOUR 08</text></g>
+<g fill="#fff79e" stroke="#4b1873" stroke-width="5">
+<path d="M1034 116l16 31 30 16-30 15-16 31-16-31-31-15 31-16z"/><path d="M121 320l12 23 24 13-24 13-12 25-13-25-23-13 23-13z"/><path d="M1039 565l15 30 29 15-29 15-15 30-16-30-30-15 30-15z"/></g>
+<g filter="url(#shadow)" stroke="#301452" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M322 430Q267 342 338 277Q403 245 460 289Q508 250 577 290Q645 370 579 463L537 557H367Z" fill="#f3a767"/>
+<path d="M346 297Q294 251 280 307Q267 402 346 416Z" fill="#a96c57"/>
+<path d="M543 305Q609 253 637 321Q660 386 580 420Z" fill="#a96c57"/>
+<ellipse cx="451" cy="428" rx="114" ry="94" fill="#ffdeb3"/>
+<circle cx="406" cy="394" r="13" fill="#301452" stroke="none"/><circle cx="507" cy="394" r="13" fill="#301452" stroke="none"/>
+<path d="M443 430q12-14 27 0l-14 18z" fill="#301452"/><path d="M455 447q-18 25-48 7m48-7q19 29 48 7" fill="none"/>
+<path d="M385 551v38M520 549v40" fill="none" stroke="#f3a767" stroke-width="37"/>
+<path d="M358 295L456 247L558 298" fill="none" stroke="#301452" stroke-width="15"/>
+<path d="M364 292l93-42 97 41" fill="none" stroke="#ffe879" stroke-width="12"/>
+</g>
+<g transform="translate(670 250)" stroke="#301452" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#shadow)">
+<path d="M28 115L35 13L116 78L199 13L207 119Q245 264 126 271Q-7 265 28 115Z" fill="#c6aafb"/>
+<path d="M73 135h26m55 0h26" fill="none" stroke-width="18"/>
+<path d="M126 174l-17 15h34z" fill="#301452"/><path d="M126 188q-14 19-33 10m33-10q14 19 33 10" fill="none"/>
+<path d="M36 193L1 181m36 29L2 218m211-25l33-12m-33 29l32 8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(596 453)" stroke="#301452" stroke-width="10" filter="url(#shadow)"><circle cx="41" cy="39" r="72" fill="#8cf6db" fill-opacity=".72"/><path d="M92 94l92 92" fill="none" stroke-width="26"/><path d="M99 100l78 78" stroke="#fff9df" fill="none" stroke-width="10"/></g>
+<g font-family="Trebuchet MS,Arial,sans-serif" font-weight="900" fill="#2a104e">
+<rect x="63" y="662" width="1074" height="170" rx="12" fill="#fff8d8" stroke="#301452" stroke-width="9"/>
+<text x="100" y="733" font-size="47" letter-spacing="-1">ET SI C’ÉTAIT WASS QUI FAISAIT</text>
+<text x="100" y="800" font-size="54" letter-spacing="-1" fill="#eb2d8e">ÉTERNUER TOMA ?</text>
+</g>
+<g transform="rotate(13 991 413)"><rect x="906" y="350" width="225" height="77" fill="#ffe35b" stroke="#301452" stroke-width="7"/><text x="931" y="402" font-family="Courier New" font-size="36" font-weight="900" fill="#5a237a">SUSPECT!</text></g>
+</svg>

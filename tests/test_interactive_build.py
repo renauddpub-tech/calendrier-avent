@@ -38,7 +38,7 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        for day in (4, 5, 6):
+        for day in (4, 5, 6, 8):
             number = f"{day:02d}"
             shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
@@ -58,7 +58,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         cls.classic_contents = {}
         payload_root = Path(cls.workspace.name) / "synthetic-payloads"
-        for day in (3,):
+        for day in (3, 7):
             number = f"{day:02d}"
             payload = payload_root / number
             (payload / "assets").mkdir(parents=True)
@@ -99,7 +99,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        for day in (4, 5, 6):
+        for day in (4, 5, 6, 8):
             (cls.base / "content" / f"{day:02d}.enc").write_bytes(
                 LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
             )
@@ -264,6 +264,7 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertFalse((self.output / "days" / "04").exists())
         self.assertFalse((self.output / "days" / "05").exists())
         self.assertFalse((self.output / "days" / "06").exists())
+        self.assertFalse((self.output / "days" / "08").exists())
         self.assertEqual(list(self.output.rglob("alabama.js")), [])
         self.assertEqual(list(self.output.rglob("blackbelt-nasa.jpg")), [])
 
@@ -299,6 +300,44 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertTrue((scanlon / "assets" / "cover.svg").is_file())
         self.assertIn("i.ytimg.com/vi/5EnPCumxQqA", (scanlon / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("#case-6", (scanlon / "index.html").read_text(encoding="utf-8"))
+
+    def test_december_07_keeps_day_08_locked(self):
+        index = self.build("20261207", [3, 4, 5, 6, 7])
+        self.assert_classic_day(3, index[3])
+        self.assert_classic_day(7, index[7])
+        self.assert_new_interactive_day(6, index[6])
+        self.assertFalse((self.output / "days" / "08").exists())
+        self.assertNotIn(8, index)
+
+    def test_december_08_opens_toma_investigation(self):
+        index = self.build("20261208", [3, 4, 5, 6, 7, 8])
+        self.assert_classic_day(7, index[7])
+        self.assert_new_interactive_day(8, index[8])
+        self.assertEqual(index[8]["title"], "Et si c'était Wass qui faisait éternuer Toma ?")
+        self.assertIn("allergologie vétérinaire", index[8]["discipline"])
+        day8 = self.output / "days" / "08"
+        page = (day8 / "index.html").read_text(encoding="utf-8")
+        script = (day8 / "app.js").read_text(encoding="utf-8")
+        self.assertEqual(page.count('data-stage="'), 6)
+        self.assertEqual(page.count('data-clue="'), 5)
+        self.assertIn('href="../../#case-8"', page)
+        self.assertIn('data-answer="sensitized"', page)
+        self.assertIn('aria-label="Plan interactif du salon"', page)
+        self.assertIn("data-token", page)
+        self.assertIn("prefers-reduced-motion", (day8 / "style.css").read_text(encoding="utf-8"))
+        self.assertIn("investigated.size===5", script)
+        self.assertIn("quizAnswer==='sensitized'", script)
+        self.assertNotIn("localStorage", script)
+        self.assertTrue((day8 / "assets" / "cover.svg").is_file())
+        self.assertIn("Et si c'était Wass", (day8 / "assets" / "cover.svg").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_day_08_javascript_syntax(self):
+        result = subprocess.run(
+            ["node", "--check", str(REPO_ROOT / "interactive" / "08" / "app.js")],
+            text=True, capture_output=True, timeout=15
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":
