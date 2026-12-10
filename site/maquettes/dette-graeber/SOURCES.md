@@ -4,7 +4,11 @@
 Fiche 10 du carnet « La dette selon David Graeber » (pages 28–30 du document fourni). Elle distingue deux fils conducteurs : critique du schéma troc → monnaie → crédit, et transformation d'une obligation relationnelle en dette mesurable. Les trois logiques morales de Graeber — communisme au sens d'entraide, hiérarchie et échange — ainsi que les édits anciens de remise de certaines dettes, sont intégrés aux scénarios.
 
 ## Références
-- David Graeber, *Debt: The First 5,000 Years* (2011), en particulier chapitres « The Myth of Barter », « Primordial Debts » et « A Brief Treatise on the Moral Grounds of Economic Relations ». https://davidgraeber.org/books/debt-the-first-5000-years/
+- David Graeber, *Debt: The First 5,000 Years* (2011), en particulier les chapitres 2 à 6. Le chapitre 2 présente le *dzamalag* décrit par Ronald Berndt. Les chapitres 4 et 5 reprennent le récit de Peter Freuchen sur le partage du morse. Le chapitre 6 examine les dettes de sang chez les Lele et les sphères d’échange chez les Tiv. https://davidgraeber.org/books/debt-the-first-5000-years/
+- Peter Freuchen, *Book of the Eskimos*, 1961. https://books.google.com/books?id=GsF1AAAAMAAJ
+- Ronald M. Berndt, *Kunapipi: A Study of an Australian Aboriginal Religious Cult*, 1951. https://books.google.com/books?id=NhAYAAAAIAAJ
+- Mary Douglas, *The Lele of the Kasai*, 1963, notamment le chapitre « Blood Debts ». https://www.routledge.com/The-Lele-of-the-Kasai/Douglas/p/book/9780415291040
+- Paul Bohannan, « Some Principles of Exchange and Investment among the Tiv », *American Anthropologist*, 57 (1), 1955, p. 60–70. https://ehrafworldcultures.yale.edu/cultures/ff57/documents/026
 - Caroline Humphrey, « Barter and Economic Disintegration », *Man*, 20 (1), 1985, p. 48–72. La recherche anthropologique met en cause l'idée d'une économie de troc universelle préalable à la monnaie.
 - Pour les données historiques des comptes, du crédit, des premières pièces et des édits dits *mišarum*, voir les références et nuances du carnet. Les spécialistes de l'Antiquité ont discuté la fresque de Graeber, dont plusieurs généralisations sont contestées.
 
@@ -17,4 +21,4 @@ Fiche 10 du carnet « La dette selon David Graeber » (pages 28–30 du document
 - Les taux, pénalités, transferts et sommes ne représentent aucune institution ni règle juridique existante.
 
 ## Création et licences
-Visuels, personnages et bureau sont entièrement dessinés en HTML/CSS ; aucune image ou musique tierce n'est chargée. Les éventuels effets sonores sont synthétisés dans le navigateur, désactivés par défaut. Aucun compte, stockage des décisions, suivi, cookie propriétaire ou transmission de données.
+Le bureau et les documents sont dessinés en HTML/CSS. Le portrait original de la supérieure est une image WebP incluse dans le jeu. Les éventuels effets sonores sont synthétisés dans le navigateur, désactivés par défaut. Aucun compte, stockage des décisions, suivi, cookie propriétaire ou transmission de données.

@@ -401,6 +401,15 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertNotIn("INVALID_ARCHIVE_11", page)
         self.assertIn("Graeber", page)
         self.assertIn("ANOMALIE DOCUMENTAIRE", page)
+        self.assertIn('href="#terrains"', page)
+        self.assertIn('id="terrains"', page)
+        for case in ("SORQAQ", "GUNWINGGU", "LELE", "TIV"):
+            self.assertIn(case, page.upper())
+        portrait = "assets/superieure.webp"
+        self.assertIn(f'src="{portrait}"', page)
+        self.assertEqual((game / portrait).read_bytes()[8:12], b"WEBP")
+        self.assertEqual((game / portrait).read_bytes(),
+                         (self.output / "maquettes" / "dette-graeber" / portrait).read_bytes())
         cover = (game / "assets" / "cover.svg").read_text(encoding="utf-8")
         self.assertIn("TU ME", cover)
         self.assertIn("DOIS QUOI", cover)
