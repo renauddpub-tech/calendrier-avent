@@ -40,3 +40,7 @@ Interface de contrôle administratif plus austère, influencée par l'esthétiqu
 - Un classement incorrect explique précisément comment corriger la saisie ; le bouton de vérification reste utilisable.
 - Le contrôle validé débloque la note pédagogique puis la scène suivante.
 - Les tests couvrent les six ordres possibles des trois pièces et la nouvelle structure de l'interface.
+
+## Refonte MRQ-42 — inspection administrative (décembre 2026)
+
+La maquette emploie désormais une deuxième feuille CSS `inspection.css` chargée **après** `style.css`, afin de séparer la direction artistique du fonctionnement. Aucun changement dans `logic.js` ou `app.js` : les sept étapes, les choix et les compteurs restent identiques. Nouvelles surfaces : métal olive, formulaires jauni, cartons administratifs et cachets vermillon, contrastes documentaires, typographie condensée + monospace, faux éclairage de bureau et dossier « cas limite ». Réécriture des titres et libellés de navigation en style de guichet. La version s'inspire de l'ambiance des jeux de vérification documentaire (notamment *Papers, Please*) mais **ne copie aucun élément graphique ni interface de jeu existante**.

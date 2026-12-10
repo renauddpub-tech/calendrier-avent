@@ -39,6 +39,14 @@ class GraeberTests(unittest.TestCase):
             if url.startswith("#"):self.assertIn(url[1:],self.parser.ids);continue
             self.assertTrue((APP/url.split("?",1)[0].split("#",1)[0]).exists(),(tag,attr,url))
         self.assertIn("noindex,nofollow",self.html)
+        self.assertIn('href="inspection.css"',self.html)
+        self.assertIn('class="inspection-mode"',self.html)
+        for marker in ("decree", "inspection-lamp", "inspection-papers", "case-authority", "critical-banner"):
+            self.assertIn(marker,self.html)
+        visual=(APP/"inspection.css").read_text(encoding="utf-8")
+        for marker in ("--stamp:#9a3f32", ".hero-office", ".case-file", ".timeline-choice", ".audit-card", ".critical-banner", "@media(max-width:760px)"):
+            self.assertIn(marker,visual)
+
         self.assertIn("touchez un emplacement rempli",self.html)
         self.assertIn("RÉCIT NON DATABLE",self.logic)
         self.assertIn("state.timeline.splice(i,1)",self.js)

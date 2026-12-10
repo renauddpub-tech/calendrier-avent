@@ -3,97 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#263a34">
+  <meta name="theme-color" content="#2B302B">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Tu me dois quoi ? Le Bureau des dettes : mini-jeu interactif sur l'anthropologie de David Graeber, l'entraide, les comptes et les pouvoirs de la dette.">
   <title>Tu me dois quoi ? — Le Bureau des dettes · Wassmas</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inspection.css">
   <script defer src="logic.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body class="inspection-mode">
 <a href="#jeu" class="skip">Accéder au jeu</a>
 <header class="topbar">
-  <a class="wordmark" href="../" aria-label="Retour au laboratoire des maquettes"><b>w.</b><span>WASSMAS<br>BUREAU DES EXPÉRIENCES</span></a>
+  <a class="wordmark" href="../" aria-label="Retour au laboratoire des maquettes"><b>w.</b><span>WASSMAS<br>POSTE DE CONTRÔLE N° 42</span></a>
   <div class="toplinks"><span class="lab-label">PROTOTYPE · HORS CALENDRIER</span><button type="button" class="sound" id="sound" aria-pressed="false">♪ SON OFF</button><a href="../">← Le laboratoire</a></div>
 </header>
 <main>
 <section class="hero" id="accueil">
   <div class="hero-noise" aria-hidden="true"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow"><span class="status-pulse"></span> MINISTÈRE DES RELATIONS QUANTIFIABLES · SESSION 0001</div>
-    <div class="hero-title"><small>LE BUREAU DES DETTES PRÉSENTE</small><h1>TU ME DOIS<br><em>QUOI ?</em></h1></div>
-    <div class="hero-seal" aria-hidden="true">SERVICE PUBLIC<br>DU « MERCI »<br><span>✳</span></div>
-    <p class="hero-tagline">Le premier jeu où tu peux transformer <strong>un service rendu</strong> en <strong>problème administratif majeur.</strong></p>
-    <p class="hero-body">Recruté comme agent stagiaire, tu vas chiffrer des gestes de gentillesse, découvrir l'histoire des comptes et voir ce que les dettes font aux relations.</p>
-    <div class="hero-meta"><span>⏱ 6–8 MINUTES</span><span>▣ 6 DOSSIERS</span><span>↻ PLUSIEURS FINS</span></div>
-    <button type="button" id="start" class="btn btn-orange start">PRENDRE MON POSTE <span aria-hidden="true">↗</span></button>
+    <div class="hero-eyebrow"><span class="status-pulse"></span> MINISTÈRE DES OBLIGATIONS · AGENT 0042 · DOSSIERS OUVERTS</div>
+    <div class="hero-title"><small>RÉPUBLIQUE DES COMPTES / DIRECTION DES CRÉANCES HUMAINES</small><h1>TU ME DOIS<br><em>QUOI ?</em></h1></div>
+    <div class="decree"><span>ORDRE DE SERVICE N° 0042</span><strong>EXAMINER. QUALIFIER. ENREGISTRER.</strong></div>
+    <div class="hero-seal" aria-hidden="true">DIRECTION<br>DES COMPTES<br>MORAUX<br><span>✳</span></div>
+    <p class="hero-tagline">Tout geste doit être classé. <strong>Toute obligation doit être examinée.</strong></p>
+    <p class="hero-body">Agent 0042 : examinez les gestes de gentillesse, ouvrez des créances et confrontez le registre à l'histoire des dettes. Le système exige des chiffres. Les relations ne s'y réduisent pas.</p>
+    <div class="hero-meta"><span>⏱ 6–8 MINUTES</span><span>▣ 7 CONTRÔLES</span><span>↻ PLUSIEURS FINS</span></div>
+    <button type="button" id="start" class="btn btn-orange start">OUVRIR LE POSTE DE CONTRÔLE <span aria-hidden="true">↗</span></button>
     <p class="hero-fine">Adaptation ludique des propositions de David Graeber. Les histoires de personnages et les montants sont fictifs.</p>
   </div>
   <div class="hero-office" aria-hidden="true">
     <div class="office-clock"><span>08:59</span></div>
     <div class="office-window"><div class="window-grid"></div><div class="building b1"></div><div class="building b2"></div></div>
     <div class="office-plant"><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="pot"></div></div>
-    <div class="office-cabinet"><span>ARCHIVES<br>DES GESTES</span><div class="cabinet-drawers"><i></i><i></i><i></i></div></div>
-    <div class="office-monitor"><div class="monitor-screen"><div class="monitor-text">TOTAL DES<br>OBLIGATIONS</div><div class="monitor-number">∞</div><div class="cursor-square"></div></div><div class="monitor-foot"></div></div>
-    <div class="desk"><div class="receipt-stack"></div><div class="stamp-sculpture"><span>PAYABLE</span></div><div class="mug">CAFÉ<br>DETTES</div></div>
+    <div class="inspection-lamp"><span></span><i></i></div><div class="inspection-papers"><b>FORM. 0042</b><span>RAPPORT D'INSPECTION</span><i>▤ ▤ ▤ ▤</i></div>
+    <div class="office-cabinet"><span>REGISTRE<br>DES CRÉANCES</span><div class="cabinet-drawers"><i></i><i></i><i></i></div></div>
+    <div class="office-monitor"><div class="monitor-screen"><div class="monitor-text">DOSSIERS<br>EN ATTENTE</div><div class="monitor-number">042</div><div class="cursor-square"></div></div><div class="monitor-foot"></div></div>
+    <div class="desk"><div class="receipt-stack"></div><div class="stamp-sculpture"><span>PAYABLE</span></div><div class="mug">MRQ<br>42</div></div>
     <div class="office-floor"></div>
-    <div class="hero-inset">DÉPARTEMENT 42<br>DES CRÉANCES MORALES</div>
+    <div class="hero-inset">POSTE D'INSPECTION 42<br>SECTION : COMPTES MORAUX</div>
   </div>
-  <div class="hero-tape" aria-hidden="true">« UN GESTE NON CHIFFRÉ EST UN GESTE NON OPTIMISÉ. » · DIRECTIVE 0042</div>
+  <div class="hero-tape" aria-hidden="true">DIRECTIVE 0042 — LE BUREAU A TOUJOURS RAISON. LES ARCHIVES, PAS TOUJOURS.</div>
 </section>
 <section class="game-area" id="jeu" aria-label="Jeu Le Bureau des dettes">
   <div class="game-layout">
     <aside class="filing-sidebar">
       <div class="sidebar-head"><span>RÉPUBLIQUE DES COMPTES</span><b>▣ 0042</b></div>
-      <h2>TABLEAU<br>DE BORD</h2>
+      <h2>REGISTRE<br>DE CONTRÔLE</h2>
       <p class="agent-id">AGENT STAGIAIRE · N° 0042</p>
       <div class="sidebar-indicators">
         <div><small>FACTURES CRÉÉES</small><strong id="invoiceCount">0</strong></div>
         <div><small>RELATIONS CHIFFRÉES</small><strong id="ratioCount">0 / 3</strong></div>
       </div>
       <nav class="step-nav" aria-label="Étapes du jeu">
-        <button type="button" data-step="0" aria-current="step"><span>01</span> Prise de poste</button>
-        <button type="button" data-step="1" disabled><span>02</span> Dossiers ordinaires</button>
-        <button type="button" data-step="2" disabled><span>03</span> Machine à chiffrer</button>
-        <button type="button" data-step="3" disabled><span>04</span> Archives anciennes</button>
-        <button type="button" data-step="4" disabled><span>05</span> Le dossier des céréales</button>
-        <button type="button" data-step="5" disabled><span>06</span> Audit moral</button>
-        <button type="button" data-step="6" disabled><span>07</span> Dernière décision</button>
+        <button type="button" data-step="0" aria-current="step"><span>01</span> Affectation de l’agent</button>
+        <button type="button" data-step="1" disabled><span>02</span> Examen des obligations</button>
+        <button type="button" data-step="2" disabled><span>03</span> Reconnaissance de créance</button>
+        <button type="button" data-step="3" disabled><span>04</span> Contrôle des archives</button>
+        <button type="button" data-step="4" disabled><span>05</span> Contentieux céréalier</button>
+        <button type="button" data-step="5" disabled><span>06</span> Classification morale</button>
+        <button type="button" data-step="6" disabled><span>07</span> Clôture de service</button>
       </nav>
       <div class="sidebar-foot">AVERTISSEMENT INTERNE<br>Une relation n'est pas nécessairement un compte.</div>
     </aside>
     <div class="main-desk">
-      <div class="desk-header"><div><span class="light-dot"></span> TERMINAL MRQ/42</div><span id="stepIndicator">ÉTAPE 01 / 07</span></div>
+      <div class="desk-header"><div><span class="light-dot"></span> POSTE D’INSPECTION MRQ-42</div><span id="stepIndicator">ÉTAPE 01 / 07</span></div>
       <div class="progressbar"><span id="progressBar"></span></div>
 
       <section class="scene" id="scene-0" data-scene="0">
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 01 · FORMULAIRE D'ENTRÉE</p>
-          <h2 tabindex="-1">Félicitations. <em>Vous êtes embauché.</em></h2>
+          <p class="scene-overline">FORMULAIRE A-001 · AFFECTATION</p>
+          <h2 tabindex="-1">Agent 0042. <em>Prise de poste.</em></h2>
           <p class="scene-lede">Votre mission est simple : rendre le monde plus juste en déterminant exactement ce que chaque personne doit à une autre.</p>
           <div class="recruitment">
             <div class="recruitment-form">
               <div class="document-header"><span>MINISTÈRE DES RELATIONS QUANTIFIABLES</span><b>MRQ — 42</b></div>
               <p>OBJET : AFFECTATION AU BUREAU DES DETTES</p>
               <p>AGENT : <strong>STAGIAIRE N° 0042</strong></p>
-              <p>COMPÉTENCE REQUISE : SAVOIR COMPTER LES REMERCIEMENTS</p>
-              <div class="recruitment-stamp">APPROUVÉ<br><span>✳</span></div>
+              <p>HABILITATION : ÉVALUATION DES OBLIGATIONS</p>
+              <div class="recruitment-stamp">HABILITÉ<br><span>✳</span></div>
             </div>
             <div class="boss-speech"><div class="boss-avatar" aria-hidden="true">☺<span>▦</span></div><div><span>VOTRE SUPÉRIEURE</span><p>« Vous savez dire merci ? Formidable. Nous allons vous apprendre à en faire une facture. »</p></div></div>
           </div>
-          <button type="button" class="btn btn-primary" id="beginCases">OUVRIR LES PREMIERS DOSSIERS →</button>
+          <button type="button" class="btn btn-primary" id="beginCases">OUVRIR LE REGISTRE →</button>
         </div>
       </section>
 
       <section class="scene" id="scene-1" data-scene="1" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 02 · GUICHET DES SERVICES RENDUS</p>
-          <h2 tabindex="-1">L'entraide, <em>à quel prix ?</em></h2>
+          <p class="scene-overline">FORMULAIRE B-002 · EXAMEN DES OBLIGATIONS</p>
+          <h2 tabindex="-1">Examen des <em>obligations ordinaires.</em></h2>
           <p class="scene-lede">Traitez trois situations. L'administration vous demande de choisir comment enregistrer chaque relation. Il n'y a pas de « bonne réponse » morale automatique.</p>
           <div class="case-counter"><span id="caseNumber">DOSSIER 01 / 03</span><div class="mini-track"><i id="caseTrack"></i></div></div>
           <article class="case-file">
             <div class="case-tab">DOSSIER <span id="caseCode">A-010</span></div>
+            <div class="case-authority"><span>PIÈCE D’INSTRUCTION / SERVICE RENDU</span><strong>À QUALIFIER</strong></div>
             <div class="case-character"><div class="character-icon" id="caseIcon">🚲</div><div><small id="caseSubtitle">PRÊT ENTRE VOISINS</small><h3 id="caseTitle">Le vélo de Sam</h3></div></div>
             <p id="caseStory">Sam vous prête son vélo pour le week-end.</p>
             <div class="case-quote" id="caseQuote">« Il n'y a pas de souci, tu me le rendras lundi ! »</div>
@@ -101,19 +105,19 @@
             <div class="option-stack" id="caseOptions"></div>
             <div id="caseReaction" class="feedback" aria-live="polite" hidden></div>
           </article>
-          <button type="button" class="btn btn-primary" id="nextCase" disabled>DOSSIER SUIVANT →</button>
+          <button type="button" class="btn btn-primary" id="nextCase" disabled>TRANSMETTRE LA PIÈCE →</button>
           <div id="caseSummary" class="case-summary" hidden></div>
         </div>
       </section>
 
       <section class="scene" id="scene-2" data-scene="2" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 03 · MONÉTISATION DU LIEN SOCIAL</p>
-          <h2 tabindex="-1">La machine <em>à chiffrer.</em></h2>
+          <p class="scene-overline">FORMULAIRE C-003 · CRÉANCE RECONNUE</p>
+          <h2 tabindex="-1">Conversion en <em>créance.</em></h2>
           <p class="scene-lede">Une amie vous a aidé à déménager. Sa promesse était ouverte : « Tu me revaudras ça. » Essayez de transformer cette formule en dette précise.</p>
           <div class="calculator-layout">
             <div class="calc-panel">
-              <p class="terminal-overline">SOUS-DOSSIER M-042</p>
+              <p class="terminal-overline">DÉCLARATION DE CRÉANCE / M-042</p>
               <div class="dossier-service"><strong>3 H 30 DE DÉMÉNAGEMENT</strong><small>Service entre amis · montant initial indéfini</small></div>
               <label for="amountSlider" class="slider-label">MONTANT ENREGISTRÉ <strong id="amountText">35 €</strong></label>
               <input id="amountSlider" type="range" min="0" max="90" value="35" step="5">
@@ -121,26 +125,26 @@
               <label class="tick"><input id="deadlineCheck" type="checkbox" checked><span>Fixer une échéance de paiement</span></label>
               <label class="tick"><input id="feeCheck" type="checkbox"><span>Ajouter 10 € de pénalités</span></label>
               <label class="tick"><input id="transferCheck" type="checkbox"><span>Transférer la créance à un tiers fictif</span></label>
-              <button type="button" id="printReceipt" class="btn btn-orange">IMPRIMER LA FACTURE ▣</button>
+              <button type="button" id="printReceipt" class="btn btn-orange">ÉMETTRE LE TITRE DE CRÉANCE ▣</button>
             </div>
-            <div class="receipt-area"><div class="printer-top"><i></i><span>IMPRIMANTE 42</span><i></i></div><div class="receipt-paper" id="receiptPaper"><p>BUREAU DES DETTES</p><p>DOCUMENT NON ÉMIS</p><strong>—</strong><small>Choisissez vos paramètres<br>puis imprimez.</small></div></div>
+            <div class="receipt-area"><div class="receipt-reference">SORTIE ADMINISTRATIVE / IMPRIMANTE 42</div><div class="printer-top"><i></i><span>IMPRIMANTE 42</span><i></i></div><div class="receipt-paper" id="receiptPaper"><p>BUREAU DES DETTES</p><p>DOCUMENT NON ÉMIS</p><strong>—</strong><small>Choisissez vos paramètres<br>puis imprimez.</small></div></div>
           </div>
           <div class="feedback" id="receiptFeedback" hidden aria-live="polite"></div>
-          <button type="button" class="btn btn-primary" id="toArchives" disabled>ACCÉDER AUX ARCHIVES →</button>
+          <button type="button" class="btn btn-primary" id="toArchives" disabled>TRANSMETTRE AU CONTRÔLE DES ARCHIVES →</button>
         </div>
       </section>
 
       <section class="scene" id="scene-3" data-scene="3" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 04 · CONTRÔLE DOCUMENTAIRE · DOSSIER H-004</p>
+          <p class="scene-overline">FORMULAIRE H-004 · VÉRIFICATION DES ARCHIVES</p>
           <h2 tabindex="-1">Anomalie dans <em>les archives.</em></h2>
           <p class="scene-lede">Le manuel affirme : « D'abord le troc, ensuite la monnaie, enfin le crédit. » Trois pièces contredisent la simplicité de ce récit. À vous de vérifier leur statut historique.</p>
           <div class="timeline-card archive-inspection">
             <div class="archive-alert"><span aria-hidden="true">⚠</span><div><b>ANOMALIE DOCUMENTAIRE · H-004</b><small>Le « troc originel universel » n'a pas de date attestée. Ne le traitez pas comme une période historique.</small></div></div>
-            <p class="options-title">EXAMINEZ LES TROIS PIÈCES</p>
+            <p class="options-title">PIÈCES À VÉRIFIER / ARCHIVES</p>
             <p class="archive-help" id="archiveHelp">Touchez les documents dans l'ordre des emplacements : <strong>le plus ancien document daté</strong>, <strong>le plus récent document daté</strong>, puis <strong>le récit sans date démontrée</strong>. Pour corriger, touchez un emplacement rempli.</p>
             <div class="timeline-choices" id="timelineChoices" role="group" aria-label="Documents à classer" aria-describedby="archiveHelp"></div>
-            <p class="options-title">REGISTRE DE CONTRÔLE — EMPLACEMENTS</p>
+            <p class="options-title">CLASSEMENT ADMINISTRATIF / REGISTRE</p>
             <div class="timeline-selected" id="timelineSelected" role="group" aria-label="Emplacements d'authentification"></div>
             <p class="archive-status" id="archiveStatus" role="status" aria-live="polite">Aucune pièce classée (0/3).</p>
             <div class="timeline-actions"><button type="button" id="clearTimeline" class="btn btn-secondary">RECOMMENCER LE CLASSEMENT</button><button type="button" id="checkTimeline" class="btn btn-primary" disabled>VÉRIFIER LES PIÈCES →</button></div>
@@ -157,8 +161,8 @@
 
       <section class="scene" id="scene-4" data-scene="4" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 05 · UNE DETTE ET DU POUVOIR</p>
-          <h2 tabindex="-1">Le dossier <em>des céréales.</em></h2>
+          <p class="scene-overline">FORMULAIRE D-005 · CONTENTIEUX ANTIQUE</p>
+          <h2 tabindex="-1">Contentieux <em>céréalier.</em></h2>
           <p class="scene-lede">Une situation fictive inspirée des archives de la Mésopotamie ancienne : une famille doit 60 mesures d'orge, mais sa récolte n'en permet que 30.</p>
           <div class="ancient-scene">
             <div class="clay-tablet"><div class="cuneiform" aria-hidden="true">𒀭 𒀸 𒈗<br>𒄑 𒁹 𒌋<br>𒅗 𒇻 𒌋</div><div class="tablet-caption">TABLETTE DE COMPTE · RECONSTITUTION ARTISTIQUE</div></div>
@@ -174,8 +178,8 @@
 
       <section class="scene" id="scene-5" data-scene="5" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 06 · AUDIT DE LA VIE QUOTIDIENNE</p>
-          <h2 tabindex="-1">Tout n'est pas <em>un échange.</em></h2>
+          <p class="scene-overline">FORMULAIRE E-006 · CLASSIFICATION MORALE</p>
+          <h2 tabindex="-1">Contrôle de <em>classification.</em></h2>
           <p class="scene-lede">Graeber distingue trois grands principes moraux, présents sous des formes mêlées dans les sociétés. Reconnaissez la logique qui domine chaque scène fictive.</p>
           <div class="audit-card">
             <div class="audit-counter" id="auditCounter">SITUATION 1 / 3</div>
@@ -186,28 +190,28 @@
             <div class="feedback" id="auditFeedback" hidden aria-live="polite"></div>
           </div>
           <div class="audit-results" id="auditResults" hidden></div>
-          <button type="button" id="nextAudit" class="btn btn-primary" disabled>EXAMINER LA SITUATION SUIVANTE →</button>
+          <button type="button" id="nextAudit" class="btn btn-primary" disabled>EXAMINER LE DOSSIER SUIVANT →</button>
         </div>
       </section>
 
       <section class="scene" id="scene-6" data-scene="6" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 07 · LE DERNIER DOSSIER</p>
-          <h2 tabindex="-1">Peut-on <em>tout solder ?</em></h2>
+          <p class="scene-overline">FORMULAIRE F-007 · CLÔTURE DU SERVICE</p>
+          <h2 tabindex="-1">Dossier final. <em>Évaluation incertaine.</em></h2>
           <p class="scene-lede">Un proche est resté toute la nuit à l'hôpital pour accompagner quelqu'un. Le Bureau vous ordonne de clôturer le dossier.</p>
-          <div class="last-case">
+          <div class="last-case"><div class="critical-banner"><span>▲ CAS LIMITE</span><strong>TRADUCTION MONÉTAIRE INCERTAINE</strong></div>
             <div class="last-illustration" aria-hidden="true"><div class="hospital-symbol">✚</div><div class="night-moon">☾</div><div class="bench"><i></i><i></i></div><div class="quiet-clock">04:17</div></div>
             <p class="last-caption">Un geste humain. Plusieurs façons possibles d'en parler.</p>
             <div class="option-stack" id="finalOptions"></div>
             <div class="feedback" id="finalFeedback" hidden aria-live="polite"></div>
           </div>
           <div class="report" id="finalReport" hidden>
-            <div class="report-header"><span>BUREAU DES DETTES</span><b>RAPPORT DE FIN DE SERVICE</b></div>
+            <div class="report-header"><span>DIRECTION DES COMPTES MORAUX</span><b>PROCÈS-VERBAL DE CLÔTURE</b></div>
             <div class="report-stat"><div><small>GESTES CHIFFRÉS</small><strong id="endQuantified">—</strong></div><div><small>CRÉANCES PRODUITES</small><strong id="endClaims">—</strong></div></div>
-            <h3>Vous avez traité les comptes.<br><em>Mais avez-vous compris les relations ?</em></h3>
+            <h3>Registre clôturé.<br><em>Relations non soldées.</em></h3>
             <p id="reportText"></p>
             <div class="report-punchline">CE QUI PEUT ÊTRE COMPTÉ N'EST PAS NÉCESSAIREMENT TOUT CE QUI COMPTE.</div>
-            <button type="button" id="replay" class="btn btn-orange">↻ RECOMMENCER LE BUREAU</button>
+            <button type="button" id="replay" class="btn btn-orange">↻ ROUVRIR UNE SESSION</button>
           </div>
         </div>
       </section>
