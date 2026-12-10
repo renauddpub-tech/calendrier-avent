@@ -6,7 +6,7 @@ Fiche 10 du carnet « La dette selon David Graeber » (pages 28–30 du document
 ## Références
 - David Graeber, *Debt: The First 5,000 Years* (2011), en particulier les chapitres 2 à 6. Le chapitre 2 présente le *dzamalag* décrit par Ronald Berndt. Les chapitres 4 et 5 reprennent le récit de Peter Freuchen sur le partage du morse. Le chapitre 6 examine les dettes de sang chez les Lele et les sphères d’échange chez les Tiv. https://davidgraeber.org/books/debt-the-first-5000-years/
 - Peter Freuchen, *Book of the Eskimos*, 1961. https://books.google.com/books?id=GsF1AAAAMAAJ
-- Ronald M. Berndt, *Kunapipi: A Study of an Australian Aboriginal Religious Cult*, 1951. https://books.google.com/books?id=NhAYAAAAIAAJ
+- Ronald M. Berndt, « Ceremonial Exchange in Western Arnhem Land », *Southwestern Journal of Anthropology*, 7 (2), 1951, p. 156–176. https://doi.org/10.1086/soutjanth.7.2.3628621
 - Mary Douglas, *The Lele of the Kasai*, 1963, notamment le chapitre « Blood Debts ». https://www.routledge.com/The-Lele-of-the-Kasai/Douglas/p/book/9780415291040
 - Paul Bohannan, « Some Principles of Exchange and Investment among the Tiv », *American Anthropologist*, 57 (1), 1955, p. 60–70. https://ehrafworldcultures.yale.edu/cultures/ff57/documents/026
 - Caroline Humphrey, « Barter and Economic Disintegration », *Man*, 20 (1), 1985, p. 48–72. La recherche anthropologique met en cause l'idée d'une économie de troc universelle préalable à la monnaie.
