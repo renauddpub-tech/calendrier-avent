@@ -65,7 +65,11 @@ class GraeberTests(unittest.TestCase):
         self.assertIn('href="dette-graeber/"',(ROOT/"site"/"maquettes"/"index.html").read_text(encoding="utf-8"))
         self.assertIn("non affecté à une case datée",(APP/"README.md").read_text(encoding="utf-8"))
         self.assertTrue((APP/"SOURCES.md").is_file())
-        self.assertFalse((ROOT/"interactive"/"11"/"README.md").exists())
+        edition=ROOT/"interactive"/"11"
+        self.assertTrue((edition/"README.md").is_file())
+        self.assertIn("11 décembre 2026",(edition/"README.md").read_text(encoding="utf-8"))
+        self.assertIn('href="../../#case-11"',(edition/"index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="inspection.css"',(edition/"index.html").read_text(encoding="utf-8"))
 
     @unittest.skipUnless(shutil.which("node"),"Node is unavailable")
     def test_js_syntax(self):

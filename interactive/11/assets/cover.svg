@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="840" viewBox="0 0 840 840" role="img" aria-labelledby="title description">
+<title id="title">Tu me dois quoi ? — Le Bureau des dettes</title>
+<desc id="description">Affiche de jeu originale, esthétique de guichet administratif austère, feuilles de papier jauni, registres olive et tampon de créance rouge.</desc>
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#31382f" stroke-opacity=".13" stroke-width="1" fill="none"/></pattern>
+<pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".75" fill="#222b24" opacity=".14"/></pattern>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="11" dy="13" stdDeviation="0" flood-color="#283329" flood-opacity=".62"/></filter></defs>
+<rect width="840" height="840" fill="#6e7667"/><rect width="840" height="840" fill="url(#grid)"/><rect width="840" height="840" fill="url(#grain)"/>
+<rect x="27" y="24" width="786" height="68" fill="#263128" stroke="#20271f" stroke-width="8"/>
+<text x="54" y="54" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="3" fill="#d5c9a7">MRQ / MINISTÈRE DES OBLIGATIONS</text>
+<text x="54" y="77" font-family="monospace" font-size="12" letter-spacing="2" fill="#b9bb9f">SECTION DES CRÉANCES HUMAINES · AGENT 0042</text>
+<rect x="694" y="39" width="99" height="34" fill="#9a3f32" stroke="#522820" stroke-width="3"/><text x="744" y="61" fill="#f3e5c9" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">JOUR 11</text>
+<g transform="translate(78 155) rotate(-5 310 280)" filter="url(#shadow)">
+<rect x="0" y="0" width="630" height="566" fill="#c6bd9d" stroke="#2b352d" stroke-width="9"/>
+<rect x="22" y="19" width="586" height="525" fill="#d6c9a8" stroke="#6b7362" stroke-width="3"/>
+<path d="M25 92H606M25 445H606" stroke="#777e6c" stroke-width="3"/>
+<text x="45" y="51" fill="#3c4b3b" font-size="17" font-family="monospace" font-weight="bold">DOSSIER D'INSPECTION N° 011</text>
+<text x="45" y="76" fill="#726f5c" font-size="11" font-family="monospace">CONFIDENTIEL / RELATIONS QUANTIFIABLES</text>
+<text x="45" y="183" fill="#293a2d" font-size="64" font-family="Impact,Arial Narrow,Arial,sans-serif" font-weight="900" letter-spacing="-2">TU ME</text>
+<text x="45" y="252" fill="#293a2d" font-size="64" font-family="Impact,Arial Narrow,Arial,sans-serif" font-weight="900" letter-spacing="-2">DOIS QUOI ?</text>
+<path d="M47 281H570" stroke="#a9a38b" stroke-width="4"/>
+<text x="48" y="314" fill="#434a3c" font-size="19" font-family="monospace" font-weight="bold">SERVICE RENDU : NON CHIFFRÉ</text>
+<text x="48" y="344" fill="#434a3c" font-size="19" font-family="monospace" font-weight="bold">CRÉANCE : À QUALIFIER</text>
+<g transform="translate(344 341) rotate(-11)"><rect x="0" y="0" width="219" height="85" fill="#a6483620" stroke="#903b2e" stroke-width="8"/><rect x="8" y="8" width="203" height="69" fill="none" stroke="#903b2e" stroke-width="2"/><text x="109" y="52" text-anchor="middle" fill="#903b2e" font-size="32" font-weight="900" font-family="Impact,Arial,sans-serif" letter-spacing="2">CRÉANCE</text></g>
+<rect x="43" y="465" width="540" height="51" fill="#344539"/><text x="313" y="496" text-anchor="middle" fill="#e1d8b8" font-size="16" font-family="monospace" font-weight="bold">EXAMINER · QUALIFIER · ENREGISTRER</text>
+</g>
+<g transform="translate(570 114) rotate(13 108 90)">
+<rect x="0" y="0" width="206" height="160" fill="#b0b7a3" stroke="#323f35" stroke-width="8"/><rect x="18" y="18" width="171" height="42" fill="#334d3c"/><text x="104" y="46" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="#c2d4b0">042</text><path d="M28 86H179M28 111H159M28 135H171" stroke="#6c7d68" stroke-width="7"/></g>
+<rect x="25" y="773" width="790" height="43" fill="#8a3c2d" stroke="#532d26" stroke-width="3"/>
+<text x="420" y="800" text-anchor="middle" fill="#e9dcc0" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="2">UN MERCI NE CONSTITUE PAS UNE QUITTANCE.</text></svg>

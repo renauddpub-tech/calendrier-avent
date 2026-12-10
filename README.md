@@ -12,12 +12,13 @@ Le site affiche 24 cases du 1er au 24 décembre. Le script `scripts/build.sh` n'
 - **8 décembre — Et si c’était Wass qui faisait éternuer Toma ?** : `interactive/08/` ; jeu d’enquête original arc-en-ciel, cinq suspects, microscope, archives vétérinaires, piège du test positif et tribunal final. Publication automatique le 8 décembre à l’heure de Paris.
 - **9 décembre — The Great Goat Show / Monty Hall** : `interactive/09/` ; jeu télévisé psychédélique avec 3 portes, simulation de 100 manches, finale de 100 portes et comparaison des règles de l’animateur. **Déblocage programmé le 9 décembre à 00 h 00 (Europe/Paris)** ; remplace la fiche chiffrée préexistante `content/09.enc` lors de la publication.
 - **10 décembre — Le goût du match / La Distinction de Bourdieu** : `interactive/10/` ; application de rencontres homosexuelles entre huit golden retrievers masculins. Huit portraits PNG optimisés au format WebP, matchs fictifs, sept séquences de sociologie. Déblocage le 10 décembre à 00 h 00, heure de Paris ; remplacement de la fiche existante du jour 10.
+- **11 décembre — Tu me dois quoi ? / Le Bureau des dettes selon Graeber** : `interactive/11/` ; satire de guichet administratif avec sept étapes interactives, créances fictives, archives du troc, dette mésopotamienne, principes moraux et plusieurs fins. Esthétique olive, papier jauni, cachets rouge sombre. **Déblocage programmé le 11 décembre 2026 (Europe/Paris)** ; remplace la fiche chiffrée antérieure `content/11.enc` lors de la publication.
 
 Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de retour vers la case correspondante. Le calendrier récupère `days/index.json` après le déploiement.
 
 ## Nouveaux mini-jeux en laboratoire
 
-- **Tu me dois quoi ? — Le Bureau des dettes** : `site/maquettes/dette-graeber/`, mini-jeu autonome en sept scènes fondé sur la fiche Graeber (anthropologie) : services rendus, facture interactive, archives du troc et du crédit, dette antique, audit des trois logiques morales et dernière décision. Direction artistique bureaucratie rétrofuturiste, moteur de choix testable et sons optionnels. **Maquette hors calendrier, sans date de déblocage.**
+- **Tu me dois quoi ? — Le Bureau des dettes** : `site/maquettes/dette-graeber/`, mini-jeu autonome en sept scènes fondé sur la fiche Graeber (anthropologie) : services rendus, facture interactive, archives du troc et du crédit, dette antique, audit des trois logiques morales et dernière décision. Direction artistique bureaucratie rétrofuturiste, moteur de choix testable et sons optionnels. **Version de test hors calendrier ; édition principale affectée au 11 décembre 2026 dans `interactive/11/`.**
 - **Le goût du match / GOLDEN** : `site/maquettes/golden-match/`, prototype jouable conservé ; **case du 10 décembre 2026** : `interactive/10/`. Huit golden retrievers masculins illustrés, portraits créés en PNG puis optimisés en WebP, collage original, swipes, préférences, révélations sur l’habitus, la distinction et le capital culturel. Le contenu chiffré du jour 10 est remplacé par le jeu lors de la publication.
 - **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable conservée pour les tests ; son édition principale est affectée à la case du 9 décembre. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
 
@@ -42,6 +43,6 @@ Exécuter :
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Les tests construisent un site temporaire avec une clé fictive aux 3, 4, 5, 6, 7, 8, 9 et 10 décembre et contrôlent les assets de chaque fiche et les URL de retour. La GitHub Action `Publier le calendrier` teste puis construit et déploie sur GitHub Pages depuis `main`.
+Les tests construisent un site temporaire avec une clé fictive aux 3, 4, 5, 6, 7, 8, 9, 10 et 11 décembre et contrôlent les assets de chaque fiche et les URL de retour. La GitHub Action `Publier le calendrier` teste puis construit et déploie sur GitHub Pages depuis `main`.
 
 Le code source du dépôt GitHub est public ; le mécanisme de date contraint uniquement les pages publiées, pas la lecture du code source.

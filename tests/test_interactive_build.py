@@ -38,7 +38,7 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        for day in (4, 5, 6, 8, 9, 10):
+        for day in (4, 5, 6, 8, 9, 10, 11):
             number = f"{day:02d}"
             shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
@@ -99,7 +99,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        for day in (4, 5, 6, 8, 9, 10):
+        for day in (4, 5, 6, 8, 9, 10, 11):
             (cls.base / "content" / f"{day:02d}.enc").write_bytes(
                 LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
             )
@@ -374,12 +374,43 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertEqual(page.count('data-screen="'), 7)
         self.assertNotIn("MAQUETTE · HORS CALENDRIER", page)
         self.assertNotIn("INVALID_ARCHIVE_10", page)
+        self.assertFalse((self.output / "days" / "11").exists(), "Case 11 accessible avant le 11 décembre")
+        self.assertNotIn(11, index)
         for script in ("app.js", "logic.js", "style.css"):
             self.assertTrue((game / script).is_file())
         for name in ("hector", "rox", "malo", "gaspard", "sandy", "billie", "nino", "alban", "cover"):
             asset = game / "assets" / (name + ".webp")
             self.assertTrue(asset.is_file(), asset)
             self.assertEqual(asset.read_bytes()[8:12], b"WEBP")
+
+    def test_december_11_opens_graeber_bureau_and_preserves_previous_days(self):
+        index = self.build("20261211", [3, 4, 5, 6, 7, 8, 9, 10, 11])
+        self.assert_new_interactive_day(10, index[10])
+        self.assert_new_interactive_day(11, index[11])
+        self.assertEqual(index[11]["title"], "Tu me dois quoi ? — La dette selon David Graeber")
+        self.assertEqual(index[11]["discipline"], "Anthropologie · dette et obligations")
+        self.assertEqual(index[11]["cover"], "assets/cover.svg")
+        self.assertEqual(index[11]["format"], "interactive")
+        game = self.output / "days" / "11"
+        page = (game / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../../#case-11"', page)
+        self.assertIn("JOUR 11 · 11 DÉCEMBRE 2026", page)
+        self.assertEqual(page.count('data-scene="'), 7)
+        self.assertIn('href="inspection.css"', page)
+        self.assertNotIn("PROTOTYPE · HORS CALENDRIER", page)
+        self.assertNotIn("INVALID_ARCHIVE_11", page)
+        self.assertIn("Graeber", page)
+        self.assertIn("ANOMALIE DOCUMENTAIRE", page)
+        cover = (game / "assets" / "cover.svg").read_text(encoding="utf-8")
+        self.assertIn("TU ME", cover)
+        self.assertIn("DOIS QUOI", cover)
+        self.assertIn("<svg ", cover)
+        for name in ("app.js", "logic.js", "style.css", "inspection.css", "SOURCES.md"):
+            self.assertTrue((game / name).is_file(), name)
+        self.assertEqual((game / "logic.js").read_bytes(),
+                         (self.fixture / "site" / "maquettes" / "dette-graeber" / "logic.js").read_bytes())
+        self.assertEqual((game / "app.js").read_bytes(),
+                         (self.fixture / "site" / "maquettes" / "dette-graeber" / "app.js").read_bytes())
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
     def test_day_09_javascript_syntax(self):

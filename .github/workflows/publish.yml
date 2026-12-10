@@ -7,6 +7,9 @@ on:
     # Vérification toutes les heures en décembre : publie seulement si la case du jour manque.
     - cron: "7 * 1-24 12 *"
     - cron: "37 23 1-23 12 *"
+    # 00 h 03 à Paris le 11 décembre (10 décembre 23 h 03 UTC) : ouverture de la case 11.
+    # Le contrôle horaire et le cron 23:37 constituent des tentatives de secours.
+    - cron: "3 23 10 12 *"
   workflow_dispatch:
 
 permissions:

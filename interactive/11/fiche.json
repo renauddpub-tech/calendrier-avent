@@ -1,0 +1,20 @@
+{
+  "num": 11,
+  "title": "Tu me dois quoi ? — La dette selon David Graeber",
+  "discipline": "Anthropologie · dette et obligations",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.svg",
+      "w": 840,
+      "h": 840,
+      "alt": "Affiche originale du Bureau des dettes : un dossier papier administratif jaune encadré de métal gris olive, tampon rouge CRÉANCE, imprimante et registre, avec le titre Tu me dois quoi ?",
+      "caption": "Le Bureau des dettes : inspecter les obligations, mesurer les créances et comprendre Graeber."
+    },
+    {
+      "t": "p",
+      "text": "Dans la peau d'un agent administratif fictif, transforme des services rendus en créances, examine les archives mésopotamiennes et découvre ce que les dettes font aux relations humaines. Un jeu interactif inspiré de l'anthropologie de David Graeber."
+    }
+  ]
+}
