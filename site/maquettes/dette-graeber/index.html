@@ -132,23 +132,26 @@
 
       <section class="scene" id="scene-3" data-scene="3" hidden>
         <div class="scene-pad">
-          <p class="scene-overline">ÉTAPE 04 · ARCHIVES DU SERVICE HISTORIQUE</p>
-          <h2 tabindex="-1">L'histoire officielle <em>est en panne.</em></h2>
-          <p class="scene-lede">Votre manuel raconte : « D'abord le troc, ensuite les pièces, enfin le crédit. » Les archives indiquent que les choses sont plus compliquées.</p>
-          <div class="timeline-card">
-            <div class="archive-alert"><span>⚠</span><div><b>INCOMPATIBILITÉ ARCHIVISTIQUE</b><small>La chronologie du manuel ne décrit pas une origine universelle démontrée.</small></div></div>
-            <p class="options-title">CLASSEZ LES TÉMOIGNAGES DANS L'ORDRE DU PLUS ANCIEN AU PLUS RÉCENT</p>
-            <div class="timeline-choices" id="timelineChoices"></div>
-            <div class="timeline-selected" id="timelineSelected" aria-live="polite"><span>EMPLACEMENT 1</span><span>EMPLACEMENT 2</span><span>EMPLACEMENT 3</span></div>
-            <div class="timeline-actions"><button type="button" id="clearTimeline" class="btn btn-secondary">EFFACER</button><button type="button" id="checkTimeline" class="btn btn-primary" disabled>CONFRONTER AUX ARCHIVES →</button></div>
+          <p class="scene-overline">ÉTAPE 04 · CONTRÔLE DOCUMENTAIRE · DOSSIER H-004</p>
+          <h2 tabindex="-1">Anomalie dans <em>les archives.</em></h2>
+          <p class="scene-lede">Le manuel affirme : « D'abord le troc, ensuite la monnaie, enfin le crédit. » Trois pièces contredisent la simplicité de ce récit. À vous de vérifier leur statut historique.</p>
+          <div class="timeline-card archive-inspection">
+            <div class="archive-alert"><span aria-hidden="true">⚠</span><div><b>ANOMALIE DOCUMENTAIRE · H-004</b><small>Le « troc originel universel » n'a pas de date attestée. Ne le traitez pas comme une période historique.</small></div></div>
+            <p class="options-title">EXAMINEZ LES TROIS PIÈCES</p>
+            <p class="archive-help" id="archiveHelp">Touchez les documents dans l'ordre des emplacements : <strong>le plus ancien document daté</strong>, <strong>le plus récent document daté</strong>, puis <strong>le récit sans date démontrée</strong>. Pour corriger, touchez un emplacement rempli.</p>
+            <div class="timeline-choices" id="timelineChoices" role="group" aria-label="Documents à classer" aria-describedby="archiveHelp"></div>
+            <p class="options-title">REGISTRE DE CONTRÔLE — EMPLACEMENTS</p>
+            <div class="timeline-selected" id="timelineSelected" role="group" aria-label="Emplacements d'authentification"></div>
+            <p class="archive-status" id="archiveStatus" role="status" aria-live="polite">Aucune pièce classée (0/3).</p>
+            <div class="timeline-actions"><button type="button" id="clearTimeline" class="btn btn-secondary">RECOMMENCER LE CLASSEMENT</button><button type="button" id="checkTimeline" class="btn btn-primary" disabled>VÉRIFIER LES PIÈCES →</button></div>
           </div>
-          <div id="timelineFeedback" class="feedback" hidden aria-live="polite"></div>
+          <div id="timelineFeedback" class="feedback archive-feedback" hidden aria-live="polite" role="status"></div>
           <div class="archive-extra" id="archiveExtra" hidden>
             <h3>Des comptes avant les pièces.</h3>
             <p>Des tablettes mésopotamiennes attestent de systèmes de comptabilité plusieurs millénaires avant les premières pièces frappées vers le VIIe siècle avant notre ère. Mais <strong>le troc n'est pas un événement fondateur datable</strong> : on en trouve dans des situations diverses.</p>
             <p>Pour Graeber, le modèle « troc, monnaie, crédit » est un récit théorique trop souvent présenté comme une histoire réelle. Cela ne signifie pas que les sociétés ont toutes suivi une chronologie inverse.</p>
           </div>
-          <button type="button" id="toAncient" class="btn btn-primary" hidden>CONSULTER UN DOSSIER ANTIQUE →</button>
+          <button type="button" id="toAncient" class="btn btn-primary" hidden>ARCHIVE VALIDÉE — TRANSMETTRE AU CONTENTIEUX →</button>
         </div>
       </section>
 

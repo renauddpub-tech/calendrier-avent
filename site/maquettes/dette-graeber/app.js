@@ -148,32 +148,81 @@ $("printReceipt").addEventListener("click",()=>{
 function showWithoutScrollRefresh(){$("next").disabled=!canNext(state.step);dateProgress();}
 $("toArchives").addEventListener("click",()=>{if(state.receipt){renderTimeline();next(3);}});
 
-// Episode 4: archives
+// Episode 4: documentary inspection. Two dated sources and ONE non-datable myth.
+// Assign each piece to a labeled register slot. Unlike a chronological drag/drop,
+// this is not asking the player to give a date to the universal barter story.
 function renderTimeline(){
  const root=$("timelineChoices");root.replaceChildren();
- core.archives.forEach((a,i)=>{const b=make("button","timeline-choice");b.type="button";b.dataset.archive=a.id;
+ core.archives.forEach((a)=>{
+  const b=make("button","timeline-choice");b.type="button";b.dataset.archive=a.id;
+  b.setAttribute("aria-label","Classer la pièce : "+a.title+". "+a.date);
   b.append(make("span","",a.glyph),make("strong","",a.title),make("small","",a.date));
-  b.addEventListener("click",()=>{if(state.timelineDone||state.timeline.includes(a.id)||state.timeline.length===3)return;state.timeline.push(a.id);sfx("stamp");updateTimeline();});
+  b.addEventListener("click",()=>{
+   if(state.timelineDone||state.timeline.includes(a.id)||state.timeline.length===core.archiveSlots.length)return;
+   state.timeline.push(a.id);
+   $("timelineFeedback").hidden=true;
+   sfx("stamp");updateTimeline();
+  });
   root.append(b);
  });
  updateTimeline();
 }
 function updateTimeline(){
  const buttons=$("timelineChoices").querySelectorAll("button");
- buttons.forEach(b=>b.disabled=state.timelineDone||state.timeline.includes(b.dataset.archive));
+ buttons.forEach(b=>{
+  const selected=state.timeline.includes(b.dataset.archive);
+  b.disabled=state.timelineDone||selected;
+  b.classList.toggle("used",selected);
+  b.setAttribute("aria-pressed",String(selected));
+ });
  const slots=$("timelineSelected");slots.replaceChildren();
- for(let i=0;i<3;i++){const id=state.timeline[i],a=core.archives.find(v=>v.id===id);slots.append(make("span",id?"filled":"",a?a.title:"EMPLACEMENT "+(i+1)));}
- $("checkTimeline").disabled=state.timeline.length!==3||state.timelineDone;
+ core.archiveSlots.forEach((slot,i)=>{
+  const chosen=state.timeline[i],item=core.archives.find(v=>v.id===chosen);
+  const el=make("button","timeline-slot"+(chosen?" filled":""));
+  el.type="button";el.disabled=state.timelineDone||!chosen;
+  el.setAttribute("aria-label",slot.title+". "+(item?item.title+". Toucher pour retirer cette pièce.":"Aucune pièce classée."));
+  el.append(make("strong","",slot.title),make("small","",slot.hint),make("span","",item?item.title+" ×":"EN ATTENTE DE PIÈCE"));
+  if(chosen)el.addEventListener("click",()=>{
+   if(state.timelineDone)return;
+   state.timeline.splice(i,1);
+   $("timelineFeedback").hidden=true;
+   sfx("click");updateTimeline();
+  });
+  slots.append(el);
+ });
+ $("archiveStatus").textContent=state.timelineDone
+  ?"CONTRÔLE CONFORME · ARCHIVES AUTHENTIFIÉES"
+  :"PIÈCES CLASSÉES : "+state.timeline.length+" / "+core.archiveSlots.length+(state.timeline.length===3?" · Prêtes à être vérifiées.":" · Choisissez la prochaine pièce.");
+ $("checkTimeline").disabled=state.timeline.length!==core.archiveSlots.length||state.timelineDone;
  $("clearTimeline").disabled=state.timelineDone||!state.timeline.length;
 }
-$("clearTimeline").addEventListener("click",()=>{if(state.timelineDone)return;state.timeline=[];updateTimeline();});
+$("clearTimeline").addEventListener("click",()=>{
+ if(state.timelineDone)return;
+ state.timeline=[];$("timelineFeedback").hidden=true;updateTimeline();
+});
 $("checkTimeline").addEventListener("click",()=>{
  if(state.timeline.length!==3||state.timelineDone)return;
  const valid=core.checkTimeline(state.timeline);
- if(!valid){$("timelineFeedback").replaceChildren(make("strong","","ARCHIVES À RECLASSER"),make("span","","Les comptes mésopotamiens sont antérieurs aux premières pièces. Le troc universel originel n'est pas un événement historiquement datable : classez-le à la fin, comme récit à interroger."));$("timelineFeedback").hidden=false;sfx("stamp");return;}
+ if(!valid){
+  // Do not trap the player: slots stay interactive and the Reset button remains
+  // enabled. A single tap on any slot removes that document and later choices
+  // shift left, making correction possible without restarting the whole game.
+  $("timelineFeedback").replaceChildren(
+   make("strong","","ANOMALIE — CLASSEMENT NON CONFORME"),
+   make("span","","Le récit du troc universel n'est pas datable. Placez les comptes mésopotamiens dans la première case, les premières pièces frappées dans la deuxième, puis le récit du troc dans la case « non datable ». Touchez un emplacement pour le corriger.")
+  );
+  $("timelineFeedback").hidden=false;
+  $("archiveStatus").textContent="CLASSEMENT À RECTIFIER · Touchez un emplacement rempli, puis choisissez une nouvelle pièce.";
+  sfx("stamp");return;
+ }
  state.timelineDone=true;updateTimeline();
- $("timelineFeedback").replaceChildren(make("strong","","ARCHIVES RECONSTITUÉES"),make("span","","Tablettes comptables, pièces frappées, puis récit du troc universel comme catégorie critique — et non comme fait historique situé dans le temps."));
- $("timelineFeedback").hidden=false;$("archiveExtra").hidden=false;$("toAncient").hidden=false;
+ $("timelineFeedback").replaceChildren(
+  make("strong","","ARCHIVES VALIDÉES · DOCUMENTS CONFORMES"),
+  make("span","","Les comptes mésopotamiens sont antérieurs aux premières pièces frappées. Le « troc originel universel » n'est pas une période historique : c'est une hypothèse narrative à discuter.")
+ );
+ $("timelineFeedback").hidden=false;
+ $("archiveExtra").hidden=false;
+ $("toAncient").hidden=false;
  sfx("success");showWithoutScrollRefresh();
 });
 $("toAncient").addEventListener("click",()=>{if(state.timelineDone){renderAncient();next(4);}});

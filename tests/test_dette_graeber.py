@@ -29,7 +29,7 @@ class GraeberTests(unittest.TestCase):
         self.assertEqual(self.parser.scenes,[str(i) for i in range(7)])
         self.assertEqual(len(self.parser.ids),len(set(self.parser.ids)))
         for key in ("start","beginCases","caseOptions","nextCase","printReceipt","receiptPaper","timelineChoices",
-                    "checkTimeline","clearTimeline","toAncient","ancientOptions","toAudit","auditOptions",
+                    "checkTimeline","clearTimeline","archiveStatus","archiveHelp","toAncient","ancientOptions","toAudit","auditOptions",
                     "finalOptions","finalReport","replay","next","previous","sound"):
             self.assertIn(key,self.parser.ids)
 
@@ -39,6 +39,12 @@ class GraeberTests(unittest.TestCase):
             if url.startswith("#"):self.assertIn(url[1:],self.parser.ids);continue
             self.assertTrue((APP/url.split("?",1)[0].split("#",1)[0]).exists(),(tag,attr,url))
         self.assertIn("noindex,nofollow",self.html)
+        self.assertIn("touchez un emplacement rempli",self.html)
+        self.assertIn("RÉCIT NON DATABLE",self.logic)
+        self.assertIn("state.timeline.splice(i,1)",self.js)
+        self.assertIn("core.archiveSlots",self.js)
+        self.assertIn("archive-inspection",self.css)
+        self.assertIn("timeline-slot.filled",self.css)
         self.assertIn("prefers-reduced-motion",self.css)
         self.assertIn('aria-live="polite"',self.html)
         self.assertNotIn("<iframe",self.html.lower())
@@ -82,9 +88,19 @@ for(let amount=0;amount<=90;amount+=5){
 }
 assert.throws(()=>G.calculateReceipt({amount:-5}));
 assert.throws(()=>G.calculateReceipt({amount:23}));
+assert.equal(G.archiveSlots.length,3);
+assert.deepEqual(G.archiveSlots.map(s=>s.id),["oldest","recent","nondatable"]);
+assert.deepEqual(G.archiveSlots.map(s=>s.answer),G.expectedArchiveOrder);
 assert.equal(G.checkTimeline(["accounts","coins","myth"]),true);
 assert.equal(G.checkTimeline(["myth","coins","accounts"]),false);
 assert.throws(()=>G.checkTimeline(["coins","coins","myth"]));
+const perms=[
+ ["accounts","coins","myth"],["accounts","myth","coins"],
+ ["coins","accounts","myth"],["coins","myth","accounts"],
+ ["myth","accounts","coins"],["myth","coins","accounts"]
+];
+assert.equal(perms.filter(p=>G.checkTimeline(p)).length,1);
+assert.ok(G.archiveSlots[2].hint.includes("sans période historique démontrée"));
 for(const a of G.audits){
  for(const m of G.morals){
   assert.equal(G.auditOutcome(a.id,m.id).match,a.kind===m.id);

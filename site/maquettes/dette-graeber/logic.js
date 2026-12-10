@@ -39,7 +39,13 @@ const archives=[
  {id:"coins",glyph:"◉",title:"Pièces frappées",date:"VIIe siècle av. n. è.",explanation:"Premières pièces attestées en Lydie et en Ionie."},
  {id:"myth",glyph:"↔",title:"Troc universel originel",date:"Aucune date démontrée",explanation:"Hypothèse narrative, pas une étape historique universelle vérifiée."}
 ];
-const expectedArchiveOrder=["accounts","coins","myth"];
+// Two dated documentary categories, followed by a NON-DATABLE theoretical origin story.
+const archiveSlots=[
+ {id:"oldest",title:"A · SOURCE DATÉE ANCIENNE",hint:"Premier document archéologique datable",answer:"accounts"},
+ {id:"recent",title:"B · SOURCE DATÉE PLUS RÉCENTE",hint:"Autre document datable, plus tardif",answer:"coins"},
+ {id:"nondatable",title:"C · RÉCIT NON DATABLE",hint:"Affirmation sans période historique démontrée",answer:"myth"}
+];
+const expectedArchiveOrder=archiveSlots.map(s=>s.answer);
 const ancientOptions=[
  {id:"extend",title:"ACCEPTER UN NOUVEL ÉCHÉANCIER",subtitle:"La dette subsiste, mais le délai change.",
   reaction:"La famille obtient du temps supplémentaire. La dette de 60 mesures demeure dans le registre ; les difficultés peuvent revenir lors de la prochaine récolte."},
@@ -99,5 +105,5 @@ function report(caseOutcomes,receipt,endingId){
  const invoices=caseOutcomes.reduce((sum,c)=>sum+c.invoice,0)+(receipt?receipt.invoice:0)+end.extraInvoice;
  return {quantified,invoices,ending:end,summary:"Les chiffres décrivent vos décisions de jeu, pas la valeur de ces relations. Graeber invite à distinguer dette, obligation et rapport de pouvoir."};
 }
-return Object.freeze({cases,actions,archives,expectedArchiveOrder,ancientOptions,audits,morals,endings,caseOutcome,calculateReceipt,checkTimeline,auditOutcome,report});
+return Object.freeze({cases,actions,archives,archiveSlots,expectedArchiveOrder,ancientOptions,audits,morals,endings,caseOutcome,calculateReceipt,checkTimeline,auditOutcome,report});
 });
