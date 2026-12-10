@@ -10,7 +10,7 @@ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const state={step:0,unlocked:0,choices:{},decisions:[],index:0,animating:false,summary:null,taste:null,chatAnswered:false,drag:null};
 document.body.classList.add("enhanced");
 const profileById=id=>core.profiles.find(p=>p.id===id);
-const portrait=p=>"assets/"+p.id+".svg";
+const portrait=p=>"assets/"+p.id+".webp";
 function elem(tag,cls,text){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
 }

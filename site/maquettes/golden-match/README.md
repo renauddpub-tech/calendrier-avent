@@ -21,7 +21,7 @@ Hector, Rox, Malo, Gaspard, Sandy, Billie, Nino et Alban. Tous sont fictifs, gol
 ## Fichiers
 
 - `index.html` : sept écrans, 8 illustrations, informations de sources et liens du laboratoire ;
-- `assets/*.svg` : huit portraits vectoriels originaux et réutilisables ;
+- `assets/*.webp` : huit portraits originellement créés en PNG, convertis en WebP légers pour le site ; `assets/cover.webp` : collage des quatre personnages de la page d’accueil ;
 - `style.css` : identité visuelle, interface téléphonique responsive ;
 - `logic.js` : modèle de préférences, réciprocités fictives, calculs testables sans navigateur ;
 - `app.js` : progression, gestion des swipes, défilement, profils retournés, mini-test, résultats ;
@@ -37,4 +37,4 @@ node --check site/maquettes/golden-match/app.js
 node --check site/maquettes/golden-match/logic.js
 ```
 
-**Non affectée à une case datée** : la version reste dans le laboratoire du calendrier jusqu'à décision explicite.
+**Case du 10 décembre 2026** : cette maquette reste disponible dans le laboratoire. Une copie complète, avec les mêmes portraits WebP et les liens adaptés au calendrier, est publiée dans `interactive/10/` dès le 10 décembre à 00 h 00 (Europe/Paris).

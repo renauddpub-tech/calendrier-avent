@@ -16,6 +16,6 @@ Le test du karaoké oppose deux **descriptions fictives d'une même pratique** p
 
 ## Design et droits
 
-L'identité graphique GOLDEN, les portraits SVG autonomes, les décors, les personnages et les dialogues sont originaux. La direction artistique s'inscrit dans la tradition des comédies animées pour adultes à animaux anthropomorphes, sans reprendre les graphismes, personnages ou extraits d'une série protégée. Aucune image ni police tierce n'est importée.
+L'identité graphique GOLDEN, les portraits PNG originaux convertis en WebP pour le site, les décors, les personnages et les dialogues sont originaux. La direction artistique s'inscrit dans la tradition des comédies animées pour adultes à animaux anthropomorphes, sans reprendre les graphismes, personnages ou extraits d'une série protégée. Aucune image ni police tierce n'est importée.
 
 Aucun login, compte, cookie spécifique, suivi des swipes, stockage persistant ni collecte de données utilisateur n'est implémenté.

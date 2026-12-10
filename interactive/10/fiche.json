@@ -1,0 +1,20 @@
+{
+  "num": 10,
+  "title": "Le goût du match — La Distinction de Bourdieu",
+  "discipline": "Sociologie · goûts et distinction",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.webp",
+      "w": 840,
+      "h": 840,
+      "alt": "Montage de quatre golden retrievers masculins illustrés en portraits Polaroid, dans un musée, au karaoké, au salon et dans une voiture de luxe, avec une bulle sur l'habitus.",
+      "caption": "GOLDEN — Le goût du match, portraits originaux des personnages"
+    },
+    {
+      "t": "p",
+      "text": "Une application fictive de rencontres entre huit golden retrievers masculins pour découvrir comment goûts, habitus, capital culturel et distinction s'articulent dans la sociologie de Pierre Bourdieu."
+    }
+  ]
+}

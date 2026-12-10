@@ -42,11 +42,18 @@ class GoldenTests(unittest.TestCase):
             path=url.split("?",1)[0].split("#",1)[0]
             self.assertTrue((APP/path).exists(),(tag,attr,url))
         for name in BOYS:
-            svg=(APP/"assets"/(name+".svg"))
-            self.assertTrue(svg.is_file(),svg)
-            txt=svg.read_text(encoding="utf-8")
-            self.assertIn("masculin",txt)
-            self.assertIn("<svg ",txt)
+            asset=APP/"assets"/(name+".webp")
+            self.assertTrue(asset.is_file(),asset)
+            payload=asset.read_bytes()
+            self.assertEqual(payload[:4],b"RIFF")
+            self.assertEqual(payload[8:12],b"WEBP")
+        cover=APP/"assets"/"cover.webp"
+        self.assertTrue(cover.is_file())
+        self.assertEqual(cover.read_bytes()[8:12],b"WEBP")
+        self.assertEqual(list((APP/"assets").glob("*.svg")),[])
+        self.assertIn('assets/cover.webp',self.html)
+        self.assertIn('assets/hector.webp',self.html)
+        self.assertIn('"assets/"+p.id+".webp"',self.js)
         self.assertIn('href="golden-match/"',(ROOT/"site"/"maquettes"/"index.html").read_text(encoding="utf-8"))
         self.assertIn("noindex,nofollow",self.html)
         self.assertNotIn("<iframe",self.html.lower())
@@ -56,14 +63,14 @@ class GoldenTests(unittest.TestCase):
         self.assertNotIn("localStorage",self.js)
         self.assertNotIn("fetch(",self.js)
 
-    def test_sociological_disclaimers_and_no_date(self):
+    def test_sociological_disclaimers_and_release_date(self):
         self.assertIn("Bourdieu",self.html)
         self.assertIn("Peterson",self.html)
         self.assertIn("Lahire",self.html)
         self.assertIn("ta classe sociale",self.html)
         self.assertIn("rencontres entre hommes",self.html.lower())
         self.assertIn("golden retrievers masculins fictifs",self.html)
-        self.assertIn("Non affectée à une case datée",(APP/"README.md").read_text(encoding="utf-8")) 
+        self.assertIn("**Case du 10 décembre 2026**",(APP/"README.md").read_text(encoding="utf-8"))
         self.assertTrue((APP/"SOURCES.md").exists())
         self.assertTrue((APP/"README.md").exists())
 
