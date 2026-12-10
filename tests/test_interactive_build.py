@@ -378,7 +378,7 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertNotIn(11, index)
         for script in ("app.js", "logic.js", "style.css"):
             self.assertTrue((game / script).is_file())
-        for name in ("hector", "rox", "malo", "gaspard", "sandy", "billie", "nino", "alban", "cover"):
+        for name in ("hector", "rox", "malo", "gaspard", "sandro", "billie", "nino", "alban", "cover"):
             asset = game / "assets" / (name + ".webp")
             self.assertTrue(asset.is_file(), asset)
             self.assertEqual(asset.read_bytes()[8:12], b"WEBP")

@@ -7,9 +7,9 @@
   <meta name="description" content="Le goût du match : une expérience interactive inspirée de La Distinction de Pierre Bourdieu. Une application de rencontres entre golden retrievers masculins, une enquête sociologique sur les goûts.">
   <meta name="robots" content="noindex,nofollow">
   <title>Le goût du match — GOLDEN · Laboratoire Wassmas</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="logic.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="logic.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#jeu">Aller au mini-jeu</a>
@@ -51,7 +51,6 @@
               <span data-milestone="5">06 <b>Le bon goût</b></span>
               <span data-milestone="6">07 <b>La révélation</b></span>
             </div>
-            <div class="side-note"><strong>Une nuance importante :</strong> le jeu ne prétend pas identifier ta classe sociale. Il illustre des mécanismes, pas un diagnostic personnel.</div>
           </div>
         </aside>
 
@@ -62,7 +61,7 @@
             <div class="phone-inner">
               <section class="screen" data-screen="0" id="screen-0">
                 <div class="welcome-image">
-                  <img src="assets/sandy.webp" alt="Sandy, golden retriever masculin souriant au café" width="320" height="400">
+                  <img src="assets/sandro.webp?v=2" alt="Sandro, golden retriever masculin souriant au café" width="1024" height="696">
                   <div class="floating-notification">♥ 8 HOMMES AUTOUR DE TOI</div>
                 </div>
                 <div class="screen-copy">
@@ -82,7 +81,6 @@
                   <div id="choiceQuestions" class="choice-questions" aria-label="Choisir trois préférences"></div>
                   <div class="profile-progress"><span id="profileCount">0 / 3 choix</span><span id="profilePreview">L'algorithme ne sait encore presque rien.</span></div>
                   <button type="button" class="button button-pink" id="createProfile" disabled>FAIRE DÉFILER LES PROFILS →</button>
-                  <p class="tiny-note">Ces choix servent à personnaliser les rencontres fictives, pas à estimer tes ressources ni ton origine sociale.</p>
                 </div>
               </section>
 
@@ -91,7 +89,7 @@
                 <p class="swipe-instruction">Le fameux feeling. Que va-t-il se passer ?</p>
                 <div class="swipe-card-wrap">
                   <article class="swipe-card" id="swipeCard" aria-live="polite">
-                    <div class="swipe-photo"><img id="swipeImage" alt="" src="assets/hector.webp" width="320" height="400"><span class="photo-corner">GOLDEN MEMBER</span></div>
+                    <div class="swipe-photo"><img id="swipeImage" alt="" src="assets/hector.webp?v=2" width="1024" height="696"><span class="photo-corner">GOLDEN MEMBER</span></div>
                     <div class="swipe-overlay stamp-no" aria-hidden="true">PASSÉ !</div>
                     <div class="swipe-overlay stamp-yes" aria-hidden="true">LIKE !</div>
                     <div class="swipe-description">
@@ -115,7 +113,6 @@
                   <h3>It's a <em>match ?</em></h3>
                   <p id="matchesIntro">Voyons qui a également envie de faire ta connaissance.</p>
                   <div id="matchesList" class="matches-list"></div>
-                  <div class="matches-note" id="matchExplanation"></div>
                   <div class="chat-scene" id="chatScene" hidden>
                     <span class="chat-heading">UN PREMIER MESSAGE</span>
                     <div id="chatMessage" class="chat-bubble"></div>
@@ -168,7 +165,6 @@
                   <p id="finalPersonal"></p>
                   <div class="final-quote">« Tu pensais swiper au feeling. Le feeling a aussi une histoire sociale. »</div>
                   <p>Avec <strong>Pierre Bourdieu</strong>, on observe comment les préférences sont liées à la socialisation et aux rapports sociaux. Avec <strong>Richard Peterson et Roger Kern</strong>, on comprend que l'éclectisme peut lui aussi distinguer. Avec <strong>Bernard Lahire</strong>, on rappelle qu'un même individu peut cultiver des goûts contradictoires.</p>
-                  <p class="final-caveat">Ce jeu n'a pas identifié ton habitus ni ta classe sociale. Ses personnages et ses matchs sont fictifs : il propose des questions sociologiques, pas un classement des personnes.</p>
                   <div class="final-actions"><button type="button" class="button button-pink" id="restart">↻ REJOUER AUTREMENT</button><button type="button" class="button button-outline" id="seeAll">VOIR LES HUIT HOMMES</button></div>
                   <div id="allProfiles" class="cast-grid" hidden></div>
                 </div>

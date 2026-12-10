@@ -7,7 +7,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/"site"/"maquettes"/"golden-match"
-BOYS=["hector","rox","malo","gaspard","sandy","billie","nino","alban"]
+BOYS=["hector","rox","malo","gaspard","sandro","billie","nino","alban"]
 
 class HTMLCheck(HTMLParser):
     def __init__(self):
@@ -53,7 +53,7 @@ class GoldenTests(unittest.TestCase):
         self.assertEqual(list((APP/"assets").glob("*.svg")),[])
         self.assertIn('assets/cover.webp',self.html)
         self.assertIn('assets/hector.webp',self.html)
-        self.assertIn('"assets/"+p.id+".webp"',self.js)
+        self.assertIn('"assets/"+p.id+".webp?v=2"',self.js)
         self.assertIn('href="golden-match/"',(ROOT/"site"/"maquettes"/"index.html").read_text(encoding="utf-8"))
         self.assertIn("noindex,nofollow",self.html)
         self.assertNotIn("<iframe",self.html.lower())
@@ -63,11 +63,10 @@ class GoldenTests(unittest.TestCase):
         self.assertNotIn("localStorage",self.js)
         self.assertNotIn("fetch(",self.js)
 
-    def test_sociological_disclaimers_and_release_date(self):
+    def test_sociological_context_and_release_date(self):
         self.assertIn("Bourdieu",self.html)
         self.assertIn("Peterson",self.html)
         self.assertIn("Lahire",self.html)
-        self.assertIn("ta classe sociale",self.html)
         self.assertIn("rencontres entre hommes",self.html.lower())
         self.assertIn("golden retrievers masculins fictifs",self.html)
         self.assertIn("**Case du 10 décembre 2026**",(APP/"README.md").read_text(encoding="utf-8"))

@@ -16,7 +16,7 @@ Une application fictive de rencontres **entre hommes**, représentés par huit *
 
 ## Le casting masculin
 
-Hector, Rox, Malo, Gaspard, Sandy, Billie, Nino et Alban. Tous sont fictifs, golden retrievers mâles et participants à une application de rencontres entre hommes. Les personnages ont des parcours culturels parfois contradictoires pour éviter les stéréotypes de classe sociale.
+Hector, Rox, Malo, Gaspard, Sandro, Billie, Nino et Alban. Tous sont fictifs, golden retrievers mâles et participants à une application de rencontres entre hommes. Les personnages ont des parcours culturels parfois contradictoires pour éviter les stéréotypes de classe sociale.
 
 ## Fichiers
 

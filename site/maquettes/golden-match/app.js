@@ -10,7 +10,7 @@ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const state={step:0,unlocked:0,choices:{},decisions:[],index:0,animating:false,summary:null,taste:null,chatAnswered:false,drag:null};
 document.body.classList.add("enhanced");
 const profileById=id=>core.profiles.find(p=>p.id===id);
-const portrait=p=>"assets/"+p.id+".webp";
+const portrait=p=>"assets/"+p.id+".webp?v=2";
 function elem(tag,cls,text){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
 }
@@ -150,7 +150,6 @@ function renderMatches(){
    const body=elem("div");body.append(elem("strong","",p.name+", "+p.age));body.append(elem("p","",p.tags.join(" · ")));body.append(elem("span","",m.score+" goût"+(m.score>1?"s":"")+" partagé"+(m.score>1?"s":"")));
    box.append(img,body);list.append(box);
  });}
- $("matchExplanation").textContent="Cette appli fictive utilise des loisirs communs et quelques préférences de personnages pour simuler des retours de likes. Ce n'est pas une prédiction sociologique ou sentimentale.";
  const chat=$("chatScene");chat.hidden=!s.mutual.length;
  $("chatAnswer").hidden=true;state.chatAnswered=false;
  if(s.mutual.length){const p=profileById(s.mutual[0].id);$("chatMessage").textContent=p.name+" : « "+p.chat+" »";$("chatChoices").hidden=false;}
