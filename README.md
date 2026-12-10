@@ -17,6 +17,7 @@ Chaque fiche possède un `fiche.json` (`format: "interactive"`) et un lien de re
 
 ## Nouveaux mini-jeux en laboratoire
 
+- **Tu me dois quoi ? — Le Bureau des dettes** : `site/maquettes/dette-graeber/`, mini-jeu autonome en sept scènes fondé sur la fiche Graeber (anthropologie) : services rendus, facture interactive, archives du troc et du crédit, dette antique, audit des trois logiques morales et dernière décision. Direction artistique bureaucratie rétrofuturiste, moteur de choix testable et sons optionnels. **Maquette hors calendrier, sans date de déblocage.**
 - **Le goût du match / GOLDEN** : `site/maquettes/golden-match/`, prototype jouable conservé ; **case du 10 décembre 2026** : `interactive/10/`. Huit golden retrievers masculins illustrés, portraits créés en PNG puis optimisés en WebP, collage original, swipes, préférences, révélations sur l’habitus, la distinction et le capital culturel. Le contenu chiffré du jour 10 est remplacé par le jeu lors de la publication.
 - **The Great Goat Show / Monty Hall** : `site/maquettes/monty-hall/`, maquette jouable conservée pour les tests ; son édition principale est affectée à la case du 9 décembre. Jeu télévisé psychédélique 1970, choix de portes, gagnants révélés, duel statistique de 100 manches, finale de 100 portes et variante de l'animateur ignorant. Moteur mathématique isolé dans `math.js`, tests et documentation dans `tests/test_monty_show.py` et `SOURCES.md`.
 
