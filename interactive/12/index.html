@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f2e9">
-  <meta name="description" content="Trois documents pour comprendre comment la Lavender Scare a transformé un préjugé en procédure de sécurité.">
+  <meta name="description" content="Préside une commission d’enquête ou défends un employé fédéral pendant la Lavender Scare.">
   <title>La pièce manquante · 12 décembre</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
@@ -22,15 +22,16 @@
   </header>
 
   <main class="workspace" id="experience">
-    <aside class="file" id="file" aria-label="Dossier de l’enquête" hidden>
-      <div class="file-tab">Dossier fédéral</div>
+    <aside class="file" id="file" aria-label="Dossier de l’audition" hidden>
+      <div class="file-tab">Affaire Mercer</div>
       <div class="file-sheet">
-        <p class="eyebrow file-place">Washington · Guerre froide</p>
+        <p class="eyebrow file-place" id="file-role">Commission d’enquête</p>
         <p class="stamp">Risque pour la sécurité</p>
         <ol class="file-index">
-          <li data-file-step="2"><span>1950</span> Rapport du Sénat</li>
-          <li data-file-step="3"><span>1953</span> Décret 10450</li>
-          <li data-file-step="4"><span>1957</span> Rapport de la Marine</li>
+          <li data-file-step="2">Ouverture de l’audition</li>
+          <li data-file-step="3">Pièces de l’administration</li>
+          <li data-file-step="4">Rapport de la Marine</li>
+          <li data-file-step="5" id="file-last">Procès-verbal</li>
         </ol>
       </div>
     </aside>
@@ -40,12 +41,19 @@
         <div class="intro-copy">
           <p class="eyebrow">12 décembre · Histoire politique</p>
           <h1 id="title-1" tabindex="-1">La pièce<br> manquante</h1>
-          <p class="intro-lead">Dans les États-Unis de la guerre froide, des fonctionnaires sont écartés en raison de leur homosexualité, réelle ou supposée. L’administration invoque la sécurité nationale.</p>
-          <p class="intro-question">Sur quelles preuves ?</p>
-          <div class="intro-actions">
-            <button type="button" class="button" data-go="2" id="open-file">Ouvrir le dossier <span aria-hidden="true">→</span></button>
-            <span class="duration">Environ 3 min</span>
+          <p class="intro-lead">Washington, 1957. Une commission examine l’habilitation de Daniel Mercer, employé fédéral. Tout part d’un signalement sur sa vie privée. L’issue peut lui coûter son poste.</p>
+          <p class="intro-question">Quel rôle veux-tu jouer ?</p>
+          <div class="role-options">
+            <button type="button" class="role-option role-judge" data-role="judge" aria-labelledby="role-judge-label" aria-describedby="role-judge-desc">
+              <strong id="role-judge-label">Jouer le juge</strong>
+              <span id="role-judge-desc">Préside la commission, interroge le dossier et rends un avis.</span>
+            </button>
+            <button type="button" class="role-option" data-role="accused" aria-labelledby="role-accused-label" aria-describedby="role-accused-desc">
+              <strong id="role-accused-label">Jouer l’accusé</strong>
+              <span id="role-accused-desc">Incarne Daniel Mercer, demande les preuves et présente ta défense.</span>
+            </button>
           </div>
+          <p class="intro-note">Audition et personnage fictifs. Rapports et décret historiques.</p>
           <noscript><p>Active JavaScript pour ouvrir le dossier. <a href="https://www.archives.gov/publications/prologue/2016/summer/lavender.html">Lire l’histoire de la Lavender Scare</a>.</p></noscript>
         </div>
         <div class="folder-visual" aria-hidden="true">
@@ -66,93 +74,98 @@
       </section>
 
       <section class="scene sheet" data-scene="2" aria-labelledby="title-2" hidden>
-        <p class="eyebrow">15 décembre 1950 · Rapport du Sénat</p>
-        <h2 id="title-2" tabindex="-1">Remonter le raisonnement</h2>
-        <p class="lead">Une commission du Sénat, présidée par Clyde Hoey, présente les fonctionnaires homosexuels comme particulièrement vulnérables au chantage. Examine comment elle en fait un risque pour l’État.</p>
-        <ol class="reasoning" aria-label="Raisonnement de la commission">
-          <li>
-            <p class="reason">Orientation sexuelle supposée</p>
-            <button type="button" class="link-button connector" aria-expanded="false" aria-controls="link-1" data-examine><span aria-hidden="true">↓</span> Examiner le lien 1</button>
-            <p class="annotation" id="link-1" hidden>La commission suppose qu’une révélation pourrait servir de moyen de pression.</p>
-          </li>
-          <li>
-            <p class="reason">Vulnérabilité présumée au chantage</p>
-            <button type="button" class="link-button connector" aria-expanded="false" aria-controls="link-2" data-examine><span aria-hidden="true">↓</span> Examiner le lien 2</button>
-            <p class="annotation" id="link-2" hidden>Le rapport ne cite aucun cas où un agent fédéral a cédé à un chantage lié à son orientation sexuelle.</p>
-          </li>
-          <li><p class="reason">Risque présumé pour l’État</p></li>
-        </ol>
-        <div class="evidence" id="hoey-evidence" hidden>
-          <p class="eyebrow">Preuve du risque</p>
-          <p>Non établie dans ce rapport.</p>
+        <p class="eyebrow">Washington, 1957 · Ouverture de l’audition</p>
+        <h2 id="title-2" tabindex="-1">Pourquoi Mercer est-il convoqué ?</h2>
+        <p class="lead" data-role-copy="opening"></p>
+        <div class="statement">
+          <p class="eyebrow">Agent chargé de l’enquête</p>
+          <blockquote>« Une note au dossier évoque les fréquentations privées de M. Mercer et suppose qu’il est homosexuel. Nous examinons le maintien de son habilitation. »</blockquote>
         </div>
-        <nav class="scene-nav" aria-label="Navigation dans le dossier">
-          <button type="button" class="link-button" data-go="1"><span aria-hidden="true">←</span> Retour</button>
-          <button type="button" class="button" id="to-order" data-go="3" hidden>Lire le décret de 1953 <span aria-hidden="true">→</span></button>
+        <div class="actions-list" id="questions" aria-label="Questions à poser"></div>
+        <div class="transcript" id="transcript" role="log" aria-label="Échanges pendant l’audition"></div>
+        <nav class="scene-nav" aria-label="Navigation dans l’audition">
+          <button type="button" class="link-button" data-go="1"><span aria-hidden="true">←</span> Choisir un rôle</button>
+          <button type="button" class="button" id="to-exhibits" data-go="3" hidden>Examiner les pièces <span aria-hidden="true">→</span></button>
         </nav>
-        <p class="source"><a href="https://teachinglegalhistory.unl.edu/s/oer/item/1332" target="_blank" rel="noopener">Source · Rapport Hoey et transcription <span aria-hidden="true">↗</span></a></p>
       </section>
 
       <section class="scene sheet" data-scene="3" aria-labelledby="title-3" hidden>
-        <p class="eyebrow">27 avril 1953 · Décret présidentiel 10450</p>
-        <h2 id="title-3" tabindex="-1">Voir la règle s’écrire</h2>
-        <p class="lead">Le président Eisenhower signe un décret sur la sécurité de l’emploi fédéral. Dans l’extrait, sélectionne l’expression qui a servi à viser les personnes soupçonnées d’homosexualité.</p>
-        <div class="order-grid">
-          <div class="document">
-            <p class="eyebrow">Article 8 · Extrait traduit</p>
-            <p>« […] consommation habituelle et excessive d’alcool, toxicomanie, <button type="button" class="term" id="order-term" aria-controls="category-value" aria-expanded="false">perversion sexuelle</button>. »</p>
-            <p class="original" lang="en">Original&nbsp;: sexual perversion</p>
-          </div>
-          <div class="document form">
-            <p class="eyebrow">Formulaire · Reconstitution</p>
-            <p class="form-label">Catégorie relevée</p>
-            <div class="form-value"><span id="category-value" hidden>« perversion sexuelle »</span></div>
-          </div>
+        <p class="eyebrow">Audition · Pièces de l’administration</p>
+        <h2 id="title-3" tabindex="-1">Sur quoi repose l’enquête ?</h2>
+        <p class="lead" data-role-copy="exhibits"></p>
+        <div class="exhibits">
+          <details data-exhibit>
+            <summary><span class="eyebrow">Pièce A · 1950</span><strong>Rapport Hoey, Sénat</strong></summary>
+            <div class="exhibit-body">
+              <p>La commission sénatoriale invoque la vulnérabilité au chantage pour classer les personnes homosexuelles parmi les risques de sécurité. Elle ne cite aucun cas où un agent fédéral a cédé à un chantage lié à son orientation sexuelle.</p>
+              <p class="exhibit-note" data-role-copy="hoeyNote"></p>
+              <p class="source"><a href="https://teachinglegalhistory.unl.edu/s/oer/item/1332" target="_blank" rel="noopener">Source · Rapport Hoey et transcription <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </details>
+          <details data-exhibit>
+            <summary><span class="eyebrow">Pièce B · 1953</span><strong>Décret présidentiel 10450</strong></summary>
+            <div class="exhibit-body">
+              <p>Le texte range la « perversion sexuelle » parmi les éléments examinés lors d’une enquête de sécurité. Les agences fédérales se servent de cette catégorie pour enquêter sur des personnes soupçonnées d’homosexualité et les écarter.</p>
+              <p class="exhibit-note" data-role-copy="orderNote"></p>
+              <p class="source"><a href="https://www.archives.gov/federal-register/codification/executive-order/10450.html" target="_blank" rel="noopener">Source · National Archives, décret 10450, § 8 <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </details>
         </div>
-        <p class="annotation" id="order-result" hidden>Les agences fédérales se servent de cette catégorie pour enquêter sur des personnes soupçonnées d’homosexualité et les écarter.</p>
-        <nav class="scene-nav" aria-label="Navigation dans le dossier">
+        <nav class="scene-nav" aria-label="Navigation dans l’audition">
           <button type="button" class="link-button" data-go="2"><span aria-hidden="true">←</span> Retour</button>
-          <button type="button" class="button" data-go="4" id="to-navy" hidden>Ouvrir le rapport de la Marine <span aria-hidden="true">→</span></button>
+          <button type="button" class="button" id="to-navy" data-go="4" hidden>Passer au rapport de la Marine <span aria-hidden="true">→</span></button>
         </nav>
-        <p class="source"><a href="https://www.archives.gov/federal-register/codification/executive-order/10450.html" target="_blank" rel="noopener">Source · National Archives, décret 10450, § 8 <span aria-hidden="true">↗</span></a></p>
       </section>
 
       <section class="scene sheet" data-scene="4" aria-labelledby="title-4" hidden>
-        <p class="eyebrow">1957 · Rapport Crittenden</p>
-        <h2 id="title-4" tabindex="-1">Comparer les rapports</h2>
-        <p class="lead">Un rapport de la Marine américaine réexamine l’argument du risque pour la sécurité.</p>
-        <button type="button" class="button compare" id="compare" aria-expanded="false" aria-controls="comparison">Comparer au rapport du Sénat <span aria-hidden="true">↓</span></button>
+        <p class="eyebrow">Audition · Rapport Crittenden, 1957</p>
+        <h2 id="title-4" tabindex="-1">Que dit le rapport de la Marine ?</h2>
+        <p class="lead" data-role-copy="navy"></p>
+        <button type="button" class="button button-outline compare" id="navy-request" aria-expanded="false" aria-controls="comparison" data-role-copy="navyRequest"></button>
         <div id="comparison" hidden>
-          <div class="comparison-grid">
-            <div class="document">
-              <p class="eyebrow">1950 · Rapport du Sénat</p>
-              <p>La commission considère les personnes homosexuelles comme un risque pour la sécurité.</p>
-              <p class="original">Résumé de la position de la commission</p>
-            </div>
-            <div class="document document-navy">
-              <p class="eyebrow">1957 · Rapport de la Marine</p>
-              <blockquote>« L’idée que les homosexuels présentent nécessairement un risque pour la sécurité persiste sans fondement solide dans les faits. »</blockquote>
-              <p class="original">Citation traduite</p>
-            </div>
+          <div class="statement historical">
+            <p class="eyebrow">Pièce C · Rapport Crittenden</p>
+            <blockquote>« L’idée que les homosexuels présentent nécessairement un risque pour la sécurité persiste sans fondement solide dans les faits. »</blockquote>
+            <p class="original">Citation traduite</p>
           </div>
           <p class="comparison-note">Le rapport de la Marine conteste l’idée d’un risque systématique. La politique d’exclusion militaire se poursuit.</p>
           <div class="evidence">
-            <p class="eyebrow">Preuve d’un risque systématique</p>
-            <p>Non établie par les pièces consultées.</p>
+            <p class="eyebrow">Dossier Mercer · Incident de sécurité</p>
+            <p>Aucun incident consigné dans les pièces de l’audition.</p>
           </div>
+          <p class="source"><a href="https://www.gao.gov/assets/nsiad-92-98.pdf" target="_blank" rel="noopener">Source · Rapport Crittenden, cité par le GAO, p. 4 <span aria-hidden="true">↗</span></a></p>
         </div>
-        <nav class="scene-nav" aria-label="Navigation dans le dossier">
+        <nav class="scene-nav" aria-label="Navigation dans l’audition">
           <button type="button" class="link-button" data-go="3"><span aria-hidden="true">←</span> Retour</button>
-          <button type="button" class="button" data-go="5" id="to-kameny" hidden>Suivre Franklin Kameny <span aria-hidden="true">→</span></button>
+          <button type="button" class="button" id="to-decision" data-go="5" hidden data-role-copy="toDecision"></button>
         </nav>
-        <p class="source"><a href="https://www.gao.gov/assets/nsiad-92-98.pdf" target="_blank" rel="noopener">Source · Rapport Crittenden, cité par le GAO, p. 4 <span aria-hidden="true">↗</span></a></p>
       </section>
 
-      <section class="scene story" data-scene="5" aria-labelledby="title-5" hidden>
-        <p class="eyebrow">De l’exclusion à la contestation</p>
-        <h2 id="title-5" tabindex="-1">Franklin Kameny</h2>
+      <section class="scene sheet" data-scene="5" aria-labelledby="title-5" hidden>
+        <p class="eyebrow">Audition · Procès-verbal</p>
+        <h2 id="title-5" tabindex="-1" data-role-copy="decisionTitle"></h2>
+        <p class="lead" data-role-copy="decisionIntro"></p>
+        <div class="actions-list" id="decisions" aria-label="Choix pour la clôture de l’audition"></div>
+        <div class="statement" id="record" hidden>
+          <p class="eyebrow" data-role-copy="recordLabel"></p>
+          <p id="record-text"></p>
+        </div>
+        <nav class="scene-nav" aria-label="Navigation dans l’audition">
+          <button type="button" class="link-button" data-go="4"><span aria-hidden="true">←</span> Retour</button>
+          <button type="button" class="button" id="to-verdict" data-go="6" hidden>Lire l’issue de l’audition <span aria-hidden="true">→</span></button>
+        </nav>
+      </section>
+
+      <section class="scene story closing" data-scene="6" aria-labelledby="title-6" hidden>
+        <p class="eyebrow">Affaire Mercer · Issue de l’audition fictive</p>
+        <h2 id="title-6" tabindex="-1"></h2>
+        <p class="lead" id="verdict-text"></p>
+        <p class="closing-question">Quand une révélation peut coûter un emploi, d’où vient le pouvoir de faire chanter ?</p>
+
+        <h3 class="historical-heading">Dans les archives · Franklin Kameny</h3>
+        <p>L’astronome Franklin Kameny a vécu une exclusion bien réelle et l’a contestée.</p>
         <div class="timeline">
-          <details open>
+          <details>
             <summary><time datetime="1957">1957</time><span>Le licenciement</span></summary>
             <p>Astronome à l’<span lang="en">Army Map Service</span>, Franklin Kameny est licencié en raison de son homosexualité.</p>
           </details>
@@ -171,27 +184,17 @@
             </figure>
           </details>
         </div>
-        <nav class="scene-nav" aria-label="Navigation dans le dossier">
-          <button type="button" class="link-button" data-go="4"><span aria-hidden="true">←</span> Retour</button>
-          <button type="button" class="button" data-go="6">Voir le bilan <span aria-hidden="true">→</span></button>
-        </nav>
-        <p class="source"><a href="https://www.archives.gov/research/lgbt/protest-reform" target="_blank" rel="noopener">Sources · National Archives <span aria-hidden="true">↗</span></a><a href="https://www.govinfo.gov/content/pkg/USREPORTS-365/pdf/USREPORTS-365-BackMatter-3.pdf#page=43" target="_blank" rel="noopener">Décision de la Cour suprême <span aria-hidden="true">↗</span></a></p>
-      </section>
-
-      <section class="scene story closing" data-scene="6" aria-labelledby="title-6" hidden>
-        <p class="eyebrow">Bilan · La Lavender Scare</p>
-        <h2 id="title-6" tabindex="-1">D’où vient le pouvoir de faire chanter ?</h2>
-        <p class="lead">Révéler l’homosexualité d’un agent pouvait lui coûter son poste. Qui donnait au maître chanteur ce pouvoir ?</p>
         <dl class="milestones">
           <div><dt>1975</dt><dd>La Commission de la fonction publique abandonne l’orientation sexuelle comme motif d’exclusion.</dd></div>
           <div><dt>1995</dt><dd>Un décret interdit la discrimination liée à l’orientation sexuelle dans l’octroi des habilitations de sécurité.</dd></div>
         </dl>
         <nav class="scene-nav final-nav" aria-label="Suite du parcours">
           <button type="button" class="link-button" data-go="5"><span aria-hidden="true">←</span> Retour</button>
+          <button type="button" class="button button-outline" id="switch-role"></button>
           <button type="button" class="button button-outline" data-go="7">Combien de vies ?</button>
           <a class="button" href="../../#case-12">Revenir au calendrier <span aria-hidden="true">→</span></a>
         </nav>
-        <p class="source"><a href="https://www.archives.gov/research/lgbt/federal-employment" target="_blank" rel="noopener">Source · National Archives, emploi fédéral <span aria-hidden="true">↗</span></a></p>
+        <p class="source"><a href="https://www.archives.gov/research/lgbt/protest-reform" target="_blank" rel="noopener">Sources · National Archives <span aria-hidden="true">↗</span></a><a href="https://www.govinfo.gov/content/pkg/USREPORTS-365/pdf/USREPORTS-365-BackMatter-3.pdf#page=43" target="_blank" rel="noopener">Décision de la Cour suprême <span aria-hidden="true">↗</span></a></p>
       </section>
 
       <section class="scene story drawer" data-scene="7" aria-labelledby="title-7" hidden>
