@@ -1,0 +1,20 @@
+{
+  "num": 12,
+  "title": "La pièce manquante — La peur violette",
+  "discipline": "Histoire politique",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.webp",
+      "w": 840,
+      "h": 840,
+      "alt": "Une chemise kraft portant la mention Dossier fédéral et le tampon violet Risque pour la sécurité.",
+      "caption": "La pièce manquante, une enquête sur la Lavender Scare."
+    },
+    {
+      "t": "p",
+      "text": "Trois pièces à examiner pour comprendre comment la Lavender Scare a transformé un préjugé en procédure de sécurité."
+    }
+  ]
+}
