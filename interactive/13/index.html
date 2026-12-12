@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21171e">
+  <meta name="description" content="Une animation sur Judy Garland, le camp et la façon dont un public s’approprie une star.">
+  <title>Le public entre en scène · 13 décembre · Wassmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stage.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="calendar" href="../../#case-13" aria-label="Retour au calendrier, case 13"><span aria-hidden="true">←</span> Calendrier</a>
+    <span class="date">13 décembre</span>
+    <button id="sound" type="button" class="sound" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <span id="sound-label">Son coupé</span></button>
+  </header>
+  <main id="jeu" class="layout">
+    <figure id="theatre" class="theatre" data-screen="1">
+      <div id="picture" class="picture">
+        <img id="cover" src="assets/cover.webp" width="960" height="640" alt="Une chanteuse salue dans la lumière. Une main lui répond depuis le public.">
+        <canvas id="stage" width="780" height="520" role="img" aria-label="Une chanteuse s’avance vers un micro, marque une pause puis salue." hidden></canvas>
+        <p id="intertitle" class="intertitle" hidden>1950 <span>La MGM renvoie Judy Garland</span></p>
+      </div>
+      <figcaption class="stage-caption">
+        <span id="stage-label">Illustration originale</span>
+        <span id="comparison-label" hidden>Salut de scène <span aria-hidden="true">/</span> Reprise drag</span>
+        <button id="frame-next" class="text-button" type="button" hidden>Pose suivante</button>
+      </figcaption>
+    </figure>
+
+    <div class="programme">
+      <p class="programme-title">Les madones des gays</p>
+      <div class="progress" id="progress" hidden>
+        <span id="progress-label">Scène 1 sur 6</span>
+        <progress id="progress-bar" aria-labelledby="progress-label" value="1" max="6"></progress>
+      </div>
+
+      <section id="scene-1" data-scene="1" aria-labelledby="title-1">
+        <h1 id="title-1" tabindex="-1">Le public<br><em>entre en scène</em></h1>
+        <p class="lede">Regarde son salut.</p>
+        <button class="primary" id="start" type="button">Ouvrir le rideau <span aria-hidden="true">→</span></button>
+        <noscript><p>Active JavaScript pour jouer. <a href="fiche.html">Lire la fiche</a>.</p></noscript>
+        <div id="first-choice" hidden>
+          <fieldset>
+            <legend>Qu’as-tu remarqué en premier ?</legend>
+            <div class="choices" id="observations">
+              <button type="button" aria-pressed="false">La pause avant le salut</button>
+              <button type="button" aria-pressed="false">L’assurance du geste</button>
+              <button type="button" aria-pressed="false">Le sérieux du regard</button>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="secondary" id="first-replay">Revoir le salut</button>
+            <button type="button" class="primary" data-go="2" id="past-next" disabled>Continuer <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-2" data-scene="2" aria-labelledby="title-2" hidden>
+        <h2 id="title-2" tabindex="-1">Que change ce qu’on sait d’elle ?</h2>
+        <p>Place la carte avant le salut, puis regarde la scène une deuxième fois.</p>
+        <div class="splice">
+          <button type="button" class="archive-card" id="bio-card" draggable="true" aria-label="Insérer la carte 1950 — La MGM renvoie Judy Garland"><span>1950</span> La MGM renvoie Judy Garland</button>
+          <div id="drop-zone" class="drop-zone" aria-hidden="true">Avant le salut</div>
+        </div>
+        <div id="bio-details" hidden>
+          <p class="note">En 1950, la MGM renvoie Judy Garland. Elle continue de chanter. Pour certains admirateurs gays, connaître les épreuves qu’elle a traversées change la façon de la regarder. La pause avant le salut peut alors prendre l’allure d’un moment où elle rassemble ses forces.</p>
+          <div class="actions">
+            <button type="button" class="secondary" id="bio-replay">Rejouer avec la carte</button>
+            <button type="button" class="primary" data-go="3">Passer à la reprise <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-3" data-scene="3" aria-labelledby="title-3" hidden>
+        <h2 id="title-3" tabindex="-1">Rejoue le salut.</h2>
+        <fieldset>
+          <legend>Choisis le détail que tu veux accentuer.</legend>
+          <div class="choices" id="performances">
+            <button type="button" data-pose="look" aria-pressed="false">Prolonger le regard</button>
+            <button type="button" data-pose="sweep" aria-pressed="false">Amplifier le geste</button>
+            <button type="button" data-pose="bow" aria-pressed="false">Retarder la révérence</button>
+          </div>
+        </fieldset>
+        <p id="pose-note" class="note" aria-live="polite" hidden></p>
+        <div id="drag-details" hidden>
+          <p>Cette façon de jouer avec le sérieux d’une image, jusqu’à la rendre drôle et parfois touchante, est une forme de <em>camp</em>.</p>
+          <div class="actions">
+            <button type="button" class="secondary" id="compare">Comparer les deux saluts</button>
+            <button type="button" class="primary" data-go="4">Passer dans la salle <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-4" data-scene="4" aria-labelledby="title-4" hidden>
+        <h2 id="title-4" tabindex="-1">Qu’est-ce que le public a fait de Garland ?</h2>
+        <p>Ouvre les trois cartes.</p>
+        <div class="archive-list" id="archive-list">
+          <details class="ticket">
+            <summary><span class="card-kind">Un rôle</span> Dorothy</summary>
+            <p>En 1939, Judy Garland joue Dorothy dans <em>Le Magicien d’Oz</em>. La jeune fille quitte le Kansas et découvre un autre monde. Ce personnage devient l’une des références que des admirateurs de Garland partagent.</p>
+          </details>
+          <details class="code">
+            <summary><span class="card-kind">Un code</span> « Friend of Dorothy »</summary>
+            <p>L’expression « ami de Dorothy » a servi à certains hommes gays pour se reconnaître discrètement. Le lien avec le personnage joué par Garland est l’une des pistes pour expliquer son origine.</p>
+          </details>
+          <details class="bulletin">
+            <summary><span class="card-kind">Un article</span> Birmingham, 1973</summary>
+            <p>Le bulletin du Gay Liberation Front de Birmingham publie un article de fan sur Garland. Des lecteurs demandent ce qu’elle fait dans une publication gay. La place de la chanteuse fait déjà débat au sein du public qui s’en réclame.</p>
+          </details>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" data-go="5" id="review-next" disabled>Revoir les montages <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="scene-5" data-scene="5" aria-labelledby="title-5" hidden>
+        <h2 id="title-5" tabindex="-1">Qu’est-ce que tu remarques maintenant ?</h2>
+        <p>Au premier passage, tu avais choisi « <span id="earlier-observation"></span> ».</p>
+        <div class="choices montage" id="montages" role="group" aria-label="Versions du salut">
+          <button type="button" data-clip="base" aria-pressed="true">Premier salut</button>
+          <button type="button" data-clip="bio" aria-pressed="false">Après 1950</button>
+          <button type="button" data-clip="drag" aria-pressed="false">Reprise drag</button>
+          <button type="button" data-clip="wide" aria-pressed="false">Vu de la salle</button>
+        </div>
+        <div class="actions"><button type="button" class="primary" data-go="6">Dernier plan <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section id="scene-6" data-scene="6" aria-labelledby="title-6" hidden>
+        <h2 id="title-6" tabindex="-1">Le projecteur se tourne vers la salle.</h2>
+        <p>Pour comprendre la place de Judy Garland dans certains milieux gays masculins, Richard Dyer a étudié ses rôles et ses prestations, mais aussi ce que ses admirateurs en disaient et en faisaient. Ils pouvaient se reconnaître dans son parcours, reprendre ses gestes ou se reconnaître entre eux grâce à une référence commune.</p>
+        <p>Sur une piste de danse, la même question se pose quand la salle reprend « I Will Survive ». Qu’est-ce que les gens chantent ensemble, au-delà des paroles ?</p>
+        <div class="actions">
+          <a class="primary" href="fiche.html">Lire la fiche <span aria-hidden="true">→</span></a>
+          <button type="button" class="secondary" id="restart">Rejouer</button>
+        </div>
+        <button type="button" class="text-button epilogue" data-go="bonus">Deux dates, une légende <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="scene-bonus" data-scene="bonus" aria-labelledby="title-bonus" hidden>
+        <h2 id="title-bonus" tabindex="-1">Deux dates, une légende</h2>
+        <div class="dates">
+          <p><time datetime="1969-06-27">27 juin 1969</time> Obsèques de Judy Garland à New York.</p>
+          <p><time datetime="1969-06-28">28 juin 1969</time> Aux premières heures, début du soulèvement de Stonewall.</p>
+        </div>
+        <fieldset>
+          <legend>Que permettent d’établir ces deux dates ?</legend>
+          <div class="choices" id="evidence">
+            <button type="button" data-answer="chronology" aria-pressed="false">Les événements se suivent à quelques heures d’intervalle.</button>
+            <button type="button" data-answer="causality" aria-pressed="false">Le deuil des fans a déclenché le soulèvement.</button>
+          </div>
+        </fieldset>
+        <p id="evidence-note" class="note" aria-live="polite" hidden></p>
+        <div class="actions"><button type="button" class="secondary" data-go="6">← Revenir au dernier plan</button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

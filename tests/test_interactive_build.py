@@ -38,7 +38,7 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        for day in (4, 5, 6, 8, 9, 10, 11, 12):
+        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13):
             number = f"{day:02d}"
             shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
@@ -99,7 +99,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        for day in (4, 5, 6, 8, 9, 10, 11, 12):
+        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13):
             (cls.base / "content" / f"{day:02d}.enc").write_bytes(
                 LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
             )
@@ -433,6 +433,14 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertEqual(page.count('data-scene="'), 7)
         self.assertIn('href="../../#case-12"', page)
         self.assertEqual((game / index[12]["cover"]).read_bytes()[8:12], b"WEBP")
+        self.assertFalse((self.output / "days" / "13").exists())
+
+    def test_december_13_opens_theatre_on_its_own_day(self):
+        index = self.build("20261213", [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+        self.assert_new_interactive_day(12, index[12])
+        self.assert_new_interactive_day(13, index[13])
+        self.assertEqual(index[13]["title"], "Le public entre en scène — Les madones des gays")
+        self.assertEqual(index[13]["cover"], "assets/cover.webp")
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
     def test_day_09_javascript_syntax(self):

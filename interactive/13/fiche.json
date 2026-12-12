@@ -1,0 +1,20 @@
+{
+  "num": 13,
+  "title": "Le public entre en scène — Les madones des gays",
+  "discipline": "Études culturelles",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "assets/cover.webp",
+      "w": 960,
+      "h": 640,
+      "alt": "Dans un petit théâtre, une chanteuse salue sous un projecteur ambré. Au premier rang, une main lui répond.",
+      "caption": "Le public entre en scène"
+    },
+    {
+      "t": "p",
+      "text": "Rejoue le même salut sous plusieurs angles et découvre ce que les publics ont fait de Judy Garland."
+    }
+  ]
+}
