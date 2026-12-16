@@ -1,0 +1,20 @@
+{
+  "num": 16,
+  "title": "Vous avez une question pour Jocelyn ?",
+  "discipline": "Histoire des sciences",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "media/bell-cut.webp",
+      "w": 740,
+      "h": 863,
+      "alt": "Jocelyn Bell tenant un relevé du radiotélescope.",
+      "caption": "Vous avez une question pour Jocelyn ?"
+    },
+    {
+      "t": "p",
+      "text": "Repère le premier pulsar aux côtés de Jocelyn Bell, puis choisis les questions qui composeront ta une."
+    }
+  ]
+}
