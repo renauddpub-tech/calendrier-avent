@@ -1,6 +1,7 @@
 """Static site, interactive contract and mathematical correctness for Monty Hall."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import unittest
@@ -69,10 +70,11 @@ class MontyShowTests(unittest.TestCase):
         self.assertIn("eligible=result.eligible",self.js)
         self.assertIn("state.sound=false",self.js)
 
-    def test_public_preview_without_advent_assignment(self):
+    def test_public_preview_and_december_09_assignment(self):
         self.assertIn('href="monty-hall/"',(ROOT/"site"/"maquettes"/"index.html").read_text(encoding="utf-8"))
-        self.assertFalse((ROOT/"interactive"/"17"/"fiche.json").exists(),
-                         "The Monty Hall show has not been assigned to a day")
+        edition = json.loads((ROOT / "interactive" / "09" / "fiche.json").read_text(encoding="utf-8"))
+        self.assertEqual(edition["num"], 9)
+        self.assertIn("Monty Hall", edition["title"])
         self.assertTrue((GAME/"SOURCES.md").exists())
         self.assertTrue((GAME/"README.md").exists())
 

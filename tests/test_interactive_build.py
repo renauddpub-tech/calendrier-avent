@@ -38,7 +38,7 @@ class InteractiveBuildTests(unittest.TestCase):
         # Copy only the public site, replacement edition and script under test.
         # In particular, never copy content/, _site/ or credential files.
         shutil.copytree(REPO_ROOT / "site", cls.base / "site")
-        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13):
+        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13, 17):
             number = f"{day:02d}"
             shutil.copytree(REPO_ROOT / "interactive" / number, cls.base / "interactive" / number)
         (cls.base / "scripts").mkdir()
@@ -99,7 +99,7 @@ class InteractiveBuildTests(unittest.TestCase):
 
         # Decrypting this deliberately invalid legacy archive must fail. A
         # successful release of day 04 therefore exercises its replacement.
-        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13):
+        for day in (4, 5, 6, 8, 9, 10, 11, 12, 13, 17):
             (cls.base / "content" / f"{day:02d}.enc").write_bytes(
                 LEGACY_MARKER + f"\nINVALID_ARCHIVE_{day}\n".encode()
             )
@@ -434,6 +434,14 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertIn('href="../../#case-12"', page)
         self.assertEqual((game / index[12]["cover"]).read_bytes()[8:12], b"WEBP")
         self.assertFalse((self.output / "days" / "13").exists())
+
+    def test_sous_le_vent_opens_on_december_17(self):
+        earlier = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        self.build("20261216", earlier)
+        self.assertFalse((self.output / "days" / "17").exists())
+        index = self.build("20261217", earlier + [17])
+        self.assert_new_interactive_day(17, index[17])
+        self.assertEqual(index[17]["title"], "Sous le vent")
 
     def test_december_13_opens_theatre_on_its_own_day(self):
         index = self.build("20261213", [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
