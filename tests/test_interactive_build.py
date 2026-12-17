@@ -435,11 +435,12 @@ class InteractiveBuildTests(unittest.TestCase):
         self.assertEqual((game / index[12]["cover"]).read_bytes()[8:12], b"WEBP")
         self.assertFalse((self.output / "days" / "13").exists())
 
-    def test_sous_le_vent_opens_on_december_17(self):
-        earlier = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
-        self.build("20261216", earlier)
+    def test_sous_le_vent_locked_on_december_16(self):
+        self.build("20261216", [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
         self.assertFalse((self.output / "days" / "17").exists())
-        index = self.build("20261217", earlier + [17])
+
+    def test_sous_le_vent_opens_on_december_17(self):
+        index = self.build("20261217", [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17])
         self.assert_new_interactive_day(17, index[17])
         self.assertEqual(index[17]["title"], "Sous le vent")
 
