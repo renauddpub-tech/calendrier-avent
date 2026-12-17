@@ -1,0 +1,20 @@
+{
+  "num": 17,
+  "title": "Sous le vent",
+  "discipline": "Sociologie et géographie urbaine",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.png",
+      "w": 480,
+      "h": 288,
+      "alt": "Val-des-Forges en pixel art, avec ses maisons, son canal et la fumée de la filature.",
+      "caption": "Sous le vent — Val-des-Forges"
+    },
+    {
+      "t": "p",
+      "text": "Où bâtir la filature ? Suivez la fumée, comparez les loyers et découvrez quels quartiers deux familles peuvent réellement choisir."
+    }
+  ]
+}
