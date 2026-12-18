@@ -1,0 +1,10 @@
+{
+  "num": 20,
+  "title": "Une saison de trop",
+  "discipline": "Études culturelles et sociologie des médias",
+  "format": "interactive",
+  "blocks": [
+    {"t":"fig","src":"cover.svg","w":540,"h":410,"alt":"Brad, Kevin et Dennis sur le canapé rose de leur sitcom.","caption":"Une saison de trop"},
+    {"t":"p","text":"Trois colocs, un canapé et des millions de fans. Jusqu’où iras-tu pour rester à l’antenne ?"}
+  ]
+}
