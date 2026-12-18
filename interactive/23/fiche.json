@@ -1,0 +1,20 @@
+{
+  "num": 23,
+  "title": "Elles parlent de quoi ? — Le test de Bechdel",
+  "discipline": "Cinéma et études de genre",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.svg",
+      "w": 740,
+      "h": 400,
+      "alt": "Deux astronautes face à face dans Last Orbit.",
+      "caption": "Elles parlent de quoi ?"
+    },
+    {
+      "t": "p",
+      "text": "Monte ta bande-annonce et découvre si elle passe le test de Bechdel-Wallace."
+    }
+  ]
+}
