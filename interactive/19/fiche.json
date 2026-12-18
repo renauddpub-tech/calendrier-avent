@@ -1,0 +1,20 @@
+{
+  "num": 19,
+  "title": "IYKYK — Si tu sais, tu sais",
+  "discipline": "Sociolinguistique et sociologie",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.png",
+      "w": 480,
+      "h": 288,
+      "alt": "Messagerie rétro IYKYK et six avatars en pixel art.",
+      "caption": "IYKYK — Si tu sais, tu sais"
+    },
+    {
+      "t": "p",
+      "text": "Infiltre les salons de discussion, découvre les codes linguistiques et deviens modérateur pour comprendre le shibboleth."
+    }
+  ]
+}
