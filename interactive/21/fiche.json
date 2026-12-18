@@ -1,0 +1,19 @@
+{
+  "num": 21,
+  "title": "Comment s’appelle cette fille ?",
+  "discipline": "Histoire du cinéma",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.svg",
+      "w": 480,
+      "h": 288,
+      "alt": "Carton de cinéma muet de 1910"
+    },
+    {
+      "t": "p",
+      "text": "Le public reconnaît son visage. Mais qui connaît son nom ?"
+    }
+  ]
+}
