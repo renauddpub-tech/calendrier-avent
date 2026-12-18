@@ -1,0 +1,20 @@
+{
+  "num": 22,
+  "title": "Terminus — Le dilemme du tramway",
+  "discipline": "Philosophie morale",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.svg",
+      "w": 960,
+      "h": 310,
+      "alt": "Tramway orange de la ligne 06 au soleil couchant",
+      "caption": "Terminus"
+    },
+    {
+      "t": "p",
+      "text": "Six incidents, six décisions. Wassim, à toi de prendre les commandes."
+    }
+  ]
+}
