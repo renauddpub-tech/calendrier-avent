@@ -1,0 +1,19 @@
+{
+  "num": 24,
+  "title": "Une petite partie ?",
+  "discipline": "Histoire économique",
+  "format": "interactive",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "cover.svg",
+      "w": 480,
+      "h": 288,
+      "alt": "Un tramway devant la ville au soleil couchant."
+    },
+    {
+      "t": "p",
+      "text": "Trois quartiers, quatre fortunes. Wassim, à toi de lancer les dés !"
+    }
+  ]
+}
